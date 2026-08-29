@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnimationsRouteImport } from './routes/animations'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ColorsRouteImport } from './routes/colors'
+import { Route as EffectsRouteImport } from './routes/effects'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as IconsRouteImport } from './routes/icons'
+import { Route as SectionsRouteImport } from './routes/sections'
+import { Route as TemplatesRouteImport } from './routes/templates'
+import { Route as TypographyRouteImport } from './routes/typography'
+import { Route as ComponentsIndexRouteImport } from './routes/components.index'
+import { Route as ComponentsSlugRouteImport } from './routes/components.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnimationsRoute = AnimationsRouteImport.update({
+  id: '/animations',
+  path: '/animations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorsRoute = ColorsRouteImport.update({
+  id: '/colors',
+  path: '/colors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EffectsRoute = EffectsRouteImport.update({
+  id: '/effects',
+  path: '/effects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsRoute = IconsRouteImport.update({
+  id: '/icons',
+  path: '/icons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectionsRoute = SectionsRouteImport.update({
+  id: '/sections',
+  path: '/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemplatesRoute = TemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypographyRoute = TypographyRouteImport.update({
+  id: '/typography',
+  path: '/typography',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
+  id: '/components/',
+  path: '/components/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentsSlugRoute = ComponentsSlugRouteImport.update({
+  id: '/components/$slug',
+  path: '/components/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/animations': typeof AnimationsRoute
+  '/collections': typeof CollectionsRoute
+  '/colors': typeof ColorsRoute
+  '/effects': typeof EffectsRoute
+  '/explore': typeof ExploreRoute
+  '/icons': typeof IconsRoute
+  '/sections': typeof SectionsRoute
+  '/templates': typeof TemplatesRoute
+  '/typography': typeof TypographyRoute
+  '/components/$slug': typeof ComponentsSlugRoute
+  '/components/': typeof ComponentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/animations': typeof AnimationsRoute
+  '/collections': typeof CollectionsRoute
+  '/colors': typeof ColorsRoute
+  '/effects': typeof EffectsRoute
+  '/explore': typeof ExploreRoute
+  '/icons': typeof IconsRoute
+  '/sections': typeof SectionsRoute
+  '/templates': typeof TemplatesRoute
+  '/typography': typeof TypographyRoute
+  '/components/$slug': typeof ComponentsSlugRoute
+  '/components': typeof ComponentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/animations': typeof AnimationsRoute
+  '/collections': typeof CollectionsRoute
+  '/colors': typeof ColorsRoute
+  '/effects': typeof EffectsRoute
+  '/explore': typeof ExploreRoute
+  '/icons': typeof IconsRoute
+  '/sections': typeof SectionsRoute
+  '/templates': typeof TemplatesRoute
+  '/typography': typeof TypographyRoute
+  '/components/$slug': typeof ComponentsSlugRoute
+  '/components/': typeof ComponentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/animations'
+    | '/collections'
+    | '/colors'
+    | '/effects'
+    | '/explore'
+    | '/icons'
+    | '/sections'
+    | '/templates'
+    | '/typography'
+    | '/components/$slug'
+    | '/components/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/animations'
+    | '/collections'
+    | '/colors'
+    | '/effects'
+    | '/explore'
+    | '/icons'
+    | '/sections'
+    | '/templates'
+    | '/typography'
+    | '/components/$slug'
+    | '/components'
+  id:
+    | '__root__'
+    | '/'
+    | '/animations'
+    | '/collections'
+    | '/colors'
+    | '/effects'
+    | '/explore'
+    | '/icons'
+    | '/sections'
+    | '/templates'
+    | '/typography'
+    | '/components/$slug'
+    | '/components/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnimationsRoute: typeof AnimationsRoute
+  CollectionsRoute: typeof CollectionsRoute
+  ColorsRoute: typeof ColorsRoute
+  EffectsRoute: typeof EffectsRoute
+  ExploreRoute: typeof ExploreRoute
+  IconsRoute: typeof IconsRoute
+  SectionsRoute: typeof SectionsRoute
+  TemplatesRoute: typeof TemplatesRoute
+  TypographyRoute: typeof TypographyRoute
+  ComponentsSlugRoute: typeof ComponentsSlugRoute
+  ComponentsIndexRoute: typeof ComponentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animations': {
+      id: '/animations'
+      path: '/animations'
+      fullPath: '/animations'
+      preLoaderRoute: typeof AnimationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colors': {
+      id: '/colors'
+      path: '/colors'
+      fullPath: '/colors'
+      preLoaderRoute: typeof ColorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/effects': {
+      id: '/effects'
+      path: '/effects'
+      fullPath: '/effects'
+      preLoaderRoute: typeof EffectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons': {
+      id: '/icons'
+      path: '/icons'
+      fullPath: '/icons'
+      preLoaderRoute: typeof IconsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sections': {
+      id: '/sections'
+      path: '/sections'
+      fullPath: '/sections'
+      preLoaderRoute: typeof SectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates': {
+      id: '/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof TemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/typography': {
+      id: '/typography'
+      path: '/typography'
+      fullPath: '/typography'
+      preLoaderRoute: typeof TypographyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/': {
+      id: '/components/'
+      path: '/components'
+      fullPath: '/components/'
+      preLoaderRoute: typeof ComponentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/$slug': {
+      id: '/components/$slug'
+      path: '/components/$slug'
+      fullPath: '/components/$slug'
+      preLoaderRoute: typeof ComponentsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnimationsRoute: AnimationsRoute,
+  CollectionsRoute: CollectionsRoute,
+  ColorsRoute: ColorsRoute,
+  EffectsRoute: EffectsRoute,
+  ExploreRoute: ExploreRoute,
+  IconsRoute: IconsRoute,
+  SectionsRoute: SectionsRoute,
+  TemplatesRoute: TemplatesRoute,
+  TypographyRoute: TypographyRoute,
+  ComponentsSlugRoute: ComponentsSlugRoute,
+  ComponentsIndexRoute: ComponentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
