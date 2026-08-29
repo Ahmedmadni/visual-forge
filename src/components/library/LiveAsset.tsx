@@ -35,13 +35,13 @@ function LiveMagneticButton({ values }: { values: ControlValues }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  const label = String(values['label'] ?? "Get started");
-  const color = String(values['color'] ?? "#EA5A17");
-  const size = String(values['size'] ?? "md");
-  const radius = Number(values['radius'] ?? 999);
-  const strength = Number(values['strength'] ?? 0.45);
-  const duration = Number(values['duration'] ?? 400);
-  const showIcon = Boolean(values['icon'] ?? true);
+  const label = String(values["label"] ?? "Get started");
+  const color = String(values["color"] ?? "#EA5A17");
+  const size = String(values["size"] ?? "md");
+  const radius = Number(values["radius"] ?? 999);
+  const strength = Number(values["strength"] ?? 0.45);
+  const duration = Number(values["duration"] ?? 400);
+  const showIcon = Boolean(values["icon"] ?? true);
 
   return (
     <div className="grid w-full place-items-center py-10">
@@ -61,7 +61,7 @@ function LiveMagneticButton({ values }: { values: ControlValues }) {
         }}
         onPointerLeave={() => setOffset({ x: 0, y: 0 })}
         className={`focus-ring group inline-flex items-center gap-2 font-medium text-white shadow-lg ${
-          sizeMap[size] ?? sizeMap['md']
+          sizeMap[size] ?? sizeMap["md"]
         }`}
         style={{
           backgroundColor: color,

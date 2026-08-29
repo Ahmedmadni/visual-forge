@@ -71,7 +71,13 @@ export const fontPairings: FontPairing[] = [
 ];
 
 export const typeScale: TypeScaleStep[] = [
-  { token: "display", size: "44px", lineHeight: "1.05", tracking: "-0.03em", usage: "Hero headline" },
+  {
+    token: "display",
+    size: "44px",
+    lineHeight: "1.05",
+    tracking: "-0.03em",
+    usage: "Hero headline",
+  },
   { token: "h1", size: "34px", lineHeight: "1.1", tracking: "-0.02em", usage: "Page title" },
   { token: "h2", size: "24px", lineHeight: "1.2", tracking: "-0.015em", usage: "Section title" },
   { token: "h3", size: "18px", lineHeight: "1.3", tracking: "-0.01em", usage: "Card title" },

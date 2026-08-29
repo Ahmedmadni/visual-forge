@@ -86,7 +86,7 @@ export function Header() {
           </button>
 
           <IconBtn
-            label="Menu"
+            label={mobileOpen ? "Close menu" : "Open menu"}
             className="xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
           >
@@ -96,7 +96,10 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <nav className="grid grid-cols-2 gap-1 border-t border-border p-3 xl:hidden">
+        <nav
+          aria-label="Mobile navigation"
+          className="grid grid-cols-2 gap-1 border-t border-border p-3 xl:hidden"
+        >
           {nav.map((item) => (
             <Link
               key={item.to}

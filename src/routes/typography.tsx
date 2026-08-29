@@ -34,7 +34,10 @@ function Typography() {
     .join("\n")}\n}`;
 
   const tailwindTokens = `@theme {\n  --font-display: ${active.displayStack};\n  --font-sans: ${active.bodyStack};\n${typeScale
-    .map((step) => `  --text-${step.token}: ${step.size};\n  --text-${step.token}--line-height: ${step.lineHeight};`)
+    .map(
+      (step) =>
+        `  --text-${step.token}: ${step.size};\n  --text-${step.token}--line-height: ${step.lineHeight};`,
+    )
     .join("\n")}\n}`;
 
   return (

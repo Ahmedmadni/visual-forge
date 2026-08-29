@@ -29,6 +29,7 @@ export function CommandPalette() {
   const grouped = groupOrder
     .map((group) => ({ group, items: hits.filter((hit) => hit.group === group) }))
     .filter((entry) => entry.items.length > 0);
+  const orderedHits = grouped.flatMap((entry) => entry.items);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -37,12 +38,12 @@ export function CommandPalette() {
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
             event.preventDefault();
-            setActive((i) => Math.min(i + 1, hits.length - 1));
+            setActive((i) => Math.min(i + 1, Math.max(orderedHits.length - 1, 0)));
           } else if (event.key === "ArrowUp") {
             event.preventDefault();
             setActive((i) => Math.max(i - 1, 0));
           } else if (event.key === "Enter") {
-            const hit = hits[active];
+            const hit = orderedHits[active];
             if (hit) {
               event.preventDefault();
               go(hit);
@@ -92,7 +93,7 @@ export function CommandPalette() {
             <div key={group} className="pb-2">
               <p className="label-mono px-2 py-1.5">{group}</p>
               {items.map((hit) => {
-                const index = hits.indexOf(hit);
+                const index = orderedHits.indexOf(hit);
                 return (
                   <button
                     key={hit.id}

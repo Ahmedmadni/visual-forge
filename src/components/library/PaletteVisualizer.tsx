@@ -88,7 +88,10 @@ function SaasPreview({ t }: { t: TokenMap }) {
         <h3 className="mx-auto mt-4 max-w-lg text-[26px] font-semibold leading-tight sm:text-[32px]">
           Ship your interface in an afternoon
         </h3>
-        <p className="mx-auto mt-3 max-w-md text-[13.5px] leading-relaxed" style={{ color: t.muted }}>
+        <p
+          className="mx-auto mt-3 max-w-md text-[13.5px] leading-relaxed"
+          style={{ color: t.muted }}
+        >
           Every colour on this page comes from your palette — headings, surfaces, borders and calls
           to action included.
         </p>

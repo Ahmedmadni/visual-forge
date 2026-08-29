@@ -13,7 +13,10 @@ export interface SearchHit {
   to: string;
   params?: Record<string, string>;
   /** thumbnail descriptor consumed by the palette renderer */
-  thumb: { kind: "preview"; value: string } | { kind: "icon"; value: string } | { kind: "colors"; value: string[] };
+  thumb:
+    | { kind: "preview"; value: string }
+    | { kind: "icon"; value: string }
+    | { kind: "colors"; value: string[] };
   keywords: string[];
 }
 

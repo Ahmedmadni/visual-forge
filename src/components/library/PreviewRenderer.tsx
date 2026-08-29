@@ -81,8 +81,12 @@ function GlassNavbarPreview() {
         </span>
       </div>
       <div className="flex gap-1.5">
-        <span className="rounded bg-primary px-2 py-1 font-mono text-[9px] text-primary-foreground">Sign in</span>
-        <span className="rounded border border-white/25 px-2 py-1 font-mono text-[9px] text-white/80">Docs</span>
+        <span className="rounded bg-primary px-2 py-1 font-mono text-[9px] text-primary-foreground">
+          Sign in
+        </span>
+        <span className="rounded border border-white/25 px-2 py-1 font-mono text-[9px] text-white/80">
+          Docs
+        </span>
       </div>
     </div>
   );
@@ -112,7 +116,10 @@ function AnimatedPricingPreview() {
 function SpotlightHeroPreview() {
   return (
     <div className="relative grid h-full w-full place-items-center overflow-hidden">
-      <span className="absolute size-24 -translate-y-4 rounded-full bg-primary/30 blur-xl" aria-hidden />
+      <span
+        className="absolute size-24 -translate-y-4 rounded-full bg-primary/30 blur-xl"
+        aria-hidden
+      />
       <div className="relative text-center">
         <div className="font-display text-lg font-bold tracking-tight">Spotlight</div>
         <div className="mt-1 font-mono text-[9px] text-muted-foreground">follows the cursor</div>
@@ -209,7 +216,9 @@ function ModalStackPreview() {
         <div className="font-display text-[10px] font-semibold">Confirm deploy</div>
         <div className="mt-1 h-1.5 w-3/4 rounded-full bg-surface-muted" />
         <div className="mt-3 flex gap-1.5">
-          <span className="rounded bg-primary px-2 py-0.5 font-mono text-[8px] text-primary-foreground">Ship</span>
+          <span className="rounded bg-primary px-2 py-0.5 font-mono text-[8px] text-primary-foreground">
+            Ship
+          </span>
           <span className="rounded border border-border px-2 py-0.5 font-mono text-[8px] text-muted-foreground">
             Cancel
           </span>

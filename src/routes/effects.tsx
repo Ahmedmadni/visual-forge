@@ -24,7 +24,8 @@ export const Route = createFileRoute("/effects")({
 
 function Effects() {
   const assets = componentAssets.filter(
-    (asset) => asset.type === "effect" || asset.style === "glass" || asset.tags.includes("gradient"),
+    (asset) =>
+      asset.type === "effect" || asset.style === "glass" || asset.tags.includes("gradient"),
   );
 
   return (
