@@ -1,0 +1,158 @@
+/**
+ * Shared asset contracts for the FABRIK library.
+ *
+ * These shapes intentionally mirror what a Laravel API would return
+ * (snake-free camelCase JSON), so mock data can be swapped for fetches later.
+ */
+
+export type AssetType = "component" | "section" | "animation" | "icon" | "palette" | "effect";
+
+export type Framework = "react" | "vue" | "html" | "tailwind" | "blade" | "svelte";
+
+export type StyleTrait = "minimal" | "bold" | "glass" | "neo" | "editorial" | "playful";
+
+export interface Tag {
+  id: string;
+  label: string;
+  count: number;
+}
+
+export interface Category {
+  id: string;
+  slug: string;
+  name: string;
+  /** lucide-react icon name */
+  icon: string;
+  count: number;
+  blurb: string;
+}
+
+/** Keys resolved by the preview registry into a real mini UI render. */
+export type PreviewKind =
+  | "magnetic-button"
+  | "shimmer-button"
+  | "gradient-border-card"
+  | "glass-navbar"
+  | "animated-pricing"
+  | "spotlight-hero"
+  | "floating-dock"
+  | "bento-features"
+  | "loader-card"
+  | "stat-table"
+  | "modal-stack"
+  | "segmented-tabs";
+
+export interface CodeSample {
+  framework: Framework | "prompt";
+  label: string;
+  language: string;
+  code: string;
+}
+
+export interface ControlDef {
+  id: string;
+  label: string;
+  kind: "text" | "color" | "range" | "select" | "toggle";
+  defaultValue: string | number | boolean;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  options?: { value: string; label: string }[];
+}
+
+export interface LibraryAsset {
+  id: string;
+  slug: string;
+  name: string;
+  type: AssetType;
+  categorySlug: string;
+  categoryName: string;
+  description: string;
+  tags: string[];
+  frameworks: Framework[];
+  style: StyleTrait;
+  preview: PreviewKind;
+  /** preview canvas prefers a dark surface */
+  prefersDark?: boolean;
+  animated: boolean;
+  saves: number;
+  addedAt: string;
+  trendScore: number;
+  popularity: number;
+  controls?: ControlDef[];
+  code?: CodeSample[];
+  implementationPrompt?: string;
+}
+
+export type AnimationCategory =
+  | "hover"
+  | "click"
+  | "entrance"
+  | "scroll"
+  | "loading"
+  | "text"
+  | "background"
+  | "page-transition";
+
+export interface AnimationAsset {
+  id: string;
+  slug: string;
+  name: string;
+  category: AnimationCategory;
+  description: string;
+  duration: string;
+  easing: string;
+  tags: string[];
+  /** key resolved by the animation preview registry */
+  preview:
+    | "fade-up"
+    | "blur-reveal"
+    | "magnetic-hover"
+    | "ripple-click"
+    | "shimmer-sweep"
+    | "floating-motion"
+    | "scroll-reveal"
+    | "text-gradient-flow";
+  frameworks: Framework[];
+}
+
+export type IconVariant = "outline" | "filled";
+
+export interface IconAsset {
+  id: string;
+  slug: string;
+  name: string;
+  /** lucide-react icon name */
+  icon: string;
+  variant: IconVariant;
+  animated: boolean;
+  /** motion applied on hover / activation */
+  motion: "spin" | "pulse" | "bounce" | "draw" | "morph" | "none";
+  tags: string[];
+}
+
+export interface Palette {
+  id: string;
+  slug: string;
+  name: string;
+  colors: string[];
+  tags: string[];
+  saves: number;
+}
+
+export type SemanticTokenName =
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "background"
+  | "surface"
+  | "text"
+  | "muted"
+  | "border";
+
+export interface SemanticToken {
+  name: SemanticTokenName;
+  value: string;
+  role: string;
+}
