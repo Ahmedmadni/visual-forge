@@ -65,7 +65,7 @@ function ShimmerSweep() {
         >
           <span
             className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
-            style={{ animation: `shimmer 1800ms linear ${i * 160}ms infinite` }}
+            style={{ animation: `pan-x 1800ms linear ${i * 160}ms infinite` }}
           />
         </div>
       ))}
@@ -184,10 +184,10 @@ function RippleClick() {
       {ripples.map((ripple) => (
         <span
           key={ripple.id}
-          className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background/40"
+          className="pointer-events-none absolute size-3 rounded-full bg-background/40"
           style={{
-            left: ripple.x,
-            top: ripple.y,
+            left: ripple.x - 6,
+            top: ripple.y - 6,
             animation: "ripple 900ms ease-out forwards",
           }}
         />
