@@ -1,5 +1,137 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { PageBody, PageHeader } from "@/components/layout/AppShell";
+import { CodePanel } from "@/components/library/CodePanel";
+import { SaveButton } from "@/components/library/SaveButton";
+import { fontPairings, typeScale } from "@/data/typography";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/typography")({
-  component: () => null,
+  head: () => ({
+    meta: [
+      { title: "Typography Pairings & Scale — FABRIK" },
+      {
+        name: "description",
+        content:
+          "Preview font pairings on real headline and body specimens, inspect the type scale and copy CSS variables or Tailwind theme tokens.",
+      },
+      { property: "og:title", content: "Typography Pairings & Scale — FABRIK" },
+      {
+        property: "og:description",
+        content: "Font pairings, a working type scale and copy-ready tokens.",
+      },
+    ],
+  }),
+  component: Typography,
 });
+
+function Typography() {
+  const [activeSlug, setActiveSlug] = useState(fontPairings[0]!.slug);
+  const active = fontPairings.find((p) => p.slug === activeSlug) ?? fontPairings[0]!;
+
+  const cssTokens = `:root {\n  --font-display: ${active.displayStack};\n  --font-body: ${active.bodyStack};\n${typeScale
+    .map((step) => `  --text-${step.token}: ${step.size};`)
+    .join("\n")}\n}`;
+
+  const tailwindTokens = `@theme {\n  --font-display: ${active.displayStack};\n  --font-sans: ${active.bodyStack};\n${typeScale
+    .map((step) => `  --text-${step.token}: ${step.size};\n  --text-${step.token}--line-height: ${step.lineHeight};`)
+    .join("\n")}\n}`;
+
+  return (
+    <PageBody>
+      <PageHeader
+        eyebrow="Typography"
+        title="Pairings & Scale"
+        description="Pick a pairing and the specimen, scale table and tokens below all update. The scale is the one this library itself runs on."
+      />
+
+      <div className="flex flex-wrap gap-2">
+        {fontPairings.map((pairing) => (
+          <button
+            key={pairing.id}
+            type="button"
+            onClick={() => setActiveSlug(pairing.slug)}
+            className={cn(
+              "focus-ring rounded-md border px-3 py-2 text-left transition-colors",
+              pairing.slug === active.slug
+                ? "border-foreground/40 bg-surface-muted"
+                : "border-border hover:bg-surface-muted",
+            )}
+          >
+            <span className="block text-[13px] font-medium">{pairing.name}</span>
+            <span className="label-mono">
+              {pairing.displayFont} / {pairing.bodyFont}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <section className="panel p-6 sm:p-10">
+        <div className="flex items-start justify-between gap-4">
+          <p className="label-mono">Specimen — {active.name}</p>
+          <SaveButton assetId={active.id} />
+        </div>
+        <h2
+          className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-[44px]"
+          style={{ fontFamily: active.displayStack }}
+        >
+          {active.sample}
+        </h2>
+        <p
+          className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground"
+          style={{ fontFamily: active.bodyStack }}
+        >
+          {active.mood} Body copy sets at 15px with a 1.65 line height so dense documentation stays
+          readable across long scrolls — the quick brown fox jumps over the lazy dog, 0123456789.
+        </p>
+      </section>
+
+      <section className="overflow-hidden rounded-lg border border-border bg-surface">
+        <header className="border-b border-border bg-chrome/25 px-4 py-2.5">
+          <p className="label-mono">Type scale</p>
+        </header>
+        <div className="divide-y divide-border">
+          {typeScale.map((step) => (
+            <div key={step.token} className="flex flex-wrap items-baseline gap-4 px-4 py-4">
+              <span className="w-20 shrink-0 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                {step.token}
+              </span>
+              <span
+                className="min-w-0 flex-1 truncate font-semibold"
+                style={{
+                  fontFamily: step.token === "mono" ? "var(--font-mono)" : active.displayStack,
+                  fontSize: step.size,
+                  lineHeight: step.lineHeight,
+                  letterSpacing: step.tracking,
+                }}
+              >
+                Precision parts
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {step.size} / {step.lineHeight} / {step.tracking}
+              </span>
+              <span className="w-40 text-right text-[12.5px] text-muted-foreground">
+                {step.usage}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <CodePanel
+        samples={[
+          { framework: "html", label: "CSS Variables", language: "css", code: cssTokens },
+          { framework: "tailwind", label: "Tailwind Theme", language: "css", code: tailwindTokens },
+          {
+            framework: "prompt",
+            label: "Implementation Prompt",
+            language: "markdown",
+            code: `Use the "${active.name}" type pairing: ${active.displayFont} for display/headings and ${active.bodyFont} for body text. Apply this scale: ${typeScale
+              .map((s) => `${s.token} ${s.size}/${s.lineHeight}`)
+              .join(", ")}. Headings use tight negative tracking, body stays at 0.`,
+          },
+        ]}
+      />
+    </PageBody>
+  );
+}
