@@ -4,7 +4,13 @@ import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { CodePanel } from "@/components/library/CodePanel";
 import { PaletteVisualizer } from "@/components/library/PaletteVisualizer";
-import { buildTokens, defaultPalette, palettes, visualizerTabs, type VisualizerTab } from "@/data/palettes";
+import {
+  buildTokens,
+  defaultPalette,
+  palettes,
+  visualizerTabs,
+  type VisualizerTab,
+} from "@/data/palettes";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +26,8 @@ export const Route = createFileRoute("/colors")({
       { property: "og:title", content: "Color Lab — FABRIK" },
       {
         property: "og:description",
-        content: "Edit a palette and watch a real website preview repaint, then copy semantic tokens.",
+        content:
+          "Edit a palette and watch a real website preview repaint, then copy semantic tokens.",
       },
     ],
   }),
@@ -39,8 +46,7 @@ function hslToHex(h: number, s: number, l: number) {
   const lN = l / 100;
   const k = (n: number) => (n + h / 30) % 12;
   const a = sN * Math.min(lN, 1 - lN);
-  const f = (n: number) =>
-    lN - a * Math.max(-1, Math.min(Math.min(k(n) - 3, 9 - k(n)), 1));
+  const f = (n: number) => lN - a * Math.max(-1, Math.min(Math.min(k(n) - 3, 9 - k(n)), 1));
   const toHex = (x: number) =>
     Math.round(255 * x)
       .toString(16)
@@ -59,20 +65,29 @@ function Colors() {
   );
   const [tab, setTab] = useState<VisualizerTab>("saas");
 
-  const colors = swatches.map((s) => s.color);
-  const tokens = useMemo(() => buildTokens(colors), [colors.join(",")]);
+  const colors = useMemo(() => swatches.map((swatch) => swatch.color), [swatches]);
+  const tokens = useMemo(() => buildTokens(colors), [colors]);
 
   const randomize = () =>
     setSwatches((prev) => prev.map((s) => (s.locked ? s : { ...s, color: randomHex() })));
 
-  const setColor = (index: number, color: string) =>
-    setSwatches((prev) => prev.map((s, i) => (i === index ? { ...s, color } : s)));
+  const setColor = (index: number, color: string) => {
+    const normalized = color.toUpperCase();
+    if (!/^#[0-9A-F]{6}$/.test(normalized)) return;
+    setSwatches((prev) =>
+      prev.map((swatch, swatchIndex) =>
+        swatchIndex === index ? { ...swatch, color: normalized } : swatch,
+      ),
+    );
+  };
 
   const toggleLock = (index: number) =>
     setSwatches((prev) => prev.map((s, i) => (i === index ? { ...s, locked: !s.locked } : s)));
 
   const addSwatch = () =>
-    setSwatches((prev) => (prev.length >= 8 ? prev : [...prev, { color: randomHex(), locked: false }]));
+    setSwatches((prev) =>
+      prev.length >= 8 ? prev : [...prev, { color: randomHex(), locked: false }],
+    );
 
   const removeSwatch = (index: number) =>
     setSwatches((prev) => (prev.length <= 2 ? prev : prev.filter((_, i) => i !== index)));
@@ -136,6 +151,9 @@ function Colors() {
               <input
                 value={swatch.color}
                 onChange={(event) => setColor(index, event.target.value.toUpperCase())}
+                aria-label={`Swatch ${index + 1} hex value`}
+                maxLength={7}
+                pattern="#[0-9A-Fa-f]{6}"
                 spellCheck={false}
                 className="focus-ring min-w-0 flex-1 rounded bg-transparent px-1 py-1 font-mono text-[12px] uppercase"
               />
@@ -171,6 +189,7 @@ function Colors() {
               key={item.value}
               type="button"
               onClick={() => setTab(item.value)}
+              aria-pressed={tab === item.value}
               className={cn(
                 "focus-ring rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors",
                 tab === item.value
@@ -200,7 +219,9 @@ function Colors() {
                 style={{ backgroundColor: token.value }}
               />
               <span className="w-28 font-mono text-[12px]">{token.name}</span>
-              <span className="w-24 font-mono text-[12px] text-muted-foreground">{token.value}</span>
+              <span className="w-24 font-mono text-[12px] text-muted-foreground">
+                {token.value}
+              </span>
               <span className="flex-1 text-[12.5px] text-muted-foreground">{token.role}</span>
             </div>
           ))}
@@ -222,9 +243,7 @@ function Colors() {
             <button
               key={palette.id}
               type="button"
-              onClick={() =>
-                setSwatches(palette.colors.map((color) => ({ color, locked: false })))
-              }
+              onClick={() => setSwatches(palette.colors.map((color) => ({ color, locked: false })))}
               className="panel focus-ring overflow-hidden text-left transition-colors hover:border-foreground/25"
             >
               <div className="flex h-16">

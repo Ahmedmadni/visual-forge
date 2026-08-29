@@ -67,6 +67,7 @@ export function FilterBar({
                 key={option.value}
                 type="button"
                 onClick={() => group.onChange(option.value)}
+                aria-pressed={group.value === option.value}
                 className={cn(
                   "focus-ring rounded-full border px-2.5 py-1 text-[12px] transition-colors",
                   group.value === option.value

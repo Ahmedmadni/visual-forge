@@ -25,7 +25,6 @@ export function PreviewCanvas({
   children: ReactNode;
   defaultEnvironment?: Environment;
   onReplay?: (() => void) | undefined;
-
 }) {
   const [environment, setEnvironment] = useState<Environment>(defaultEnvironment);
   const [device, setDevice] = useState<Device>("desktop");
@@ -99,7 +98,9 @@ export function PreviewCanvas({
         <div
           className={cn(
             "relative grid w-full place-items-center rounded-md transition-all",
-            environment === "dark" ? "text-[oklch(0.96_0.003_247)]" : "text-[oklch(0.19_0.017_265)]",
+            environment === "dark"
+              ? "text-[oklch(0.96_0.003_247)]"
+              : "text-[oklch(0.19_0.017_265)]",
           )}
           style={{ maxWidth: active.width }}
         >
@@ -134,6 +135,7 @@ function ToggleBtn({
       type="button"
       onClick={onClick}
       aria-label={label}
+      aria-pressed={active}
       title={label}
       className={cn(
         "focus-ring grid size-7 place-items-center rounded-[5px] transition-colors",

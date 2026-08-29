@@ -2,7 +2,11 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageBody } from "@/components/layout/AppShell";
 import { PreviewCanvas } from "@/components/library/PreviewCanvas";
-import { CustomizePanel, defaultValues, type ControlValues } from "@/components/library/CustomizePanel";
+import {
+  CustomizePanel,
+  defaultValues,
+  type ControlValues,
+} from "@/components/library/CustomizePanel";
 import { CodePanel } from "@/components/library/CodePanel";
 import { LiveAsset } from "@/components/library/LiveAsset";
 import { AssetCard } from "@/components/library/AssetCard";

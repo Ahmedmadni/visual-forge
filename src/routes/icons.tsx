@@ -107,9 +107,7 @@ function Icons() {
                 strokeWidth={1.6}
               />
               <span className="text-[13px] font-medium">{asset.name}</span>
-              <span className="label-mono">
-                {asset.animated ? asset.motion : asset.variant}
-              </span>
+              <span className="label-mono">{asset.animated ? asset.motion : asset.variant}</span>
             </button>
           ))}
         </div>

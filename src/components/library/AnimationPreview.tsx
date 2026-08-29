@@ -124,8 +124,7 @@ function TextGradientFlow() {
     <p
       className="bg-clip-text font-display text-[22px] font-semibold tracking-tight text-transparent"
       style={{
-        backgroundImage:
-          "linear-gradient(90deg, var(--primary), var(--accent), var(--primary))",
+        backgroundImage: "linear-gradient(90deg, var(--primary), var(--accent), var(--primary))",
         backgroundSize: "200% 100%",
         animation: "text-flow 4000ms linear infinite",
       }}

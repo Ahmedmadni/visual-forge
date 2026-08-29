@@ -27,6 +27,7 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
             key={sample.label}
             type="button"
             onClick={() => setActiveIndex(index)}
+            aria-pressed={index === activeIndex}
             className={cn(
               "focus-ring rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors",
               index === activeIndex
@@ -50,9 +51,7 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
 
       <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
         <span className="label-mono">{active.language}</span>
-        <span className="label-mono">
-          {active.code.split("\n").length} lines
-        </span>
+        <span className="label-mono">{active.code.split("\n").length} lines</span>
       </div>
 
       <pre className="max-h-[460px] overflow-auto bg-background p-4 font-mono text-[12px] leading-relaxed">

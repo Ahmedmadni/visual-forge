@@ -144,5 +144,4 @@ function RootComponent() {
       </ThemeProvider>
     </QueryClientProvider>
   );
-
 }

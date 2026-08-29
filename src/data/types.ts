@@ -5,7 +5,8 @@
  * (snake-free camelCase JSON), so mock data can be swapped for fetches later.
  */
 
-export type AssetType = "component" | "section" | "animation" | "icon" | "palette" | "effect";
+export type AssetType =
+  "component" | "section" | "animation" | "icon" | "palette" | "effect" | "template" | "typography";
 
 export type Framework = "react" | "vue" | "html" | "tailwind" | "blade" | "svelte";
 
@@ -86,14 +87,7 @@ export interface LibraryAsset {
 }
 
 export type AnimationCategory =
-  | "hover"
-  | "click"
-  | "entrance"
-  | "scroll"
-  | "loading"
-  | "text"
-  | "background"
-  | "page-transition";
+  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition";
 
 export interface AnimationAsset {
   id: string;
@@ -142,14 +136,7 @@ export interface Palette {
 }
 
 export type SemanticTokenName =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "background"
-  | "surface"
-  | "text"
-  | "muted"
-  | "border";
+  "primary" | "secondary" | "accent" | "background" | "surface" | "text" | "muted" | "border";
 
 export interface SemanticToken {
   name: SemanticTokenName;
