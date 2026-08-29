@@ -53,7 +53,7 @@ function Animations() {
       <FilterBar
         query={query}
         onQueryChange={setQuery}
-        placeholder="Search animations…"
+        resultCount={results.length}
         groups={[
           {
             id: "category",
