@@ -254,7 +254,7 @@ const registry: Record<PreviewKind, (props: { scale?: number }) => React.ReactEl
   "segmented-tabs": SegmentedTabsPreview,
 };
 
-export function PreviewRenderer({ kind, scale }: { kind: PreviewKind; scale?: number }) {
+export function PreviewRenderer({ kind, scale = 1 }: { kind: PreviewKind; scale?: number }) {
   const Component = registry[kind] ?? SegmentedTabsPreview;
   return <Component scale={scale} />;
 }
