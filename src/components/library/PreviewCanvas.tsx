@@ -24,7 +24,8 @@ export function PreviewCanvas({
 }: {
   children: ReactNode;
   defaultEnvironment?: Environment;
-  onReplay?: () => void;
+  onReplay?: (() => void) | undefined;
+
 }) {
   const [environment, setEnvironment] = useState<Environment>(defaultEnvironment);
   const [device, setDevice] = useState<Device>("desktop");
