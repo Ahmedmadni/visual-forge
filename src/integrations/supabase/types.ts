@@ -14,7 +14,260 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      asset_types: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          key: string
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          key: string
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          key?: string
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      asset_variants: {
+        Row: {
+          asset_id: string
+          created_at: string
+          default_values: Json
+          description: string | null
+          id: string
+          is_default: boolean
+          name: string
+          revision: number
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          asset_id: string
+          created_at?: string
+          default_values?: Json
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          name: string
+          revision?: number
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          asset_id?: string
+          created_at?: string
+          default_values?: Json
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          name?: string
+          revision?: number
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asset_variants_asset_fk"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assets: {
+        Row: {
+          accessibility_status: string
+          asset_type_id: string
+          attribution_text: string | null
+          created_at: string
+          creator_name: string | null
+          deprecated_at: string | null
+          id: string
+          is_animated: boolean | null
+          is_keyboard_accessible: boolean | null
+          is_mobile_tested: boolean | null
+          is_responsive: boolean | null
+          is_touch_friendly: boolean | null
+          last_reviewed_at: string | null
+          long_description: string | null
+          name: string
+          performance_grade: string | null
+          primary_category_id: string | null
+          published_at: string | null
+          review_status: string
+          reviewer_notes: string | null
+          revision: number
+          short_description: string | null
+          slug: string
+          source_url: string | null
+          status: string
+          supports_dark_mode: boolean | null
+          supports_reduced_motion: boolean | null
+          supports_rtl: boolean | null
+          updated_at: string
+          visibility: string
+        }
+        Insert: {
+          accessibility_status?: string
+          asset_type_id: string
+          attribution_text?: string | null
+          created_at?: string
+          creator_name?: string | null
+          deprecated_at?: string | null
+          id?: string
+          is_animated?: boolean | null
+          is_keyboard_accessible?: boolean | null
+          is_mobile_tested?: boolean | null
+          is_responsive?: boolean | null
+          is_touch_friendly?: boolean | null
+          last_reviewed_at?: string | null
+          long_description?: string | null
+          name: string
+          performance_grade?: string | null
+          primary_category_id?: string | null
+          published_at?: string | null
+          review_status?: string
+          reviewer_notes?: string | null
+          revision?: number
+          short_description?: string | null
+          slug: string
+          source_url?: string | null
+          status?: string
+          supports_dark_mode?: boolean | null
+          supports_reduced_motion?: boolean | null
+          supports_rtl?: boolean | null
+          updated_at?: string
+          visibility?: string
+        }
+        Update: {
+          accessibility_status?: string
+          asset_type_id?: string
+          attribution_text?: string | null
+          created_at?: string
+          creator_name?: string | null
+          deprecated_at?: string | null
+          id?: string
+          is_animated?: boolean | null
+          is_keyboard_accessible?: boolean | null
+          is_mobile_tested?: boolean | null
+          is_responsive?: boolean | null
+          is_touch_friendly?: boolean | null
+          last_reviewed_at?: string | null
+          long_description?: string | null
+          name?: string
+          performance_grade?: string | null
+          primary_category_id?: string | null
+          published_at?: string | null
+          review_status?: string
+          reviewer_notes?: string | null
+          revision?: number
+          short_description?: string | null
+          slug?: string
+          source_url?: string | null
+          status?: string
+          supports_dark_mode?: boolean | null
+          supports_reduced_motion?: boolean | null
+          supports_rtl?: boolean | null
+          updated_at?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assets_asset_type_fk"
+            columns: ["asset_type_id"]
+            isOneToOne: false
+            referencedRelation: "asset_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_primary_category_fk"
+            columns: ["primary_category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          asset_type_id: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          parent_id: string | null
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          asset_type_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          parent_id?: string | null
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          asset_type_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          parent_id?: string | null
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_asset_type_fk"
+            columns: ["asset_type_id"]
+            isOneToOne: false
+            referencedRelation: "asset_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "categories_parent_fk"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
