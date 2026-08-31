@@ -268,6 +268,57 @@ export type Database = {
           },
         ]
       }
+      // TEMPORARY READ-ONLY SUPPLEMENT: the checked-in generated output predates these catalog
+      // tables and this environment cannot reach Supabase to regenerate it. Keep only columns read
+      // by src/domain/catalog; replace this block with `supabase gen types` output when available.
+      tags: {
+        Row: { id: string; slug: string; name: string; description: string | null; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      asset_tags: {
+        Row: { asset_id: string; tag_id: string; sort_order: number; created_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      preview_configs: {
+        Row: { id: string; asset_id: string; asset_variant_id: string | null; preview_key: string; config: Json; is_primary: boolean; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      customization_controls: {
+        Row: { id: string; asset_id: string; key: string; label: string; control_type: string; default_value: Json; min_value: number | null; max_value: number | null; step_value: number | null; unit: string | null; options: Json; help_text: string | null; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      implementation_targets: {
+        Row: { id: string; key: string; name: string; framework: string | null; language: string; is_active: boolean; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      implementations: {
+        Row: { id: string; asset_id: string; asset_variant_id: string | null; implementation_target_id: string; title: string; source_code: string; usage_example: string | null; filename_hint: string | null; install_instructions: string | null; framework_version_constraint: string | null; status: string; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      prompt_agents: {
+        Row: { id: string; key: string; name: string; description: string | null; is_active: boolean; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      prompt_templates: {
+        Row: { id: string; asset_id: string; implementation_target_id: string; prompt_agent_id: string; title: string; template_text: string; required_placeholders: Json; status: string; sort_order: number; created_at: string; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
