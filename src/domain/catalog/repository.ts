@@ -251,7 +251,7 @@ export async function getAssetDetail(slug: string): Promise<AssetDetail | null> 
     const fallback = await getCatalogFallback(slug);
     if (!fallback) throw error;
     console.warn(
-      "[FABRIK catalog] Supabase unavailable; using isolated development-only Magnetic Button fallback.",
+      "[FABRIK catalog] Supabase unavailable; using an explicit development fallback.",
       error,
     );
     return fallback;
