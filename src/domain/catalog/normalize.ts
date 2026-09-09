@@ -2,6 +2,11 @@ import type { Json } from "@/integrations/supabase/types";
 import type { AssetVariant, CanonicalValue, CanonicalValues, CustomizationControl } from "./types";
 
 const canonicalKeys: Record<string, string> = {
+  first_label: "firstLabel",
+  second_label: "secondLabel",
+  third_label: "thirdLabel",
+  accent_color: "accentColor",
+  animation_duration: "animationDuration",
   padding_x: "paddingX",
   padding_y: "paddingY",
   background_color: "backgroundColor",

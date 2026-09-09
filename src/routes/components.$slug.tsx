@@ -18,11 +18,8 @@ import { CatalogAssetDetail } from "@/components/library/CatalogAssetDetail";
 
 export const Route = createFileRoute("/components/$slug")({
   loader: async ({ params }) => {
-    if (params.slug === "magnetic-button") {
-      const catalogAsset = await getAssetDetail(params.slug);
-      if (!catalogAsset) throw notFound();
-      return { asset: null, catalogAsset };
-    }
+    const catalogAsset = await getAssetDetail(params.slug);
+    if (catalogAsset) return { asset: null, catalogAsset };
 
     const asset = assetBySlug(params.slug);
     if (!asset) throw notFound();
