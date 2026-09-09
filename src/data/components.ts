@@ -1,4 +1,5 @@
 import type { LibraryAsset } from "./types";
+import { generatedCatalogAssets } from "./generated-catalog";
 
 const magneticPrompt = `Implement a "Magnetic Button" component.
 
@@ -21,7 +22,7 @@ Tokens
 - Use the project's semantic color tokens (primary / primary-foreground) rather
   than literal hex values.`;
 
-export const componentAssets: LibraryAsset[] = [
+const curatedComponentAssets: LibraryAsset[] = [
   {
     id: "cmp-magnetic-button",
     slug: "magnetic-button",
@@ -152,8 +153,8 @@ export function MagneticButton({
       onPointerMove={handleMove}
       onPointerLeave={() => setOffset({ x: 0, y: 0 })}
       style={{
-        transform: \`translate3d(\${offset.x}px, \${offset.y}px, 0)\`,
-        transitionDuration: \`\${duration}ms\`,
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transitionDuration: `${duration}ms`,
       }}
       className="rounded-full bg-primary px-6 py-3 text-primary-foreground transition-transform"
     >
@@ -391,6 +392,8 @@ export function MagneticButton({
     popularity: 72,
   },
 ];
+
+export const componentAssets: LibraryAsset[] = [...curatedComponentAssets, ...generatedCatalogAssets];
 
 export const assetBySlug = (slug: string) => componentAssets.find((a) => a.slug === slug);
 
