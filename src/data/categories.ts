@@ -101,5 +101,5 @@ export const categories: Category[] = [
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
 
-/** Current component/section/effect design records in the unified mock catalog. */
-export const totalAssetCount = 3012;
+/** Previous library headline count plus the 3,000-record 2026 expansion. */
+export const totalAssetCount = 7182;
