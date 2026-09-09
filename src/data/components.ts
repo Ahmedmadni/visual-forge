@@ -153,8 +153,8 @@ export function MagneticButton({
       onPointerMove={handleMove}
       onPointerLeave={() => setOffset({ x: 0, y: 0 })}
       style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transitionDuration: `${duration}ms`,
+        transform: \`translate3d(\${offset.x}px, \${offset.y}px, 0)\`,
+        transitionDuration: \`\${duration}ms\`,
       }}
       className="rounded-full bg-primary px-6 py-3 text-primary-foreground transition-transform"
     >
