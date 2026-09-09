@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
+import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
 import { Icon } from "@/lib/icon";
 import type { ControlValues } from "./CustomizePanel";
 
@@ -22,6 +23,14 @@ export function LiveAsset({
 }) {
   if (asset.preview === "magnetic-button") {
     return <LiveMagneticButton values={values} />;
+  }
+
+  if (isGeneratedCatalogAsset(asset)) {
+    return (
+      <div key={replayKey} className="h-[320px] w-full overflow-hidden rounded-lg">
+        <GeneratedCatalogPreview asset={asset} scale={1.08} />
+      </div>
+    );
   }
 
   return (
