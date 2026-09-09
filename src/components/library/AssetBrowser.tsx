@@ -1,10 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { LibraryAsset } from "@/data/types";
 import { categories } from "@/data/categories";
 import { frameworks, styleTraits, assetTypes } from "@/data/tags";
 import { AssetCard } from "./AssetCard";
 import { FilterBar, type FilterGroup } from "./FilterBar";
 import { Icon } from "@/lib/icon";
+
+const INITIAL_VISIBLE_COUNT = 60;
+const LOAD_MORE_COUNT = 60;
 
 const sortOptions = [
   { value: "trending", label: "Trending" },
@@ -28,6 +31,7 @@ export function AssetBrowser({
   const [framework, setFramework] = useState("all");
   const [style, setStyle] = useState("all");
   const [sort, setSort] = useState("trending");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const usedCategories = useMemo(() => {
     const slugs = new Set(assets.map((asset) => asset.categorySlug));
@@ -59,6 +63,13 @@ export function AssetBrowser({
       return b.trendScore - a.trendScore;
     });
   }, [assets, query, type, category, framework, style, sort]);
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  }, [query, type, category, framework, style, sort]);
+
+  const visibleResults = results.slice(0, visibleCount);
+  const remaining = Math.max(results.length - visibleResults.length, 0);
 
   const groups: FilterGroup[] = [];
 
@@ -121,11 +132,30 @@ export function AssetBrowser({
       {results.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {results.map((asset) => (
-            <AssetCard key={asset.id} asset={asset} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {visibleResults.map((asset) => (
+              <AssetCard key={asset.id} asset={asset} />
+            ))}
+          </div>
+
+          {remaining > 0 && (
+            <div className="flex flex-col items-center gap-2 border-t border-border pt-5">
+              <p className="font-mono text-[11px] text-muted-foreground">
+                Showing {visibleResults.length.toLocaleString()} of{" "}
+                {results.length.toLocaleString()} matches
+              </p>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((current) => current + LOAD_MORE_COUNT)}
+                className="focus-ring inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-[13px] font-medium transition-colors hover:border-border-strong hover:bg-surface-muted"
+              >
+                Load {Math.min(LOAD_MORE_COUNT, remaining)} more
+                <Icon name="ChevronDown" className="size-3.5" />
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

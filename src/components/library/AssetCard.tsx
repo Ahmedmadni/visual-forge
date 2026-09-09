@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
+import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
 import { SaveButton } from "./SaveButton";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,11 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
             asset.prefersDark ? "bg-foreground/95" : "bg-surface-muted",
           )}
         >
-          <PreviewRenderer kind={asset.preview} />
+          {isGeneratedCatalogAsset(asset) ? (
+            <GeneratedCatalogPreview asset={asset} />
+          ) : (
+            <PreviewRenderer kind={asset.preview} />
+          )}
         </div>
       </Link>
 

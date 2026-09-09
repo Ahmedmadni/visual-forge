@@ -1,4 +1,5 @@
 import type { LibraryAsset } from "./types";
+import { generatedCatalogAssets } from "./generated-catalog";
 
 const magneticPrompt = `Implement a "Magnetic Button" component.
 
@@ -21,7 +22,7 @@ Tokens
 - Use the project's semantic color tokens (primary / primary-foreground) rather
   than literal hex values.`;
 
-export const componentAssets: LibraryAsset[] = [
+const curatedComponentAssets: LibraryAsset[] = [
   {
     id: "cmp-magnetic-button",
     slug: "magnetic-button",
@@ -390,6 +391,11 @@ export function MagneticButton({
     trendScore: 78,
     popularity: 72,
   },
+];
+
+export const componentAssets: LibraryAsset[] = [
+  ...curatedComponentAssets,
+  ...generatedCatalogAssets,
 ];
 
 export const assetBySlug = (slug: string) => componentAssets.find((a) => a.slug === slug);
