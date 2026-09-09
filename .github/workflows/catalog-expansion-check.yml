@@ -1,0 +1,48 @@
+name: Catalog expansion checks
+
+on:
+  pull_request:
+    paths:
+      - "src/data/**"
+      - "src/components/library/**"
+      - "scripts/verify-generated-catalog.ts"
+      - "docs/catalog-expansion-2026.md"
+      - ".github/workflows/catalog-expansion-check.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Catalog integrity
+        run: bun scripts/verify-generated-catalog.ts
+
+      - name: TypeScript
+        run: bunx tsc --noEmit
+
+      - name: Targeted lint
+        run: >-
+          bunx eslint
+          scripts/verify-generated-catalog.ts
+          src/data/generated-catalog.ts
+          src/data/components.ts
+          src/data/categories.ts
+          src/components/library/GeneratedCatalogPreview.tsx
+          src/components/library/AssetBrowser.tsx
+          src/components/library/AssetCard.tsx
+          src/components/library/LiveAsset.tsx
+
+      - name: Production build
+        run: bun run build

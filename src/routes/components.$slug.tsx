@@ -13,12 +13,17 @@ import { AssetCard } from "@/components/library/AssetCard";
 import { SaveButton } from "@/components/library/SaveButton";
 import { assetBySlug, componentAssets } from "@/data/components";
 import { Icon } from "@/lib/icon";
+import { getAssetDetail } from "@/domain/catalog/repository";
+import { CatalogAssetDetail } from "@/components/library/CatalogAssetDetail";
 
 export const Route = createFileRoute("/components/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const catalogAsset = await getAssetDetail(params.slug);
+    if (catalogAsset) return { asset: null, catalogAsset };
+
     const asset = assetBySlug(params.slug);
     if (!asset) throw notFound();
-    return { asset };
+    return { asset, catalogAsset: null };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -26,7 +31,8 @@ export const Route = createFileRoute("/components/$slug")({
         meta: [{ title: "Component not found — FABRIK" }, { name: "robots", content: "noindex" }],
       };
     }
-    const { asset } = loaderData;
+    const asset = loaderData.catalogAsset ?? loaderData.asset;
+    if (!asset) return { meta: [{ title: "Component not found — FABRIK" }] };
     return {
       meta: [
         { title: `${asset.name} — FABRIK` },
@@ -40,7 +46,13 @@ export const Route = createFileRoute("/components/$slug")({
 });
 
 function AssetDetail() {
-  const { asset } = Route.useLoaderData();
+  const { asset, catalogAsset } = Route.useLoaderData();
+  if (catalogAsset) return <CatalogAssetDetail asset={catalogAsset} />;
+  if (!asset) return null;
+  return <MockAssetDetail asset={asset} />;
+}
+
+function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] }) {
   const controls = asset.controls ?? [];
   const [values, setValues] = useState<ControlValues>(() => defaultValues(controls));
   const [replayKey, setReplayKey] = useState(0);
