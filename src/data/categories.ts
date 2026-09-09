@@ -97,46 +97,6 @@ export const categories: Category[] = [
     count: 251,
     blurb: "Segmented, underline, vertical, workspace and responsive tabs",
   },
-  {
-    id: "cat-feedback",
-    slug: "feedback",
-    name: "Feedback",
-    icon: "BellRing",
-    count: 45,
-    blurb: "Toasts, alerts and status messages",
-  },
-  {
-    id: "cat-calendars",
-    slug: "calendars",
-    name: "Calendars",
-    icon: "CalendarDays",
-    count: 39,
-    blurb: "Date pickers, schedules and ranges",
-  },
-  {
-    id: "cat-charts",
-    slug: "charts",
-    name: "Charts",
-    icon: "ChartNoAxesCombined",
-    count: 71,
-    blurb: "Metrics, plots and visual analytics",
-  },
-  {
-    id: "cat-upload",
-    slug: "upload",
-    name: "Upload",
-    icon: "CloudUpload",
-    count: 31,
-    blurb: "Dropzones, queues and file states",
-  },
-  {
-    id: "cat-productivity",
-    slug: "productivity",
-    name: "Productivity",
-    icon: "Columns3",
-    count: 57,
-    blurb: "Kanban boards, timelines and workflows",
-  },
 ];
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
