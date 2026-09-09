@@ -751,6 +751,62 @@ export function MagneticButton({
     trendScore: 73,
     popularity: 67,
   },
+  {
+    id: "cmp-toast-stack", slug: "toast-stack", name: "Toast Stack", type: "component",
+    categorySlug: "feedback", categoryName: "Feedback",
+    description: "A timed notification stack with progress rails, severity states and graceful dismissal.",
+    tags: ["feedback", "motion", "status"], frameworks: ["react", "vue", "tailwind"], style: "neo",
+    preview: "toast-stack", animated: true, saves: 1184, addedAt: "2026-09-05", trendScore: 92, popularity: 78,
+  },
+  {
+    id: "cmp-date-picker", slug: "range-date-picker", name: "Range Date Picker", type: "component",
+    categorySlug: "calendars", categoryName: "Calendars",
+    description: "Compact month grid with a continuous range highlight and keyboard navigation.",
+    tags: ["calendar", "forms", "keyboard"], frameworks: ["react", "tailwind"], style: "minimal",
+    preview: "date-picker", animated: false, saves: 1437, addedAt: "2026-09-03", trendScore: 89, popularity: 83,
+  },
+  {
+    id: "cmp-area-chart", slug: "layered-area-chart", name: "Layered Area Chart", type: "component",
+    categorySlug: "charts", categoryName: "Charts",
+    description: "Responsive comparison chart with layered series, tooltip cursor and compact legend.",
+    tags: ["data", "dashboard", "analytics"], frameworks: ["react", "vue"], style: "bold",
+    preview: "area-chart", animated: true, saves: 976, addedAt: "2026-09-02", trendScore: 86, popularity: 75,
+  },
+  {
+    id: "cmp-dropzone", slug: "file-dropzone", name: "File Dropzone", type: "component",
+    categorySlug: "upload", categoryName: "Upload",
+    description: "Drag-and-drop upload target with queue progress, type validation and completion state.",
+    tags: ["upload", "forms", "progress"], frameworks: ["react", "html", "tailwind"], style: "playful",
+    preview: "file-dropzone", animated: true, saves: 802, addedAt: "2026-09-01", trendScore: 84, popularity: 69,
+  },
+  {
+    id: "cmp-activity-timeline", slug: "activity-timeline", name: "Activity Timeline", type: "section",
+    categorySlug: "productivity", categoryName: "Productivity",
+    description: "Chronological event stream with actor markers, grouped dates and status changes.",
+    tags: ["activity", "dashboard", "social"], frameworks: ["react", "blade"], style: "editorial",
+    preview: "activity-timeline", animated: false, saves: 691, addedAt: "2026-08-31", trendScore: 79, popularity: 64,
+  },
+  {
+    id: "cmp-kanban", slug: "compact-kanban-board", name: "Compact Kanban Board", type: "section",
+    categorySlug: "productivity", categoryName: "Productivity",
+    description: "Three-column planning board with compact task cards, owners and progress markers.",
+    tags: ["dashboard", "workflow", "drag"], frameworks: ["react", "vue"], style: "neo",
+    preview: "kanban-board", animated: true, saves: 1544, addedAt: "2026-08-30", trendScore: 91, popularity: 88,
+  },
+  {
+    id: "cmp-tooltip-cluster", slug: "smart-tooltip-cluster", name: "Smart Tooltip Cluster", type: "effect",
+    categorySlug: "feedback", categoryName: "Feedback",
+    description: "Collision-aware contextual labels that reorient around tightly grouped controls.",
+    tags: ["hover", "feedback", "positioning"], frameworks: ["react", "svelte"], style: "minimal",
+    preview: "tooltip-cluster", prefersDark: true, animated: true, saves: 537, addedAt: "2026-08-29", trendScore: 76, popularity: 58,
+  },
+  {
+    id: "cmp-pagination", slug: "adaptive-pagination", name: "Adaptive Pagination", type: "component",
+    categorySlug: "navigation", categoryName: "Navigation",
+    description: "Responsive page navigation that condenses intelligently while preserving keyboard focus.",
+    tags: ["navigation", "responsive", "keyboard"], frameworks: ["react", "html", "blade"], style: "minimal",
+    preview: "pagination-bar", animated: false, saves: 744, addedAt: "2026-08-28", trendScore: 72, popularity: 68,
+  },
 ];
 
 export const assetBySlug = (slug: string) => componentAssets.find((a) => a.slug === slug);
