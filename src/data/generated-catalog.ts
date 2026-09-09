@@ -274,7 +274,7 @@ export const generatedCatalogAssets: LibraryAsset[] = categoryBlueprints.flatMap
           frameworks: category.frameworks,
           style: mode.style,
           preview: category.preview,
-          prefersDark: mode.prefersDark,
+          prefersDark: mode.prefersDark ?? false,
           animated: mode.animated,
           saves: stableNumber(seed, 24, 4900),
           addedAt: `2026-09-${String(1 + ((seed - 1) % 9)).padStart(2, "0")}`,
