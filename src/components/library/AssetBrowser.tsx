@@ -142,7 +142,8 @@ export function AssetBrowser({
           {remaining > 0 && (
             <div className="flex flex-col items-center gap-2 border-t border-border pt-5">
               <p className="font-mono text-[11px] text-muted-foreground">
-                Showing {visibleResults.length.toLocaleString()} of {results.length.toLocaleString()} matches
+                Showing {visibleResults.length.toLocaleString()} of{" "}
+                {results.length.toLocaleString()} matches
               </p>
               <button
                 type="button"

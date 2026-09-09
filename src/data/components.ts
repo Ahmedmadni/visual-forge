@@ -393,7 +393,10 @@ export function MagneticButton({
   },
 ];
 
-export const componentAssets: LibraryAsset[] = [...curatedComponentAssets, ...generatedCatalogAssets];
+export const componentAssets: LibraryAsset[] = [
+  ...curatedComponentAssets,
+  ...generatedCatalogAssets,
+];
 
 export const assetBySlug = (slug: string) => componentAssets.find((a) => a.slug === slug);
 

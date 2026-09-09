@@ -1,7 +1,4 @@
-import {
-  GENERATED_CATALOG_COUNT,
-  generatedCatalogAssets,
-} from "../src/data/generated-catalog";
+import { GENERATED_CATALOG_COUNT, generatedCatalogAssets } from "../src/data/generated-catalog";
 
 const expectedCategories = [
   "buttons",
