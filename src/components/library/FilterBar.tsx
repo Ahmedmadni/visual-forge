@@ -1,5 +1,6 @@
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/locale";
 
 export interface FilterGroup {
   id: string;
@@ -22,6 +23,7 @@ export function FilterBar({
   resultCount?: number;
   sort?: FilterGroup;
 }) {
+  const { locale, t } = useLocale();
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -29,13 +31,13 @@ export function FilterBar({
           <div className="relative min-w-[200px] flex-1">
             <Icon
               name="Search"
-              className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
             />
             <input
               value={query ?? ""}
               onChange={(event) => onQueryChange(event.target.value)}
-              placeholder="Filter by name, tag, framework…"
-              className="focus-ring h-9 w-full rounded-md border border-border bg-background pl-8 pr-3 text-[13px]"
+              placeholder={t("filter.placeholder")}
+              className="focus-ring h-9 w-full rounded-md border border-border bg-background pe-3 ps-8 text-[13px]"
             />
           </div>
         )}
@@ -54,7 +56,9 @@ export function FilterBar({
           </select>
         )}
         {typeof resultCount === "number" && (
-          <span className="label-mono ml-auto">{resultCount} results</span>
+          <span className="label-mono ms-auto">
+            {t("filter.results", { count: resultCount.toLocaleString(locale) })}
+          </span>
         )}
       </div>
 

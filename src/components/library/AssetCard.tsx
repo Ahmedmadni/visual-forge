@@ -5,8 +5,10 @@ import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCat
 import { SaveButton } from "./SaveButton";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/locale";
 
 export function AssetCard({ asset, className }: { asset: LibraryAsset; className?: string }) {
+  const { locale, t } = useLocale();
   return (
     <article
       className={cn(
@@ -22,7 +24,7 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
         to="/components/$slug"
         params={{ slug: asset.slug }}
         className="focus-ring block"
-        aria-label={`Open ${asset.name}`}
+        aria-label={t("asset.open", { name: asset.name })}
       >
         <div
           className={cn(
@@ -68,7 +70,7 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
           <span className="flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
             {asset.animated && <Icon name="Zap" className="size-3 text-primary" />}
             <Icon name="Bookmark" className="size-3" />
-            {asset.saves.toLocaleString()}
+            {asset.saves.toLocaleString(locale)}
           </span>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useCommandPalette } from "@/lib/command-palette";
 import { searchAssets, searchSuggestions, type SearchHit } from "@/data/search";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
+import { useLocale, type TranslationKey } from "@/lib/locale";
 
 const groupOrder = ["Components", "Animations", "Icons", "Colors"] as const;
 
@@ -12,6 +13,7 @@ export function CommandPalette() {
   const { open, setOpen, query, setQuery } = useCommandPalette();
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
+  const { t } = useLocale();
 
   const hits = useMemo(() => searchAssets(query).slice(0, 24), [query]);
 
@@ -51,7 +53,7 @@ export function CommandPalette() {
           }
         }}
       >
-        <DialogTitle className="sr-only">Search the library</DialogTitle>
+        <DialogTitle className="sr-only">{t("search.title")}</DialogTitle>
 
         <div className="flex items-center gap-2 border-b border-border px-4">
           <Icon name="Search" className="size-4 text-muted-foreground" />
@@ -59,7 +61,7 @@ export function CommandPalette() {
             autoFocus
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search components, animations, icons, palettes…"
+            placeholder={t("search.placeholder")}
             className="h-12 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
           />
           <kbd className="rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -85,13 +87,15 @@ export function CommandPalette() {
 
           {grouped.length === 0 && (
             <p className="p-6 text-center text-[13px] text-muted-foreground">
-              No matches for “{query}”.
+              {t("search.noMatches", { query })}
             </p>
           )}
 
           {grouped.map(({ group, items }) => (
             <div key={group} className="pb-2">
-              <p className="label-mono px-2 py-1.5">{group}</p>
+              <p className="label-mono px-2 py-1.5">
+                {t(`search.group.${group}` as TranslationKey)}
+              </p>
               {items.map((hit) => {
                 const index = orderedHits.indexOf(hit);
                 return (
@@ -101,7 +105,7 @@ export function CommandPalette() {
                     onMouseEnter={() => setActive(index)}
                     onClick={() => go(hit)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors",
+                      "flex w-full items-center gap-3 rounded-md px-2 py-2 text-start transition-colors",
                       index === active ? "bg-surface-muted" : "hover:bg-surface-muted/60",
                     )}
                   >
@@ -112,7 +116,10 @@ export function CommandPalette() {
                         {hit.subtitle}
                       </span>
                     </span>
-                    <Icon name="ArrowRight" className="size-3.5 text-muted-foreground" />
+                    <Icon
+                      name="ArrowRight"
+                      className="size-3.5 text-muted-foreground rtl:rotate-180"
+                    />
                   </button>
                 );
               })}

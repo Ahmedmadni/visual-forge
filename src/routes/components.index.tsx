@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { AssetBrowser } from "@/components/library/AssetBrowser";
 import { componentAssets } from "@/data/components";
+import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/components/")({
   head: () => ({
@@ -24,13 +25,14 @@ export const Route = createFileRoute("/components/")({
 
 function ComponentsIndex() {
   const assets = componentAssets.filter((asset) => asset.type === "component");
+  const { t } = useLocale();
 
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Components"
-        title="UI Components"
-        description="Individual interface parts you can drop into an existing layout. Every card is a real, interactive render — hover it before you open the workspace."
+        eyebrow={t("components.eyebrow")}
+        title={t("components.title")}
+        description={t("components.description")}
       />
       <AssetBrowser assets={assets} />
     </PageBody>

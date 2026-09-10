@@ -5,16 +5,10 @@ import { frameworks, styleTraits, assetTypes } from "@/data/tags";
 import { AssetCard } from "./AssetCard";
 import { FilterBar, type FilterGroup } from "./FilterBar";
 import { Icon } from "@/lib/icon";
+import { useLocale } from "@/lib/locale";
 
 const INITIAL_VISIBLE_COUNT = 60;
 const LOAD_MORE_COUNT = 60;
-
-const sortOptions = [
-  { value: "trending", label: "Trending" },
-  { value: "newest", label: "Newest" },
-  { value: "popular", label: "Most saved" },
-  { value: "az", label: "A–Z" },
-];
 
 export function AssetBrowser({
   assets,
@@ -25,6 +19,7 @@ export function AssetBrowser({
   showTypeFilter?: boolean;
   showCategoryFilter?: boolean;
 }) {
+  const { locale, t } = useLocale();
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
   const [category, setCategory] = useState("all");
@@ -76,21 +71,21 @@ export function AssetBrowser({
   if (showTypeFilter) {
     groups.push({
       id: "type",
-      label: "Type",
+      label: t("filter.type"),
       value: type,
       onChange: setType,
-      options: [{ value: "all", label: "All" }, ...assetTypes],
+      options: [{ value: "all", label: t("filter.all") }, ...assetTypes],
     });
   }
 
   if (showCategoryFilter && usedCategories.length > 1) {
     groups.push({
       id: "category",
-      label: "Category",
+      label: t("filter.category"),
       value: category,
       onChange: setCategory,
       options: [
-        { value: "all", label: "All" },
+        { value: "all", label: t("filter.all") },
         ...usedCategories.map((item) => ({ value: item.slug, label: item.name })),
       ],
     });
@@ -99,17 +94,17 @@ export function AssetBrowser({
   groups.push(
     {
       id: "framework",
-      label: "Framework",
+      label: t("filter.framework"),
       value: framework,
       onChange: setFramework,
-      options: [{ value: "all", label: "All" }, ...frameworks],
+      options: [{ value: "all", label: t("filter.all") }, ...frameworks],
     },
     {
       id: "style",
-      label: "Style",
+      label: t("filter.style"),
       value: style,
       onChange: setStyle,
-      options: [{ value: "all", label: "All" }, ...styleTraits],
+      options: [{ value: "all", label: t("filter.all") }, ...styleTraits],
     },
   );
 
@@ -122,10 +117,15 @@ export function AssetBrowser({
         resultCount={results.length}
         sort={{
           id: "sort",
-          label: "Sort",
+          label: t("filter.sort"),
           value: sort,
           onChange: setSort,
-          options: sortOptions,
+          options: [
+            { value: "trending", label: t("sort.trending") },
+            { value: "newest", label: t("sort.newest") },
+            { value: "popular", label: t("sort.popular") },
+            { value: "az", label: t("sort.az") },
+          ],
         }}
       />
 
@@ -146,15 +146,19 @@ export function AssetBrowser({
           {remaining > 0 && (
             <div className="flex flex-col items-center gap-2 border-t border-border pt-5">
               <p className="font-mono text-[11px] text-muted-foreground">
-                Showing {visibleResults.length.toLocaleString()} of{" "}
-                {results.length.toLocaleString()} matches
+                {t("browser.showing", {
+                  visible: visibleResults.length.toLocaleString(locale),
+                  total: results.length.toLocaleString(locale),
+                })}
               </p>
               <button
                 type="button"
                 onClick={() => setVisibleCount((current) => current + LOAD_MORE_COUNT)}
                 className="focus-ring inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-[13px] font-medium transition-colors hover:border-border-strong hover:bg-surface-muted"
               >
-                Load {Math.min(LOAD_MORE_COUNT, remaining)} more
+                {t("browser.loadMore", {
+                  count: Math.min(LOAD_MORE_COUNT, remaining).toLocaleString(locale),
+                })}
                 <Icon name="ChevronDown" className="size-3.5" />
               </button>
             </div>
@@ -166,17 +170,20 @@ export function AssetBrowser({
 }
 
 export function EmptyState({
-  title = "No matches",
-  description = "Try loosening a filter or searching a different term.",
+  title,
+  description,
 }: {
   title?: string;
   description?: string;
 }) {
+  const { t } = useLocale();
   return (
     <div className="grid place-items-center gap-2 rounded-lg border border-dashed border-border bg-surface py-16 text-center">
       <Icon name="SearchX" className="size-6 text-muted-foreground" />
-      <p className="font-display text-[15px] font-semibold">{title}</p>
-      <p className="max-w-sm text-[13px] text-muted-foreground">{description}</p>
+      <p className="font-display text-[15px] font-semibold">{title ?? t("empty.title")}</p>
+      <p className="max-w-sm text-[13px] text-muted-foreground">
+        {description ?? t("empty.description")}
+      </p>
     </div>
   );
 }
