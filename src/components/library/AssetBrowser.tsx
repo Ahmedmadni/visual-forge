@@ -133,9 +133,13 @@ export function AssetBrowser({
         <EmptyState />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-            {visibleResults.map((asset) => (
-              <AssetCard key={asset.id} asset={asset} />
+          <div className="grid auto-rows-auto gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {visibleResults.map((asset, index) => (
+              <AssetCard
+                key={asset.id}
+                asset={asset}
+                className={index % 11 === 0 ? "lg:col-span-2" : ""}
+              />
             ))}
           </div>
 
