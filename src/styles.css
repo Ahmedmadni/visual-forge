@@ -237,6 +237,22 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  html[dir="rtl"] {
+    font-synthesis: none;
+  }
+
+  html[dir="rtl"] body {
+    text-align: right;
+  }
+
+  html[dir="rtl"] code,
+  html[dir="rtl"] pre,
+  html[dir="rtl"] kbd,
+  html[dir="rtl"] [data-code-direction] {
+    direction: ltr;
+    text-align: left;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
