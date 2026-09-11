@@ -1,12 +1,12 @@
+import { componentAssets } from "./components";
 import type { Category } from "./types";
 
-export const categories: Category[] = [
+const categoryDefinitions: Omit<Category, "count">[] = [
   {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",
     icon: "MousePointerClick",
-    count: 252,
     blurb: "CTAs, icon buttons, magnetic, beam, ripple and spatial variants",
   },
   {
@@ -14,7 +14,6 @@ export const categories: Category[] = [
     slug: "navigation",
     name: "Navigation",
     icon: "Menu",
-    count: 252,
     blurb: "Navbars, docks, sidebars, mega menus and command navigation",
   },
   {
@@ -22,7 +21,6 @@ export const categories: Category[] = [
     slug: "cards",
     name: "Cards",
     icon: "Square",
-    count: 252,
     blurb: "Content, analytics, bento, media, profile and spatial cards",
   },
   {
@@ -30,7 +28,6 @@ export const categories: Category[] = [
     slug: "forms",
     name: "Forms",
     icon: "TextCursorInput",
-    count: 250,
     blurb: "Inputs, uploaders, validation, search and multi-step flows",
   },
   {
@@ -38,7 +35,6 @@ export const categories: Category[] = [
     slug: "hero",
     name: "Hero",
     icon: "Sparkles",
-    count: 251,
     blurb: "Spotlights, terminals, bento, device, spatial and editorial heroes",
   },
   {
@@ -46,7 +42,6 @@ export const categories: Category[] = [
     slug: "pricing",
     name: "Pricing",
     icon: "BadgeDollarSign",
-    count: 251,
     blurb: "Tier cards, usage pricing, calculators and comparison matrices",
   },
   {
@@ -54,7 +49,6 @@ export const categories: Category[] = [
     slug: "testimonials",
     name: "Testimonials",
     icon: "Quote",
-    count: 250,
     blurb: "Quote walls, carousels, case-study metrics and social proof",
   },
   {
@@ -62,7 +56,6 @@ export const categories: Category[] = [
     slug: "footers",
     name: "Footers",
     icon: "PanelBottom",
-    count: 250,
     blurb: "Sitemaps, newsletters, directories, trust and global footers",
   },
   {
@@ -70,7 +63,6 @@ export const categories: Category[] = [
     slug: "loaders",
     name: "Loaders",
     icon: "LoaderCircle",
-    count: 251,
     blurb: "Spinners, skeletons, progress, AI thinking and streaming states",
   },
   {
@@ -78,7 +70,6 @@ export const categories: Category[] = [
     slug: "tables",
     name: "Tables",
     icon: "Table",
-    count: 251,
     blurb: "Data grids, ledgers, editable rows, matrices and realtime tables",
   },
   {
@@ -86,7 +77,6 @@ export const categories: Category[] = [
     slug: "modals",
     name: "Modals",
     icon: "Layers",
-    count: 251,
     blurb: "Dialogs, sheets, command surfaces, workflows and lightboxes",
   },
   {
@@ -94,12 +84,23 @@ export const categories: Category[] = [
     slug: "tabs",
     name: "Tabs",
     icon: "Rows3",
-    count: 251,
     blurb: "Segmented, underline, vertical, workspace and responsive tabs",
   },
 ];
 
-export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
+export const categories: Category[] = categoryDefinitions.map((category) => ({
+  ...category,
+  count: componentAssets.filter((asset) => asset.categorySlug === category.slug).length,
+}));
 
-/** Previous library headline count plus the 3,000-record 2026 expansion. */
-export const totalAssetCount = 7182;
+export const categoryBySlug = (slug: string) => categories.find((category) => category.slug === slug);
+
+/**
+ * Exact size of the local component/section/effect catalog currently loaded by the browser.
+ * This intentionally does not claim to include separate animation, icon, palette, typography,
+ * template or Supabase production datasets.
+ */
+export const componentCatalogCount = componentAssets.length;
+
+/** @deprecated Prefer componentCatalogCount so the scope is explicit. */
+export const totalAssetCount = componentCatalogCount;
