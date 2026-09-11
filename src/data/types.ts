@@ -95,13 +95,15 @@ export interface LibraryAsset {
   family?: string;
   visualMode?: string;
   /**
-   * Behavioral metrics are optional. They must only be populated when backed by real tracked data.
-   * Local concept generation must not synthesize these values.
+   * Legacy behavioral metadata. It must never be presented as real user activity unless
+   * metricsVerified is explicitly true. Generated concepts currently keep these fields
+   * only for backward compatibility with older local data contracts.
    */
-  saves?: number;
-  addedAt?: string;
-  trendScore?: number;
-  popularity?: number;
+  saves: number;
+  addedAt: string;
+  trendScore: number;
+  popularity: number;
+  metricsVerified?: boolean;
   controls?: ControlDef[];
   code?: CodeSample[];
   implementationPrompt?: string;
