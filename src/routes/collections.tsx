@@ -9,6 +9,7 @@ import { iconAssets } from "@/data/icons";
 import { palettes } from "@/data/palettes";
 import { fontPairings } from "@/data/typography";
 import { useCollections } from "@/lib/collections";
+import { useLocale, type TranslationKey } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
 
@@ -19,66 +20,99 @@ export const Route = createFileRoute("/collections")({
       {
         name: "description",
         content:
-          "Your saved components, animations, icons, palettes and type pairings, grouped into local collections.",
+          "Your locally saved components, animations, icons, palettes and type pairings, grouped into browser collections.",
       },
       { property: "og:title", content: "Collections — FABRIK" },
       {
         property: "og:description",
-        content: "Everything you saved while browsing the library, grouped by collection.",
+        content: "Assets saved in the current browser collection state.",
       },
     ],
   }),
   component: Collections,
 });
 
+type OtherLabelKey =
+  | "collections.label.animation"
+  | "collections.label.icon"
+  | "collections.label.palette"
+  | "collections.label.typePairing";
+
 type ResolvedItem =
   | { kind: "component"; id: string; asset: (typeof componentAssets)[number] }
-  | { kind: "other"; id: string; name: string; label: string; icon: string; swatches?: string[] };
+  | {
+      kind: "other";
+      id: string;
+      name: string;
+      labelKey: OtherLabelKey;
+      icon: string;
+      swatches?: string[];
+    };
 
 function resolve(id: string): ResolvedItem | null {
-  const component = componentAssets.find((a) => a.id === id);
+  const component = componentAssets.find((asset) => asset.id === id);
   if (component) return { kind: "component", id, asset: component };
 
-  const animation = animationAssets.find((a) => a.id === id);
+  const animation = animationAssets.find((asset) => asset.id === id);
   if (animation)
-    return { kind: "other", id, name: animation.name, label: "Animation", icon: "Wand2" };
+    return {
+      kind: "other",
+      id,
+      name: animation.name,
+      labelKey: "collections.label.animation",
+      icon: "Wand2",
+    };
 
-  const icon = iconAssets.find((a) => a.id === id);
-  if (icon) return { kind: "other", id, name: icon.name, label: "Icon", icon: icon.icon };
+  const icon = iconAssets.find((asset) => asset.id === id);
+  if (icon)
+    return {
+      kind: "other",
+      id,
+      name: icon.name,
+      labelKey: "collections.label.icon",
+      icon: icon.icon,
+    };
 
-  const palette = palettes.find((a) => a.id === id);
+  const palette = palettes.find((asset) => asset.id === id);
   if (palette)
     return {
       kind: "other",
       id,
       name: palette.name,
-      label: "Palette",
+      labelKey: "collections.label.palette",
       icon: "Swatch",
       swatches: palette.colors,
     };
 
-  const pairing = fontPairings.find((a) => a.id === id);
+  const pairing = fontPairings.find((asset) => asset.id === id);
   if (pairing)
-    return { kind: "other", id, name: pairing.name, label: "Type pairing", icon: "Type" };
+    return {
+      kind: "other",
+      id,
+      name: pairing.name,
+      labelKey: "collections.label.typePairing",
+      icon: "Type",
+    };
 
   return null;
 }
 
 function Collections() {
   const { collections, savedIds, createCollection, toggleInCollection } = useCollections();
+  const { locale, t } = useLocale();
   const [activeId, setActiveId] = useState("all");
   const [newName, setNewName] = useState("");
 
-  const active = collections.find((c) => c.id === activeId);
+  const active = collections.find((collection) => collection.id === activeId);
   const ids = active ? active.itemIds : savedIds;
   const items = ids.map(resolve).filter((item): item is ResolvedItem => item !== null);
 
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Collections"
-        title="Saved assets"
-        description="Collections live in this session only — a lightweight scratchpad for the parts you are assembling right now."
+        eyebrow={t("collections.eyebrow")}
+        title={t("collections.title")}
+        description={t("collections.description")}
         actions={
           <form
             onSubmit={(event) => {
@@ -92,7 +126,7 @@ function Collections() {
             <input
               value={newName}
               onChange={(event) => setNewName(event.target.value)}
-              placeholder="New collection name"
+              placeholder={t("collections.newName")}
               className="focus-ring w-44 rounded-md border border-border bg-surface px-3 py-2 text-[13px]"
             />
             <button
@@ -100,7 +134,7 @@ function Collections() {
               className="focus-ring inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-[13px] font-medium text-background transition-opacity hover:opacity-90"
             >
               <Icon name="Plus" className="size-4" />
-              Create
+              {t("collections.create")}
             </button>
           </form>
         }
@@ -110,8 +144,8 @@ function Collections() {
         <Chip
           active={activeId === "all"}
           onClick={() => setActiveId("all")}
-          label="All saved"
-          count={savedIds.length}
+          label={t("collections.allSaved")}
+          count={savedIds.length.toLocaleString(locale)}
         />
         {collections.map((collection) => (
           <Chip
@@ -119,7 +153,7 @@ function Collections() {
             active={activeId === collection.id}
             onClick={() => setActiveId(collection.id)}
             label={collection.name}
-            count={collection.itemIds.length}
+            count={collection.itemIds.length.toLocaleString(locale)}
           />
         ))}
       </div>
@@ -127,15 +161,15 @@ function Collections() {
       {items.length === 0 ? (
         <div className="flex flex-col items-center gap-4">
           <EmptyState
-            title="Nothing saved yet"
-            description="Use the bookmark button on any card to file it into a collection."
+            title={t("collections.emptyTitle")}
+            description={t("collections.emptyDescription")}
           />
           <Link
             to="/explore"
             className="focus-ring inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-surface-muted"
           >
             <Icon name="Compass" className="size-4" />
-            Browse the library
+            {t("collections.browse")}
           </Link>
         </div>
       ) : (
@@ -158,12 +192,12 @@ function Collections() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-medium">{item.name}</p>
-                  <p className="label-mono mt-0.5">{item.label}</p>
+                  <p className="label-mono mt-0.5">{t(item.labelKey as TranslationKey)}</p>
                 </div>
                 {active && (
                   <button
                     type="button"
-                    aria-label="Remove from collection"
+                    aria-label={t("collections.remove")}
                     onClick={() => toggleInCollection(active.id, item.id)}
                     className="focus-ring grid size-8 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
                   >
@@ -188,7 +222,7 @@ function Chip({
   active: boolean;
   onClick: () => void;
   label: string;
-  count: number;
+  count: string;
 }) {
   return (
     <button
