@@ -4,6 +4,7 @@ import { categories } from "@/data/categories";
 import { frameworks, styleTraits, assetTypes } from "@/data/tags";
 import { AssetCard } from "./AssetCard";
 import { FilterBar, type FilterGroup } from "./FilterBar";
+import { isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
 import { Icon } from "@/lib/icon";
 import { useLocale } from "@/lib/locale";
 
@@ -25,7 +26,7 @@ export function AssetBrowser({
   const [category, setCategory] = useState("all");
   const [framework, setFramework] = useState("all");
   const [style, setStyle] = useState("all");
-  const [sort, setSort] = useState("trending");
+  const [sort, setSort] = useState("az");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const usedCategories = useMemo(() => {
@@ -38,7 +39,12 @@ export function AssetBrowser({
     const filtered = assets.filter((asset) => {
       if (type !== "all" && asset.type !== type) return false;
       if (category !== "all" && asset.categorySlug !== category) return false;
-      if (framework !== "all" && !asset.frameworks.includes(framework as never)) return false;
+
+      // Generated concept records currently ship with prompts, not verified framework code.
+      // Do not let a framework filter imply implementation coverage that does not exist.
+      const verifiedFrameworks = isGeneratedCatalogAsset(asset) ? [] : asset.frameworks;
+      if (framework !== "all" && !verifiedFrameworks.includes(framework as never)) return false;
+
       if (style !== "all" && asset.style !== style) return false;
       if (
         q &&
@@ -52,12 +58,10 @@ export function AssetBrowser({
     });
 
     return [...filtered].sort((a, b) => {
-      if (sort === "newest") return b.addedAt.localeCompare(a.addedAt);
-      if (sort === "popular") return b.saves - a.saves;
-      if (sort === "az") return a.name.localeCompare(b.name);
-      return b.trendScore - a.trendScore;
+      const comparison = a.name.localeCompare(b.name, locale);
+      return sort === "za" ? -comparison : comparison;
     });
-  }, [assets, query, type, category, framework, style, sort]);
+  }, [assets, query, type, category, framework, style, sort, locale]);
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_COUNT);
@@ -121,10 +125,8 @@ export function AssetBrowser({
           value: sort,
           onChange: setSort,
           options: [
-            { value: "trending", label: t("sort.trending") },
-            { value: "newest", label: t("sort.newest") },
-            { value: "popular", label: t("sort.popular") },
             { value: "az", label: t("sort.az") },
+            { value: "za", label: t("sort.za") },
           ],
         }}
       />
