@@ -80,6 +80,7 @@ export interface AssetImplementation {
   installInstructions: string | null;
   frameworkVersionConstraint: string | null;
   target: ImplementationTarget;
+  /** Derived from the target ordering because implementations no longer have sort_order. */
   sortOrder: number;
 }
 export interface PromptAgent {
@@ -94,8 +95,9 @@ export interface PromptTemplate {
   title: string;
   templateText: string;
   requiredPlaceholders: string[];
-  targetId: string;
+  targetId: string | null;
   agent: PromptAgent;
+  /** Derived from the prompt-agent ordering because prompt_templates has no sort_order. */
   sortOrder: number;
 }
 export interface AssetDetail extends AssetSummary {

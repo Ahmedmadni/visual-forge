@@ -8,6 +8,7 @@ import { SaveButton } from "@/components/library/SaveButton";
 import { animationAssets, animationCategories } from "@/data/animations";
 import type { AnimationAsset } from "@/data/types";
 import { Icon } from "@/lib/icon";
+import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/animations")({
   head: () => ({
@@ -16,12 +17,12 @@ export const Route = createFileRoute("/animations")({
       {
         name: "description",
         content:
-          "Entrance, hover, scroll, click and text animations you can play, replay and copy as Tailwind, CSS or React.",
+          "Entrance, hover, scroll, click and text animation records with live previews and stored duration/easing metadata.",
       },
       { property: "og:title", content: "Animation Library — FABRIK" },
       {
         property: "og:description",
-        content: "Play and replay real motion previews, then copy the exact keyframes.",
+        content: "Play and replay motion previews stored in the FABRIK animation library.",
       },
     ],
   }),
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/animations")({
 function Animations() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const { locale, t } = useLocale();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -45,9 +47,9 @@ function Animations() {
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Animations"
-        title="Animation Library"
-        description="Every card runs the real animation — press Play to replay it, hover or click the interactive ones. Durations and easings are the shipped values, not guesses."
+        eyebrow={t("animations.eyebrow")}
+        title={t("animations.title")}
+        description={t("animations.description")}
       />
 
       <FilterBar
@@ -57,18 +59,20 @@ function Animations() {
         groups={[
           {
             id: "category",
-            label: "Category",
+            label: t("animations.category"),
             value: category,
             onChange: setCategory,
             options: [
-              { value: "all", label: "All" },
-              ...animationCategories.map((c) => ({ value: c.value, label: c.label })),
+              { value: "all", label: t("filter.all") },
+              ...animationCategories.map((item) => ({ value: item.value, label: item.label })),
             ],
           },
         ]}
       />
 
-      <p className="label-mono">{results.length} animations</p>
+      <p className="label-mono">
+        {t("animations.count", { count: results.length.toLocaleString(locale) })}
+      </p>
 
       {results.length === 0 ? (
         <EmptyState />
@@ -86,6 +90,7 @@ function Animations() {
 function AnimationCard({ asset }: { asset: AnimationAsset }) {
   const [playKey, setPlayKey] = useState(0);
   const interactive = asset.preview === "magnetic-hover" || asset.preview === "ripple-click";
+  const { t } = useLocale();
 
   return (
     <article className="panel group flex flex-col overflow-hidden">
@@ -94,16 +99,16 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
         {!interactive && (
           <button
             type="button"
-            onClick={() => setPlayKey((k) => k + 1)}
-            className="focus-ring absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/90 px-2.5 py-1.5 text-[12px] font-medium opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            onClick={() => setPlayKey((key) => key + 1)}
+            className="focus-ring absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/90 px-2.5 py-1.5 text-[12px] font-medium opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
           >
             <Icon name={playKey === 0 ? "Play" : "RotateCcw"} className="size-3.5" />
-            {playKey === 0 ? "Play" : "Replay"}
+            {playKey === 0 ? t("animations.play") : t("animations.replay")}
           </button>
         )}
         {interactive && (
-          <span className="absolute bottom-2.5 right-2.5 rounded-md border border-border bg-surface/90 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur">
-            {asset.preview === "magnetic-hover" ? "Hover me" : "Click me"}
+          <span className="absolute bottom-2.5 end-2.5 rounded-md border border-border bg-surface/90 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur">
+            {asset.preview === "magnetic-hover" ? t("animations.hoverMe") : t("animations.clickMe")}
           </span>
         )}
       </div>
@@ -119,11 +124,11 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
         <p className="text-[13px] leading-relaxed text-muted-foreground">{asset.description}</p>
         <dl className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 font-mono text-[11px] text-muted-foreground">
           <div className="flex gap-1.5">
-            <dt>duration</dt>
+            <dt>{t("animations.duration")}</dt>
             <dd className="text-foreground">{asset.duration}</dd>
           </div>
           <div className="flex gap-1.5">
-            <dt>easing</dt>
+            <dt>{t("animations.easing")}</dt>
             <dd className="text-foreground">{asset.easing}</dd>
           </div>
         </dl>

@@ -15,6 +15,7 @@ import type {
 type AssetRow = Tables<"assets">;
 type TypeRow = Tables<"asset_types">;
 type CategoryRow = Tables<"categories">;
+
 export function mapAsset(row: AssetRow, type: TypeRow, category: CategoryRow | null): AssetSummary {
   return {
     id: row.id,
@@ -33,6 +34,7 @@ export function mapAsset(row: AssetRow, type: TypeRow, category: CategoryRow | n
     publishedAt: row.published_at,
   };
 }
+
 export const mapVariant = (row: Tables<"asset_variants">): AssetVariant => ({
   id: row.id,
   slug: row.slug,
@@ -42,20 +44,23 @@ export const mapVariant = (row: Tables<"asset_variants">): AssetVariant => ({
   defaultValues: toCanonicalValues(row.default_values),
   sortOrder: row.sort_order,
 });
+
 export const mapTag = (row: Tables<"tags">, sortOrder: number): AssetTag => ({
   id: row.id,
   slug: row.slug,
-  name: row.name,
+  name: row.display_name,
   sortOrder,
 });
+
 export const mapPreview = (row: Tables<"preview_configs">): AssetPreviewConfig => ({
   id: row.id,
   previewKey: row.preview_key,
-  config: row.config,
+  config: row.props,
   isPrimary: row.is_primary,
-  variantId: row.asset_variant_id,
+  variantId: row.variant_id,
   sortOrder: row.sort_order,
 });
+
 export function mapControl(row: Tables<"customization_controls">): CustomizationControl {
   const type =
     row.control_type === "boolean"
@@ -65,6 +70,7 @@ export function mapControl(row: Tables<"customization_controls">): Customization
         : row.control_type === "color"
           ? "color"
           : "text";
+
   return {
     id: row.id,
     key: toCanonicalKey(row.key),
@@ -75,18 +81,20 @@ export function mapControl(row: Tables<"customization_controls">): Customization
     max: row.max_value,
     step: row.step_value,
     unit: row.unit,
-    helpText: row.help_text,
+    helpText: row.description,
     sortOrder: row.sort_order,
   };
 }
+
 export const mapTarget = (row: Tables<"implementation_targets">): ImplementationTarget => ({
   id: row.id,
   key: row.key,
   name: row.name,
-  framework: row.framework,
+  framework: row.framework_key,
   language: row.language,
   sortOrder: row.sort_order,
 });
+
 export function mapImplementation(
   row: Tables<"implementations">,
   target: ImplementationTarget,
@@ -100,20 +108,23 @@ export function mapImplementation(
     installInstructions: row.install_instructions,
     frameworkVersionConstraint: row.framework_version_constraint,
     target,
-    sortOrder: row.sort_order,
+    sortOrder: target.sortOrder,
   };
 }
+
 export const mapAgent = (row: Tables<"prompt_agents">): PromptAgent => ({
   id: row.id,
   key: row.key,
-  name: row.name,
+  name: row.display_name,
   description: row.description,
   sortOrder: row.sort_order,
 });
+
 export function mapPrompt(row: Tables<"prompt_templates">, agent: PromptAgent): PromptTemplate {
   const required = Array.isArray(row.required_placeholders)
     ? row.required_placeholders.filter((item): item is string => typeof item === "string")
     : [];
+
   return {
     id: row.id,
     title: row.title,
@@ -121,6 +132,6 @@ export function mapPrompt(row: Tables<"prompt_templates">, agent: PromptAgent): 
     requiredPlaceholders: required,
     targetId: row.implementation_target_id,
     agent,
-    sortOrder: row.sort_order,
+    sortOrder: agent.sortOrder,
   };
 }

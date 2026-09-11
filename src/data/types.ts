@@ -12,6 +12,9 @@ export type Framework = "react" | "vue" | "html" | "tailwind" | "blade" | "svelt
 
 export type StyleTrait = "minimal" | "bold" | "glass" | "neo" | "editorial" | "playful";
 
+export type AssetOrigin = "curated-local" | "generated-concept";
+export type AssetMaturity = "curated" | "concept";
+
 export interface Tag {
   id: string;
   label: string;
@@ -71,16 +74,29 @@ export interface LibraryAsset {
   categoryName: string;
   description: string;
   tags: string[];
+  /** Frameworks with actual implementation samples attached to this local record. */
   frameworks: Framework[];
+  /** Frameworks mentioned by a prompt-only concept as intended implementation targets. */
+  promptTargets?: Framework[];
   style: StyleTrait;
   preview: PreviewKind;
   /** preview canvas prefers a dark surface */
   prefersDark?: boolean;
   animated: boolean;
+  origin?: AssetOrigin;
+  maturity?: AssetMaturity;
+  family?: string;
+  visualMode?: string;
+  /**
+   * Legacy behavioral metadata. It must never be presented as real user activity unless
+   * metricsVerified is explicitly true. Generated concepts currently keep these fields
+   * only for backward compatibility with older local data contracts.
+   */
   saves: number;
   addedAt: string;
   trendScore: number;
   popularity: number;
+  metricsVerified?: boolean;
   controls?: ControlDef[];
   code?: CodeSample[];
   implementationPrompt?: string;

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { PreviewRenderer } from "@/components/library/PreviewRenderer";
 import { componentAssets } from "@/data/components";
+import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
 
 export const Route = createFileRoute("/templates")({
@@ -11,12 +12,12 @@ export const Route = createFileRoute("/templates")({
       {
         name: "description",
         content:
-          "Full page kits assembled from library sections: SaaS landing, dashboard shell, docs site and store front.",
+          "Local template concepts assembled from exact FABRIK component and section records.",
       },
       { property: "og:title", content: "Templates & Design Systems — FABRIK" },
       {
         property: "og:description",
-        content: "Complete page kits assembled from FABRIK sections and components.",
+        content: "Template concepts assembled from existing FABRIK records.",
       },
     ],
   }),
@@ -27,44 +28,44 @@ const templates = [
   {
     id: "tpl-saas",
     name: "SaaS Launch",
-    blurb: "Spotlight hero, bento features, animated pricing and a sitemap footer.",
+    blurb: "Spotlight hero, bento features and animated pricing assembled as a template concept.",
     parts: ["spotlight-hero", "bento-features", "animated-pricing-card"],
     tone: "Marketing",
-    screens: 6,
   },
   {
     id: "tpl-console",
     name: "Operator Console",
-    blurb: "Dense dashboard shell with stat tables, segmented tabs and stacked modals.",
+    blurb:
+      "Dense dashboard shell concept built from stat tables, segmented tabs and stacked modals.",
     parts: ["dense-stat-table", "segmented-tabs", "stacked-modal"],
     tone: "Product",
-    screens: 9,
   },
   {
     id: "tpl-docs",
     name: "Docs & Reference",
-    blurb: "Glass navbar, sidebar navigation, code surfaces and search overlay.",
+    blurb:
+      "Documentation concept composed from the exact local navbar, card and loader records below.",
     parts: ["glass-navbar", "gradient-border-card", "process-loader-card"],
     tone: "Documentation",
-    screens: 5,
   },
   {
     id: "tpl-store",
     name: "Storefront",
-    blurb: "Product grid, floating dock cart, shimmer CTAs and checkout states.",
+    blurb: "Storefront concept assembled from the exact local CTA, dock and bento records below.",
     parts: ["shimmer-button", "floating-dock", "bento-features"],
     tone: "Ecommerce",
-    screens: 7,
   },
-];
+] as const;
 
 function Templates() {
+  const { t } = useLocale();
+
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Templates"
-        title="Templates & Design Systems"
-        description="Pre-assembled page kits. Each template is a composition of library parts, so anything you open here is also editable on its own detail page."
+        eyebrow={t("templates.eyebrow")}
+        title={t("templates.title")}
+        description={t("templates.description")}
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -101,10 +102,7 @@ function Templates() {
                 </p>
 
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {template.screens} screens
-                  </span>
-                  <div className="ml-auto flex flex-wrap gap-1.5">
+                  <div className="ms-auto flex flex-wrap gap-1.5">
                     {parts.map((part) => (
                       <Link
                         key={part!.id}
