@@ -89,10 +89,7 @@ function Icons() {
       />
 
       {results.length === 0 ? (
-        <EmptyState
-          title={t("icons.noMatches")}
-          description={t("icons.noMatchesDescription")}
-        />
+        <EmptyState title={t("icons.noMatches")} description={t("icons.noMatchesDescription")} />
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
           {results.map((asset) => (
