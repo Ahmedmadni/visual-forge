@@ -73,7 +73,10 @@ for (const asset of generatedCatalogAssets) {
   const implementationSamples = asset.code?.filter((sample) => sample.framework !== "prompt") ?? [];
 
   assert(promptSamples.length === 1, `${asset.id} must have exactly one implementation prompt`);
-  assert(promptSamples[0]!.code.trim().length > 0, `${asset.id} has an empty implementation prompt`);
+  assert(
+    promptSamples[0]!.code.trim().length > 0,
+    `${asset.id} has an empty implementation prompt`,
+  );
   assert(
     implementationSamples.length === 0,
     `${asset.id} must not claim verified framework code while it remains a generated concept`,
