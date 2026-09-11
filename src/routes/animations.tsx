@@ -108,9 +108,7 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
         )}
         {interactive && (
           <span className="absolute bottom-2.5 end-2.5 rounded-md border border-border bg-surface/90 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur">
-            {asset.preview === "magnetic-hover"
-              ? t("animations.hoverMe")
-              : t("animations.clickMe")}
+            {asset.preview === "magnetic-hover" ? t("animations.hoverMe") : t("animations.clickMe")}
           </span>
         )}
       </div>
