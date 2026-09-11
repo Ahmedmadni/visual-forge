@@ -161,9 +161,7 @@ export async function getAssetTags(assetId: string): Promise<AssetTag[]> {
     );
   if (tags.error) throw failure(tags.error.message);
 
-  const orderedTags = [...tags.data].sort((a, b) =>
-    a.display_name.localeCompare(b.display_name),
-  );
+  const orderedTags = [...tags.data].sort((a, b) => a.display_name.localeCompare(b.display_name));
   return orderedTags.map((tag, index) => mapTag(tag, index));
 }
 
@@ -272,7 +270,10 @@ export async function getAssetDetail(slug: string): Promise<AssetDetail | null> 
     if (import.meta.env.DEV) {
       const fallback = getCatalogFallback(slug);
       if (fallback) {
-        console.warn("Catalog request failed in development; using the explicit local fallback.", error);
+        console.warn(
+          "Catalog request failed in development; using the explicit local fallback.",
+          error,
+        );
         return fallback;
       }
     }
