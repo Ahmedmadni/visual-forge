@@ -93,7 +93,8 @@ export const categories: Category[] = categoryDefinitions.map((category) => ({
   count: componentAssets.filter((asset) => asset.categorySlug === category.slug).length,
 }));
 
-export const categoryBySlug = (slug: string) => categories.find((category) => category.slug === slug);
+export const categoryBySlug = (slug: string) =>
+  categories.find((category) => category.slug === slug);
 
 /**
  * Exact size of the local component/section/effect catalog currently loaded by the browser.
