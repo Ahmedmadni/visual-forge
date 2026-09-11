@@ -30,14 +30,7 @@ const messages = {
     "header.closeMenu": "Close menu",
     "header.language": "العربية",
     "header.languageLabel": "Switch to Arabic",
-    "components.eyebrow": "Components",
-    "components.title": "UI Components",
-    "components.description":
-      "Individual interface parts you can drop into an existing layout. Concept records are labeled clearly, while curated and production-backed assets keep their own implementation status.",
-    "sections.eyebrow": "Sections",
-    "sections.title": "Page Sections",
-    "sections.description":
-      "Larger compositions for page scaffolding. Concept records are clearly distinguished from assets with curated or production-backed implementations.",
+
     "home.catalogCount": "{count} component & section records",
     "home.titleLine1": "The visual library for",
     "home.titleLine2": "building interfaces",
@@ -50,6 +43,76 @@ const messages = {
     "home.curatedEyebrow": "Curated",
     "home.curatedTitle": "Curated examples",
     "home.allComponents": "All components",
+
+    "components.eyebrow": "Components",
+    "components.title": "UI Components",
+    "components.description":
+      "Individual interface parts you can drop into an existing layout. Concept records are labeled clearly, while curated and production-backed assets keep their own implementation status.",
+    "sections.eyebrow": "Sections",
+    "sections.title": "Page Sections",
+    "sections.description":
+      "Larger compositions for page scaffolding. Concept records are clearly distinguished from assets with curated or production-backed implementations.",
+    "explore.eyebrow": "Explore",
+    "explore.title": "Everything in the local catalog",
+    "explore.description":
+      "Browse the local component, section and effect records in one place. Counts come directly from the loaded dataset; concept records and curated items are labeled separately.",
+    "effects.eyebrow": "Effects",
+    "effects.title": "Visual Effects",
+    "effects.description":
+      "Surface and motion treatments found in the current local catalog. Concept records are labeled as concepts instead of being presented as verified production code.",
+
+    "animations.eyebrow": "Animations",
+    "animations.title": "Animation Library",
+    "animations.description":
+      "Every card runs the actual animation data stored in this library. Durations and easings shown here come from the asset record.",
+    "animations.category": "Category",
+    "animations.count": "{count} animations",
+    "animations.play": "Play",
+    "animations.replay": "Replay",
+    "animations.hoverMe": "Hover me",
+    "animations.clickMe": "Click me",
+    "animations.duration": "duration",
+    "animations.easing": "easing",
+
+    "icons.eyebrow": "Icons",
+    "icons.title": "Animated Icons",
+    "icons.description":
+      "Hover a tile to see its stored motion treatment. Click to copy the JSX name used by the current icon record.",
+    "icons.set": "Set",
+    "icons.noMatches": "No icons match",
+    "icons.noMatchesDescription": "Try a different name or switch the set.",
+    "icons.copySuccess": "{name} icon copied",
+    "icons.copyFailed": "Copy failed — copy the name manually",
+
+    "typography.eyebrow": "Typography",
+    "typography.title": "Pairings & Scale",
+    "typography.description":
+      "Pick a stored pairing and the specimen, scale table and generated tokens below update from that data.",
+    "typography.specimen": "Specimen — {name}",
+    "typography.typeScale": "Type scale",
+
+    "templates.eyebrow": "Templates",
+    "templates.title": "Templates & Design Systems",
+    "templates.description":
+      "Pre-assembled local page compositions made from existing FABRIK records. Each listed part links back to the exact record used.",
+    "templates.screens": "{count} screens",
+
+    "collections.eyebrow": "Collections",
+    "collections.title": "Saved assets",
+    "collections.description":
+      "Collections are stored locally in this browser session as a lightweight scratchpad for the assets you are assembling.",
+    "collections.newName": "New collection name",
+    "collections.create": "Create",
+    "collections.allSaved": "All saved",
+    "collections.emptyTitle": "Nothing saved yet",
+    "collections.emptyDescription": "Use the bookmark button on any card to add it to a collection.",
+    "collections.browse": "Browse the library",
+    "collections.remove": "Remove from collection",
+    "collections.label.animation": "Animation",
+    "collections.label.icon": "Icon",
+    "collections.label.palette": "Palette",
+    "collections.label.typePairing": "Type pairing",
+
     "filter.placeholder": "Filter by name, tag, framework…",
     "filter.type": "Type",
     "filter.category": "Category",
@@ -64,6 +127,7 @@ const messages = {
     "browser.loadMore": "Load {count} more",
     "empty.title": "No matches",
     "empty.description": "Try loosening a filter or searching a different term.",
+
     "asset.open": "Open {name}",
     "asset.type.component": "component",
     "asset.type.section": "section",
@@ -85,11 +149,13 @@ const messages = {
     "asset.related": "Related",
     "asset.pairsWell": "Pairs well with",
     "asset.noVerifiedFrameworks": "No verified framework implementation yet",
+
     "save.save": "Save",
     "save.saved": "Saved",
     "save.toCollection": "Save to collection",
     "save.newCollection": "New collection",
     "save.createCollection": "Create collection",
+
     "search.title": "Search the library",
     "search.placeholder": "Search components, animations, icons, palettes…",
     "search.noMatches": "No matches for “{query}”.",
@@ -97,6 +163,7 @@ const messages = {
     "search.group.Animations": "Animations",
     "search.group.Icons": "Icons",
     "search.group.Colors": "Colors",
+
     "footer.indexed": "{count} component & section records indexed",
     "error.notFound": "Page not found",
     "error.notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
@@ -124,14 +191,7 @@ const messages = {
     "header.closeMenu": "إغلاق القائمة",
     "header.language": "EN",
     "header.languageLabel": "Switch to English",
-    "components.eyebrow": "المكوّنات",
-    "components.title": "مكوّنات واجهة المستخدم",
-    "components.description":
-      "عناصر واجهة مستقلة يمكنك إضافتها إلى أي تخطيط. يتم تمييز سجلات الأفكار بوضوح، بينما تحتفظ العناصر المنسقة والعناصر المرتبطة بالإنتاج بحالة التنفيذ الفعلية الخاصة بها.",
-    "sections.eyebrow": "الأقسام",
-    "sections.title": "أقسام الصفحات",
-    "sections.description":
-      "تكوينات أكبر لبناء هيكل الصفحات. يتم تمييز سجلات الأفكار بوضوح عن العناصر التي تحتوي على تنفيذ منسق أو مرتبط بالإنتاج.",
+
     "home.catalogCount": "{count} سجل مكوّن وقسم",
     "home.titleLine1": "المكتبة البصرية من أجل",
     "home.titleLine2": "بناء واجهات احترافية",
@@ -144,6 +204,76 @@ const messages = {
     "home.curatedEyebrow": "منسقة",
     "home.curatedTitle": "أمثلة منسقة",
     "home.allComponents": "كل المكوّنات",
+
+    "components.eyebrow": "المكوّنات",
+    "components.title": "مكوّنات واجهة المستخدم",
+    "components.description":
+      "عناصر واجهة مستقلة يمكنك إضافتها إلى أي تخطيط. يتم تمييز سجلات الأفكار بوضوح، بينما تحتفظ العناصر المنسقة والعناصر المرتبطة بالإنتاج بحالة التنفيذ الفعلية الخاصة بها.",
+    "sections.eyebrow": "الأقسام",
+    "sections.title": "أقسام الصفحات",
+    "sections.description":
+      "تكوينات أكبر لبناء هيكل الصفحات. يتم تمييز سجلات الأفكار بوضوح عن العناصر التي تحتوي على تنفيذ منسق أو مرتبط بالإنتاج.",
+    "explore.eyebrow": "استكشاف",
+    "explore.title": "كل ما في الكتالوج المحلي",
+    "explore.description":
+      "تصفح سجلات المكوّنات والأقسام والمؤثرات المحلية في مكان واحد. تُحسب الأعداد مباشرة من البيانات المحمّلة، ويتم تمييز سجلات الأفكار عن العناصر المنسقة بوضوح.",
+    "effects.eyebrow": "المؤثرات",
+    "effects.title": "المؤثرات البصرية",
+    "effects.description":
+      "معالجات السطح والحركة الموجودة حاليًا في الكتالوج المحلي. يتم عرض سجلات الأفكار بصفتها أفكارًا بدل تقديمها على أنها كود إنتاج متحقق منه.",
+
+    "animations.eyebrow": "الحركات",
+    "animations.title": "مكتبة الحركات",
+    "animations.description":
+      "كل بطاقة تشغّل بيانات الحركة الفعلية المخزنة في المكتبة. المدد ومنحنيات الحركة المعروضة مأخوذة من سجل العنصر نفسه.",
+    "animations.category": "التصنيف",
+    "animations.count": "{count} حركة",
+    "animations.play": "تشغيل",
+    "animations.replay": "إعادة",
+    "animations.hoverMe": "مرّر المؤشر",
+    "animations.clickMe": "انقر هنا",
+    "animations.duration": "المدة",
+    "animations.easing": "منحنى الحركة",
+
+    "icons.eyebrow": "الأيقونات",
+    "icons.title": "أيقونات متحركة",
+    "icons.description":
+      "مرّر المؤشر على أيقونة لمشاهدة الحركة المخزنة لها. انقر لنسخ اسم JSX المستخدم في سجل الأيقونة الحالي.",
+    "icons.set": "المجموعة",
+    "icons.noMatches": "لا توجد أيقونات مطابقة",
+    "icons.noMatchesDescription": "جرّب اسمًا مختلفًا أو غيّر المجموعة.",
+    "icons.copySuccess": "تم نسخ أيقونة {name}",
+    "icons.copyFailed": "تعذر النسخ — انسخ الاسم يدويًا",
+
+    "typography.eyebrow": "الخطوط",
+    "typography.title": "التوليفات والمقاييس",
+    "typography.description":
+      "اختر توليفة خط مخزنة لتتحدث العينة وجدول الأحجام والتوكنز المولدة من بياناتها مباشرة.",
+    "typography.specimen": "عينة — {name}",
+    "typography.typeScale": "مقياس الخط",
+
+    "templates.eyebrow": "القوالب",
+    "templates.title": "القوالب وأنظمة التصميم",
+    "templates.description":
+      "تكوينات صفحات محلية مجمعة من سجلات FABRIK الموجودة. كل جزء مدرج يرتبط مباشرة بالسجل المستخدم فعليًا.",
+    "templates.screens": "{count} شاشات",
+
+    "collections.eyebrow": "المجموعات",
+    "collections.title": "العناصر المحفوظة",
+    "collections.description":
+      "يتم حفظ المجموعات محليًا في جلسة المتصفح الحالية كمساحة خفيفة لتجميع العناصر التي تعمل عليها.",
+    "collections.newName": "اسم مجموعة جديدة",
+    "collections.create": "إنشاء",
+    "collections.allSaved": "كل المحفوظات",
+    "collections.emptyTitle": "لا توجد عناصر محفوظة بعد",
+    "collections.emptyDescription": "استخدم زر الإشارة المرجعية على أي بطاقة لإضافتها إلى مجموعة.",
+    "collections.browse": "تصفح المكتبة",
+    "collections.remove": "إزالة من المجموعة",
+    "collections.label.animation": "حركة",
+    "collections.label.icon": "أيقونة",
+    "collections.label.palette": "لوحة ألوان",
+    "collections.label.typePairing": "توليفة خطوط",
+
     "filter.placeholder": "صفِّ حسب الاسم أو الوسم أو إطار العمل…",
     "filter.type": "النوع",
     "filter.category": "التصنيف",
@@ -158,6 +288,7 @@ const messages = {
     "browser.loadMore": "عرض {count} إضافية",
     "empty.title": "لا توجد نتائج",
     "empty.description": "جرّب تقليل عوامل التصفية أو استخدام عبارة بحث أخرى.",
+
     "asset.open": "فتح {name}",
     "asset.type.component": "مكوّن",
     "asset.type.section": "قسم",
@@ -179,11 +310,13 @@ const messages = {
     "asset.related": "عناصر مرتبطة",
     "asset.pairsWell": "يتكامل مع",
     "asset.noVerifiedFrameworks": "لا يوجد تنفيذ متحقق منه لإطار عمل حتى الآن",
+
     "save.save": "حفظ",
     "save.saved": "محفوظ",
     "save.toCollection": "حفظ في مجموعة",
     "save.newCollection": "مجموعة جديدة",
     "save.createCollection": "إنشاء مجموعة",
+
     "search.title": "البحث في المكتبة",
     "search.placeholder": "ابحث عن مكوّنات أو حركات أو أيقونات أو لوحات ألوان…",
     "search.noMatches": "لا توجد نتائج لعبارة «{query}».",
@@ -191,6 +324,7 @@ const messages = {
     "search.group.Animations": "الحركات",
     "search.group.Icons": "الأيقونات",
     "search.group.Colors": "الألوان",
+
     "footer.indexed": "تمت فهرسة {count} سجل مكوّن وقسم",
     "error.notFound": "الصفحة غير موجودة",
     "error.notFoundDescription": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
