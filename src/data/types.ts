@@ -6,11 +6,21 @@
  */
 
 export type AssetType =
-  "component" | "section" | "animation" | "icon" | "palette" | "effect" | "template" | "typography";
+  | "component"
+  | "section"
+  | "animation"
+  | "icon"
+  | "palette"
+  | "effect"
+  | "template"
+  | "typography";
 
 export type Framework = "react" | "vue" | "html" | "tailwind" | "blade" | "svelte";
 
 export type StyleTrait = "minimal" | "bold" | "glass" | "neo" | "editorial" | "playful";
+
+export type AssetOrigin = "curated-local" | "generated-concept";
+export type AssetMaturity = "curated" | "concept";
 
 export interface Tag {
   id: string;
@@ -71,23 +81,41 @@ export interface LibraryAsset {
   categoryName: string;
   description: string;
   tags: string[];
+  /** Frameworks with actual implementation samples attached to this local record. */
   frameworks: Framework[];
+  /** Frameworks mentioned by a prompt-only concept as intended implementation targets. */
+  promptTargets?: Framework[];
   style: StyleTrait;
   preview: PreviewKind;
   /** preview canvas prefers a dark surface */
   prefersDark?: boolean;
   animated: boolean;
-  saves: number;
-  addedAt: string;
-  trendScore: number;
-  popularity: number;
+  origin?: AssetOrigin;
+  maturity?: AssetMaturity;
+  family?: string;
+  visualMode?: string;
+  /**
+   * Behavioral metrics are optional. They must only be populated when backed by real tracked data.
+   * Local concept generation must not synthesize these values.
+   */
+  saves?: number;
+  addedAt?: string;
+  trendScore?: number;
+  popularity?: number;
   controls?: ControlDef[];
   code?: CodeSample[];
   implementationPrompt?: string;
 }
 
 export type AnimationCategory =
-  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition";
+  | "hover"
+  | "click"
+  | "entrance"
+  | "scroll"
+  | "loading"
+  | "text"
+  | "background"
+  | "page-transition";
 
 export interface AnimationAsset {
   id: string;
@@ -136,7 +164,14 @@ export interface Palette {
 }
 
 export type SemanticTokenName =
-  "primary" | "secondary" | "accent" | "background" | "surface" | "text" | "muted" | "border";
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "background"
+  | "surface"
+  | "text"
+  | "muted"
+  | "border";
 
 export interface SemanticToken {
   name: SemanticTokenName;
