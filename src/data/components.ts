@@ -1,5 +1,6 @@
 import type { LibraryAsset } from "./types";
 import { generatedCatalogAssets } from "./generated-catalog";
+import { verifiedAssets } from "./verified-assets";
 
 const magneticPrompt = `Implement a "Magnetic Button" component.
 
@@ -394,6 +395,7 @@ export function MagneticButton({
 ];
 
 export const componentAssets: LibraryAsset[] = [
+  ...verifiedAssets,
   ...curatedComponentAssets,
   ...generatedCatalogAssets,
 ];

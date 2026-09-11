@@ -12,8 +12,22 @@ export type Framework = "react" | "vue" | "html" | "tailwind" | "blade" | "svelt
 
 export type StyleTrait = "minimal" | "bold" | "glass" | "neo" | "editorial" | "playful";
 
-export type AssetOrigin = "curated-local" | "generated-concept";
-export type AssetMaturity = "curated" | "concept";
+export type AssetOrigin = "curated-local" | "generated-concept" | "fabrik-original" | "oss-adapted";
+export type AssetMaturity = "curated" | "concept" | "verified";
+
+export type VerifiedCategorySlug =
+  | "actions-buttons"
+  | "verified-navigation"
+  | "forms-inputs"
+  | "data-tables"
+  | "overlays-modals"
+  | "marketing-sections"
+  | "authentication-account"
+  | "ai-chat"
+  | "file-media"
+  | "scheduling-workflow";
+
+export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
 export interface Tag {
   id: string;
@@ -32,7 +46,7 @@ export interface Category {
 }
 
 /** Keys resolved by the preview registry into a real mini UI render. */
-export type PreviewKind =
+export type CuratedPreviewKind =
   | "magnetic-button"
   | "shimmer-button"
   | "gradient-border-card"
@@ -45,6 +59,41 @@ export type PreviewKind =
   | "stat-table"
   | "modal-stack"
   | "segmented-tabs";
+
+export type PreviewKind = CuratedPreviewKind | VerifiedPreviewKey;
+
+export interface AssetSourceMetadata {
+  repositoryUrl: string;
+  revision: string;
+  sourcePath: string;
+}
+
+export interface AssetLicenseMetadata {
+  kind: "project-original" | "open-source";
+  spdx: string;
+  name: string;
+  url?: string;
+}
+
+export interface VerificationEvidence {
+  validator: string;
+  assertion: string;
+}
+
+export interface VerifiedAssetContract {
+  status: "verified";
+  functionalFamily: string;
+  functionalSpec: string;
+  origin: "fabrik-original" | "oss-adapted";
+  source?: AssetSourceMetadata;
+  license: AssetLicenseMetadata;
+  previewKey: VerifiedPreviewKey;
+  previewBehavior: string;
+  accessibility: string;
+  reducedMotion: string;
+  mobileTouch: string;
+  evidence: VerificationEvidence[];
+}
 
 export interface CodeSample {
   framework: Framework | "prompt";
@@ -100,6 +149,15 @@ export interface LibraryAsset {
   controls?: ControlDef[];
   code?: CodeSample[];
   implementationPrompt?: string;
+  verification?: VerifiedAssetContract;
+}
+
+export interface VerifiedLibraryAsset extends LibraryAsset {
+  origin: "fabrik-original" | "oss-adapted";
+  maturity: "verified";
+  preview: VerifiedPreviewKey;
+  verification: VerifiedAssetContract;
+  code: [CodeSample, ...CodeSample[]];
 }
 
 export type AnimationCategory =
