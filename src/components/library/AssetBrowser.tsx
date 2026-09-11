@@ -40,11 +40,8 @@ export function AssetBrowser({
       if (type !== "all" && asset.type !== type) return false;
       if (category !== "all" && asset.categorySlug !== category) return false;
 
-      // Generated concept records currently ship with prompts, not verified framework code.
-      // Do not let a framework filter imply implementation coverage that does not exist.
       const verifiedFrameworks = isGeneratedCatalogAsset(asset) ? [] : asset.frameworks;
       if (framework !== "all" && !verifiedFrameworks.includes(framework as never)) return false;
-
       if (style !== "all" && asset.style !== style) return false;
       if (
         q &&
@@ -71,7 +68,6 @@ export function AssetBrowser({
   const remaining = Math.max(results.length - visibleResults.length, 0);
 
   const groups: FilterGroup[] = [];
-
   if (showTypeFilter) {
     groups.push({
       id: "type",
@@ -171,13 +167,7 @@ export function AssetBrowser({
   );
 }
 
-export function EmptyState({
-  title,
-  description,
-}: {
-  title?: string;
-  description?: string;
-}) {
+export function EmptyState({ title, description }: { title?: string; description?: string }) {
   const { t } = useLocale();
   return (
     <div className="grid place-items-center gap-2 rounded-lg border border-dashed border-border bg-surface py-16 text-center">
