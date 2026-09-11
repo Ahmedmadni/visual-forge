@@ -68,7 +68,9 @@ function Colors() {
   const tokens = useMemo(() => buildTokens(colors), [colors]);
 
   const randomize = () =>
-    setSwatches((prev) => prev.map((swatch) => (swatch.locked ? swatch : { ...swatch, color: randomHex() })));
+    setSwatches((prev) =>
+      prev.map((swatch) => (swatch.locked ? swatch : { ...swatch, color: randomHex() })),
+    );
 
   const setColor = (index: number, color: string) => {
     const normalized = color.toUpperCase();
@@ -98,7 +100,9 @@ function Colors() {
   const cssCode = `:root {\n${tokens.map((token) => `  --${token.name}: ${token.value};`).join("\n")}\n}`;
   const tailwindCode = `@theme {\n${tokens.map((token) => `  --color-${token.name}: ${token.value};`).join("\n")}\n}`;
   const jsonCode = JSON.stringify(
-    Object.fromEntries(tokens.map((token) => [token.name, { value: token.value, role: token.role }])),
+    Object.fromEntries(
+      tokens.map((token) => [token.name, { value: token.value, role: token.role }]),
+    ),
     null,
     2,
   );
