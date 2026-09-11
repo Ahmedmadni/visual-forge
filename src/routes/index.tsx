@@ -20,7 +20,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "FABRIK — Visual library for UI components & motion" },
       {
         property: "og:description",
-        content: "Preview interface concepts and curated implementations with transparent status labels.",
+        content:
+          "Preview interface concepts and curated implementations with transparent status labels.",
       },
     ],
   }),
