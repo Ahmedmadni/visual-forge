@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { PreviewRenderer } from "@/components/library/PreviewRenderer";
+import type { CuratedPreviewKind } from "@/data/types";
 import { componentAssets } from "@/data/components";
 import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
@@ -85,7 +86,7 @@ function Templates() {
                     key={part!.id}
                     className="grid h-[150px] place-items-center overflow-hidden bg-surface-muted p-3"
                   >
-                    <PreviewRenderer kind={part!.preview} scale={0.72} />
+                    <PreviewRenderer kind={part!.preview as CuratedPreviewKind} scale={0.72} />
                   </div>
                 ))}
               </div>

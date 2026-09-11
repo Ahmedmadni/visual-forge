@@ -17,6 +17,7 @@ import { Icon } from "@/lib/icon";
 import { useLocale } from "@/lib/locale";
 import { getAssetDetail } from "@/domain/catalog/repository";
 import { CatalogAssetDetail } from "@/components/library/CatalogAssetDetail";
+import { isVerifiedAsset } from "@/domain/catalog/verified";
 
 export const Route = createFileRoute("/components/$slug")({
   loader: async ({ params }) => {
@@ -60,6 +61,7 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
   const [replayKey, setReplayKey] = useState(0);
   const { direction, t } = useLocale();
   const isConcept = isGeneratedCatalogAsset(asset);
+  const isVerified = isVerifiedAsset(asset);
   const verifiedFrameworks = isConcept ? [] : asset.frameworks;
   const promptTargets = isConcept ? asset.frameworks : [];
   const hasVerifiedCode = asset.code?.some((sample) => sample.framework !== "prompt") ?? false;
@@ -86,7 +88,11 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
           <div className="flex flex-wrap items-center gap-2">
             <p className="label-mono">{asset.type}</p>
             <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-              {isConcept ? t("asset.concept") : t("asset.curated")}
+              {isConcept
+                ? t("asset.concept")
+                : isVerified
+                  ? t("asset.verified")
+                  : t("asset.curated")}
             </span>
             <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
               {hasVerifiedCode ? t("asset.codeAvailable") : t("asset.promptOnly")}
@@ -171,6 +177,13 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
               />
               {promptTargets.length > 0 && (
                 <Row label={t("asset.promptTargets")} value={promptTargets.join(", ")} />
+              )}
+              {isVerified && (
+                <>
+                  <Row label={t("asset.origin")} value={t("asset.originOriginal")} />
+                  <Row label={t("asset.license")} value={asset.verification.license.name} />
+                  <Row label={t("asset.provenance")} value={asset.verification.functionalFamily} />
+                </>
               )}
             </dl>
           </section>

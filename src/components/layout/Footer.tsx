@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { componentCatalogCount } from "@/data/categories";
+import { conceptAssetCount, verifiedAssetCount } from "@/data/categories";
 import { useLocale } from "@/lib/locale";
 
 export function Footer() {
@@ -8,7 +8,11 @@ export function Footer() {
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-6 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-6">
         <p className="label-mono">
-          FABRIK · {t("footer.indexed", { count: componentCatalogCount.toLocaleString(locale) })}
+          FABRIK ·{" "}
+          {t("footer.breakdown", {
+            verified: verifiedAssetCount.toLocaleString(locale),
+            concepts: conceptAssetCount.toLocaleString(locale),
+          })}
         </p>
         <nav className="flex flex-wrap gap-4">
           <Link to="/explore" className="hover:text-foreground">

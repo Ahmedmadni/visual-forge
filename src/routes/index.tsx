@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBody } from "@/components/layout/AppShell";
 import { AssetCard } from "@/components/library/AssetCard";
-import { categories, componentCatalogCount } from "@/data/categories";
+import { categories, conceptAssetCount, verifiedAssetCount } from "@/data/categories";
 import { componentAssets } from "@/data/components";
 import { searchSuggestions } from "@/data/search";
 import { useCommandPalette } from "@/lib/command-palette";
 import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
+import { isVerifiedAsset } from "@/domain/catalog/verified";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { setOpen } = useCommandPalette();
   const { locale, direction, t } = useLocale();
-  const curatedAssets = componentAssets.filter((asset) => !asset.id.startsWith("gen-"));
+  const verifiedAssets = componentAssets.filter(isVerifiedAsset);
 
   return (
     <PageBody>
@@ -48,10 +49,16 @@ function Home() {
         />
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <span className="label-mono flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
-            <Icon name="Blocks" className="size-3" />
-            {t("home.catalogCount", { count: componentCatalogCount.toLocaleString(locale) })}
-          </span>
+          <div className="flex flex-wrap justify-center gap-2">
+            <span className="label-mono flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">
+              <Icon name="BadgeCheck" className="size-3" />
+              {t("home.verifiedCount", { count: verifiedAssetCount.toLocaleString(locale) })}
+            </span>
+            <span className="label-mono flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-300">
+              <Icon name="Lightbulb" className="size-3" />
+              {t("home.conceptCount", { count: conceptAssetCount.toLocaleString(locale) })}
+            </span>
+          </div>
 
           <h1 className="mt-5 font-display text-[38px] font-semibold leading-[1.05] tracking-tight sm:text-[58px]">
             {t("home.titleLine1")}
@@ -132,7 +139,7 @@ function Home() {
           direction={direction}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {curatedAssets.slice(0, 8).map((asset) => (
+          {verifiedAssets.slice(0, 8).map((asset) => (
             <AssetCard key={asset.id} asset={asset} />
           ))}
         </div>

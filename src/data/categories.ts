@@ -1,7 +1,78 @@
 import { componentAssets } from "./components";
 import type { Category } from "./types";
+import { isConceptAsset, isVerifiedAsset } from "@/domain/catalog/verified";
 
 const categoryDefinitions: Omit<Category, "count">[] = [
+  {
+    id: "cat-actions-buttons",
+    slug: "actions-buttons",
+    name: "Actions / Buttons",
+    icon: "MousePointerClick",
+    blurb: "Async, guarded, toggle, recording and reversible actions",
+  },
+  {
+    id: "cat-verified-navigation",
+    slug: "verified-navigation",
+    name: "Navigation",
+    icon: "Navigation",
+    blurb: "Hierarchy, workspaces, pagination, trees and direction switching",
+  },
+  {
+    id: "cat-forms-inputs",
+    slug: "forms-inputs",
+    name: "Forms / Inputs",
+    icon: "TextCursorInput",
+    blurb: "OTP, tags, currency, date ranges, validation and comboboxes",
+  },
+  {
+    id: "cat-data-tables",
+    slug: "data-tables",
+    name: "Data / Tables",
+    icon: "Table",
+    blurb: "Sorting, selection, editing, grouping and server pagination",
+  },
+  {
+    id: "cat-overlays-modals",
+    slug: "overlays-modals",
+    name: "Overlays / Modals",
+    icon: "Layers",
+    blurb: "Dialogs, drawers, popovers, lightboxes, sheets and guided flows",
+  },
+  {
+    id: "cat-marketing-sections",
+    slug: "marketing-sections",
+    name: "Marketing / Sections",
+    icon: "Megaphone",
+    blurb: "Conversion, pricing, proof, comparison and case-study sections",
+  },
+  {
+    id: "cat-authentication-account",
+    slug: "authentication-account",
+    name: "Authentication / Account",
+    icon: "ShieldCheck",
+    blurb: "Sign-in, passkeys, sessions, invitations and account protection",
+  },
+  {
+    id: "cat-ai-chat",
+    slug: "ai-chat",
+    name: "AI / Chat Interfaces",
+    icon: "Bot",
+    blurb: "Streaming, tools, sources, branching, voice and safety states",
+  },
+  {
+    id: "cat-file-media",
+    slug: "file-media",
+    name: "File / Media Management",
+    icon: "FolderOpen",
+    blurb: "Upload, crop, gallery, playback, permissions and version history",
+  },
+  {
+    id: "cat-scheduling-workflow",
+    slug: "scheduling-workflow",
+    name: "Scheduling / Workflow",
+    icon: "CalendarClock",
+    blurb: "Calendars, booking, recurrence, approvals and automation rules",
+  },
   {
     id: "cat-buttons",
     slug: "buttons",
@@ -102,6 +173,20 @@ export const categoryBySlug = (slug: string) =>
  * template or Supabase production datasets.
  */
 export const componentCatalogCount = componentAssets.length;
+
+export const verifiedAssetCount = componentAssets.filter(isVerifiedAsset).length;
+export const conceptAssetCount = componentAssets.filter(isConceptAsset).length;
+
+export const verifiedCountsByCategory = Object.fromEntries(
+  categories
+    .map((category): [string, number] => [
+      category.slug,
+      componentAssets.filter(
+        (asset) => isVerifiedAsset(asset) && asset.categorySlug === category.slug,
+      ).length,
+    ])
+    .filter((entry) => entry[1] > 0),
+) as Record<string, number>;
 
 /** @deprecated Prefer componentCatalogCount so the scope is explicit. */
 export const totalAssetCount = componentCatalogCount;

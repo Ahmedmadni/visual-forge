@@ -32,6 +32,8 @@ const messages = {
     "header.languageLabel": "Switch to Arabic",
 
     "home.catalogCount": "{count} component & section records",
+    "home.verifiedCount": "{count} Verified Designs",
+    "home.conceptCount": "{count} Concepts",
     "home.titleLine1": "The visual library for",
     "home.titleLine2": "building interfaces",
     "home.description":
@@ -40,8 +42,8 @@ const messages = {
     "home.browse": "Browse",
     "home.categories": "Categories",
     "home.exploreEverything": "Explore everything",
-    "home.curatedEyebrow": "Curated",
-    "home.curatedTitle": "Curated examples",
+    "home.curatedEyebrow": "Verified",
+    "home.curatedTitle": "Verified implementations",
     "home.allComponents": "All components",
 
     "components.eyebrow": "Components",
@@ -135,6 +137,7 @@ const messages = {
     "asset.type.effect": "effect",
     "asset.animated": "Animated",
     "asset.concept": "Concept",
+    "asset.verified": "Verified",
     "asset.curated": "Curated",
     "asset.promptOnly": "Prompt available",
     "asset.codeAvailable": "Code available",
@@ -150,6 +153,10 @@ const messages = {
     "asset.related": "Related",
     "asset.pairsWell": "Pairs well with",
     "asset.noVerifiedFrameworks": "No verified framework implementation yet",
+    "asset.origin": "Origin",
+    "asset.originOriginal": "FABRIK original",
+    "asset.license": "License",
+    "asset.provenance": "Functional family",
 
     "save.save": "Save",
     "save.saved": "Saved",
@@ -166,6 +173,7 @@ const messages = {
     "search.group.Colors": "Colors",
 
     "footer.indexed": "{count} component & section records indexed",
+    "footer.breakdown": "{verified} verified · {concepts} concepts",
     "error.notFound": "Page not found",
     "error.notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
     "error.goHome": "Go home",
@@ -195,6 +203,8 @@ const messages = {
     "header.languageLabel": "Switch to English",
 
     "home.catalogCount": "{count} سجل مكوّن وقسم",
+    "home.verifiedCount": "{count} تصميم متحقق منه",
+    "home.conceptCount": "{count} فكرة",
     "home.titleLine1": "المكتبة البصرية من أجل",
     "home.titleLine2": "بناء واجهات احترافية",
     "home.description":
@@ -203,8 +213,8 @@ const messages = {
     "home.browse": "تصفح",
     "home.categories": "التصنيفات",
     "home.exploreEverything": "استكشف الكل",
-    "home.curatedEyebrow": "منسقة",
-    "home.curatedTitle": "أمثلة منسقة",
+    "home.curatedEyebrow": "متحقق منها",
+    "home.curatedTitle": "تنفيذات متحقق منها",
     "home.allComponents": "كل المكوّنات",
 
     "components.eyebrow": "المكوّنات",
@@ -297,6 +307,7 @@ const messages = {
     "asset.type.effect": "مؤثر",
     "asset.animated": "متحرك",
     "asset.concept": "فكرة",
+    "asset.verified": "متحقق منه",
     "asset.curated": "منسق",
     "asset.promptOnly": "برومبت متاح",
     "asset.codeAvailable": "كود متاح",
@@ -312,6 +323,10 @@ const messages = {
     "asset.related": "عناصر مرتبطة",
     "asset.pairsWell": "يتكامل مع",
     "asset.noVerifiedFrameworks": "لا يوجد تنفيذ متحقق منه لإطار عمل حتى الآن",
+    "asset.origin": "الأصل",
+    "asset.originOriginal": "تنفيذ أصلي من FABRIK",
+    "asset.license": "الترخيص",
+    "asset.provenance": "العائلة الوظيفية",
 
     "save.save": "حفظ",
     "save.saved": "محفوظ",
@@ -328,6 +343,7 @@ const messages = {
     "search.group.Colors": "الألوان",
 
     "footer.indexed": "تمت فهرسة {count} سجل مكوّن وقسم",
+    "footer.breakdown": "{verified} متحقق منها · {concepts} فكرة",
     "error.notFound": "الصفحة غير موجودة",
     "error.notFoundDescription": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
     "error.goHome": "العودة للرئيسية",

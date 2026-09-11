@@ -1,15 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import type { LibraryAsset } from "@/data/types";
+import type { CuratedPreviewKind, LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
 import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
 import { SaveButton } from "./SaveButton";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/locale";
+import { VerifiedAssetPreview } from "./VerifiedAssetPreview";
+import { isVerifiedAsset } from "@/domain/catalog/verified";
 
 export function AssetCard({ asset, className }: { asset: LibraryAsset; className?: string }) {
   const { t } = useLocale();
   const isConcept = isGeneratedCatalogAsset(asset);
+  const isVerified = isVerifiedAsset(asset);
   const hasVerifiedCode = asset.code?.some((sample) => sample.framework !== "prompt") ?? false;
 
   return (
@@ -37,8 +40,10 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
         >
           {isConcept ? (
             <GeneratedCatalogPreview asset={asset} />
+          ) : isVerified ? (
+            <VerifiedAssetPreview asset={asset} />
           ) : (
-            <PreviewRenderer kind={asset.preview} />
+            <PreviewRenderer kind={asset.preview as CuratedPreviewKind} />
           )}
         </div>
       </Link>
@@ -65,10 +70,12 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
               "rounded-full border px-2 py-0.5 font-mono text-[10px]",
               isConcept
                 ? "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                : "border-border text-muted-foreground",
+                : isVerified
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-border text-muted-foreground",
             )}
           >
-            {isConcept ? t("asset.concept") : t("asset.curated")}
+            {isConcept ? t("asset.concept") : isVerified ? t("asset.verified") : t("asset.curated")}
           </span>
 
           <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
