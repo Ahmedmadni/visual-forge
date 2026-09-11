@@ -105,7 +105,8 @@ const messages = {
     "collections.create": "Create",
     "collections.allSaved": "All saved",
     "collections.emptyTitle": "Nothing saved yet",
-    "collections.emptyDescription": "Use the bookmark button on any card to add it to a collection.",
+    "collections.emptyDescription":
+      "Use the bookmark button on any card to add it to a collection.",
     "collections.browse": "Browse the library",
     "collections.remove": "Remove from collection",
     "collections.label.animation": "Animation",
@@ -169,7 +170,8 @@ const messages = {
     "error.notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
     "error.goHome": "Go home",
     "error.title": "This page didn't load",
-    "error.description": "Something went wrong on our end. You can try refreshing or head back home.",
+    "error.description":
+      "Something went wrong on our end. You can try refreshing or head back home.",
     "error.retry": "Try again",
   },
   ar: {

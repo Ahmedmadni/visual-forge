@@ -35,14 +35,16 @@ const templates = [
   {
     id: "tpl-console",
     name: "Operator Console",
-    blurb: "Dense dashboard shell concept built from stat tables, segmented tabs and stacked modals.",
+    blurb:
+      "Dense dashboard shell concept built from stat tables, segmented tabs and stacked modals.",
     parts: ["dense-stat-table", "segmented-tabs", "stacked-modal"],
     tone: "Product",
   },
   {
     id: "tpl-docs",
     name: "Docs & Reference",
-    blurb: "Documentation concept composed from the exact local navbar, card and loader records below.",
+    blurb:
+      "Documentation concept composed from the exact local navbar, card and loader records below.",
     parts: ["glass-navbar", "gradient-border-card", "process-loader-card"],
     tone: "Documentation",
   },
