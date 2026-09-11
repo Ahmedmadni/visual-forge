@@ -4,6 +4,7 @@ import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { CodePanel } from "@/components/library/CodePanel";
 import { SaveButton } from "@/components/library/SaveButton";
 import { fontPairings, typeScale } from "@/data/typography";
+import { useLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/typography")({
@@ -13,12 +14,12 @@ export const Route = createFileRoute("/typography")({
       {
         name: "description",
         content:
-          "Preview font pairings on real headline and body specimens, inspect the type scale and copy CSS variables or Tailwind theme tokens.",
+          "Preview the stored font pairings, inspect the current type scale and copy generated CSS or Tailwind tokens.",
       },
       { property: "og:title", content: "Typography Pairings & Scale — FABRIK" },
       {
         property: "og:description",
-        content: "Font pairings, a working type scale and copy-ready tokens.",
+        content: "Stored font pairings, a working type scale and generated tokens.",
       },
     ],
   }),
@@ -27,7 +28,8 @@ export const Route = createFileRoute("/typography")({
 
 function Typography() {
   const [activeSlug, setActiveSlug] = useState(fontPairings[0]!.slug);
-  const active = fontPairings.find((p) => p.slug === activeSlug) ?? fontPairings[0]!;
+  const active = fontPairings.find((pairing) => pairing.slug === activeSlug) ?? fontPairings[0]!;
+  const { t } = useLocale();
 
   const cssTokens = `:root {\n  --font-display: ${active.displayStack};\n  --font-body: ${active.bodyStack};\n${typeScale
     .map((step) => `  --text-${step.token}: ${step.size};`)
@@ -43,9 +45,9 @@ function Typography() {
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Typography"
-        title="Pairings & Scale"
-        description="Pick a pairing and the specimen, scale table and tokens below all update. The scale is the one this library itself runs on."
+        eyebrow={t("typography.eyebrow")}
+        title={t("typography.title")}
+        description={t("typography.description")}
       />
 
       <div className="flex flex-wrap gap-2">
@@ -55,7 +57,7 @@ function Typography() {
             type="button"
             onClick={() => setActiveSlug(pairing.slug)}
             className={cn(
-              "focus-ring rounded-md border px-3 py-2 text-left transition-colors",
+              "focus-ring rounded-md border px-3 py-2 text-start transition-colors",
               pairing.slug === active.slug
                 ? "border-foreground/40 bg-surface-muted"
                 : "border-border hover:bg-surface-muted",
@@ -71,7 +73,7 @@ function Typography() {
 
       <section className="panel p-6 sm:p-10">
         <div className="flex items-start justify-between gap-4">
-          <p className="label-mono">Specimen — {active.name}</p>
+          <p className="label-mono">{t("typography.specimen", { name: active.name })}</p>
           <SaveButton assetId={active.id} />
         </div>
         <h2
@@ -91,7 +93,7 @@ function Typography() {
 
       <section className="overflow-hidden rounded-lg border border-border bg-surface">
         <header className="border-b border-border bg-chrome/25 px-4 py-2.5">
-          <p className="label-mono">Type scale</p>
+          <p className="label-mono">{t("typography.typeScale")}</p>
         </header>
         <div className="divide-y divide-border">
           {typeScale.map((step) => (
@@ -113,7 +115,7 @@ function Typography() {
               <span className="font-mono text-[11px] text-muted-foreground">
                 {step.size} / {step.lineHeight} / {step.tracking}
               </span>
-              <span className="w-40 text-right text-[12.5px] text-muted-foreground">
+              <span className="w-40 text-end text-[12.5px] text-muted-foreground">
                 {step.usage}
               </span>
             </div>
@@ -130,7 +132,7 @@ function Typography() {
             label: "Implementation Prompt",
             language: "markdown",
             code: `Use the "${active.name}" type pairing: ${active.displayFont} for display/headings and ${active.bodyFont} for body text. Apply this scale: ${typeScale
-              .map((s) => `${s.token} ${s.size}/${s.lineHeight}`)
+              .map((step) => `${step.token} ${step.size}/${step.lineHeight}`)
               .join(", ")}. Headings use tight negative tracking, body stays at 0.`,
           },
         ]}
