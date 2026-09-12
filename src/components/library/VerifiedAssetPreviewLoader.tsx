@@ -1,0 +1,54 @@
+import { lazy, Suspense } from "react";
+import type { VerifiedCategorySlug, VerifiedLibraryAsset } from "@/data/types";
+
+const Phase1Preview = lazy(() =>
+  import("./VerifiedAssetPreview").then((module) => ({ default: module.VerifiedAssetPreview })),
+);
+const Phase2Preview = lazy(() =>
+  import("./Phase2VerifiedAssetPreview").then((module) => ({
+    default: module.Phase2VerifiedAssetPreview,
+  })),
+);
+
+const phase2Categories = new Set<VerifiedCategorySlug>([
+  "commerce-checkout",
+  "search-discovery",
+  "feedback-notifications",
+  "analytics-visualization",
+  "collaboration-teams",
+  "content-publishing",
+  "settings-preferences",
+  "maps-location",
+  "onboarding-education",
+  "system-status-security",
+]);
+
+export function VerifiedAssetPreviewLoader({
+  asset,
+  scale = 1,
+}: {
+  asset: VerifiedLibraryAsset;
+  scale?: number;
+}) {
+  const isPhase2 = phase2Categories.has(
+    asset.verification.previewKey.split(":")[1] as VerifiedCategorySlug,
+  );
+
+  return (
+    <Suspense
+      fallback={
+        <div
+          role="status"
+          aria-label="Loading verified preview"
+          className="h-20 w-full max-w-[260px] animate-pulse rounded-xl bg-surface-muted motion-reduce:animate-none"
+        />
+      }
+    >
+      {isPhase2 ? (
+        <Phase2Preview asset={asset} scale={scale} />
+      ) : (
+        <Phase1Preview asset={asset} scale={scale} />
+      )}
+    </Suspense>
+  );
+}
