@@ -4,12 +4,20 @@ import { componentAssets } from "../src/data/components";
 import { generatedCatalogAssets } from "../src/data/generated-catalog";
 import { verifiedAssetBlueprints } from "../src/data/verified-assets";
 import { verifiedAssetBlueprintsPhase2 } from "../src/data/verified-assets-phase2";
+import {
+  PHASE_3_OSS_LICENSE_URL,
+  PHASE_3_OSS_REVISION,
+  PHASE_3_OSS_SOURCES,
+  verifiedAssetBlueprintsPhase3,
+  verifiedAssetsPhase3,
+} from "../src/data/verified-assets-phase3";
+import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
 const EXPECTED_PHASE_SIZE = 100;
-const EXPECTED_CATEGORY_COUNT = 20;
+const EXPECTED_CATEGORY_COUNT = 30;
 const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -32,8 +40,15 @@ assert(
   `Phase 2 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
 );
 assert(
-  verifiedAssetBlueprints.length + verifiedAssetBlueprintsPhase2.length === EXPECTED_VERIFIED_TOTAL,
-  "The two deterministic intake manifests and loaded verified dataset must have the same size",
+  verifiedAssetBlueprintsPhase3.length === EXPECTED_PHASE_SIZE,
+  `Phase 3 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
+  verifiedAssetBlueprints.length +
+    verifiedAssetBlueprintsPhase2.length +
+    verifiedAssetBlueprintsPhase3.length ===
+    EXPECTED_VERIFIED_TOTAL,
+  "The three deterministic intake manifests and loaded verified dataset must have the same size",
 );
 assert(
   concepts.length === generatedCatalogAssets.length,
@@ -128,23 +143,59 @@ for (const asset of verified) {
     );
   }
 
-  const implementations = asset.code.filter((sample) => sample.framework !== "prompt");
-  assert(implementations.length >= 1, `${asset.id} has no real implementation sample`);
+  const implementations = asset.code?.filter((sample) => sample.framework !== "prompt") ?? [];
+  const hasLazyImplementation =
+    contract.implementationKey === contract.previewKey &&
+    hasLazyVerifiedImplementation(contract.implementationKey);
+  assert(
+    implementations.length >= 1 || hasLazyImplementation,
+    `${asset.id} has no real implementation sample`,
+  );
   assert(
     asset.frameworks.includes("react") && asset.frameworks.includes("tailwind"),
     `${asset.id} must declare React and Tailwind`,
   );
+  if (implementations.length > 0) {
+    assert(
+      implementations.some(
+        (sample) =>
+          sample.framework === "react" &&
+          sample.language === "tsx" &&
+          sample.code.includes("export function") &&
+          sample.code.includes("className=") &&
+          sample.code.includes("onClick=") &&
+          sample.code.includes(`data-fabrik-preview=${JSON.stringify(asset.preview)}`),
+      ),
+      `${asset.id} does not contain a concrete React + Tailwind sample tied to its preview`,
+    );
+  }
+}
+
+assert(verifiedAssetsPhase3.length === EXPECTED_PHASE_SIZE, "Phase 3 dataset is incomplete");
+const adaptedPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "oss-adapted");
+const originalPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "fabrik-original");
+assert(adaptedPhase3.length === 10, "Phase 3 must contain exactly 10 OSS adaptations");
+assert(originalPhase3.length === 90, "Phase 3 must contain exactly 90 FABRIK originals");
+unique(
+  Object.values(PHASE_3_OSS_SOURCES).map((source) => source.sourcePath),
+  "Phase 3 OSS source paths",
+);
+for (const asset of adaptedPhase3) {
   assert(
-    implementations.some(
-      (sample) =>
-        sample.framework === "react" &&
-        sample.language === "tsx" &&
-        sample.code.includes("export function") &&
-        sample.code.includes("className=") &&
-        sample.code.includes("onClick=") &&
-        sample.code.includes(`data-fabrik-preview=${JSON.stringify(asset.preview)}`),
-    ),
-    `${asset.id} does not contain a concrete React + Tailwind sample tied to its preview`,
+    asset.verification.source?.revision === PHASE_3_OSS_REVISION,
+    `${asset.id} is not pinned to the reviewed OSS revision`,
+  );
+  assert(
+    asset.verification.license.spdx === "MIT",
+    `${asset.id} must record the MIT SPDX identifier`,
+  );
+  assert(
+    asset.verification.license.url === PHASE_3_OSS_LICENSE_URL,
+    `${asset.id} must link to the reviewed license revision`,
+  );
+  assert(
+    Boolean(PHASE_3_OSS_SOURCES[asset.slug]),
+    `${asset.id} is missing from the deterministic OSS intake manifest`,
   );
 }
 

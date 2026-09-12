@@ -9,6 +9,11 @@ const Phase2Preview = lazy(() =>
     default: module.Phase2VerifiedAssetPreview,
   })),
 );
+const Phase3Preview = lazy(() =>
+  import("./Phase3VerifiedAssetPreview").then((module) => ({
+    default: module.Phase3VerifiedAssetPreview,
+  })),
+);
 
 const phase2Categories = new Set<VerifiedCategorySlug>([
   "commerce-checkout",
@@ -23,6 +28,19 @@ const phase2Categories = new Set<VerifiedCategorySlug>([
   "system-status-security",
 ]);
 
+const phase3Categories = new Set<VerifiedCategorySlug>([
+  "customer-support",
+  "finance-billing",
+  "developer-tools",
+  "healthcare-wellness",
+  "learning-assessment",
+  "travel-hospitality",
+  "logistics-operations",
+  "hr-people",
+  "legal-compliance",
+  "iot-device-control",
+]);
+
 export function VerifiedAssetPreviewLoader({
   asset,
   scale = 1,
@@ -31,6 +49,9 @@ export function VerifiedAssetPreviewLoader({
   scale?: number;
 }) {
   const isPhase2 = phase2Categories.has(
+    asset.verification.previewKey.split(":")[1] as VerifiedCategorySlug,
+  );
+  const isPhase3 = phase3Categories.has(
     asset.verification.previewKey.split(":")[1] as VerifiedCategorySlug,
   );
 
@@ -44,7 +65,9 @@ export function VerifiedAssetPreviewLoader({
         />
       }
     >
-      {isPhase2 ? (
+      {isPhase3 ? (
+        <Phase3Preview asset={asset} scale={scale} />
+      ) : isPhase2 ? (
         <Phase2Preview asset={asset} scale={scale} />
       ) : (
         <Phase1Preview asset={asset} scale={scale} />

@@ -35,7 +35,17 @@ export type VerifiedCategorySlug =
   | "settings-preferences"
   | "maps-location"
   | "onboarding-education"
-  | "system-status-security";
+  | "system-status-security"
+  | "customer-support"
+  | "finance-billing"
+  | "developer-tools"
+  | "healthcare-wellness"
+  | "learning-assessment"
+  | "travel-hospitality"
+  | "logistics-operations"
+  | "hr-people"
+  | "legal-compliance"
+  | "iot-device-control";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
@@ -103,6 +113,8 @@ export interface VerifiedAssetContract {
   reducedMotion: string;
   mobileTouch: string;
   evidence: VerificationEvidence[];
+  /** Optional key for an implementation sample that is loaded only on the detail page. */
+  implementationKey?: VerifiedPreviewKey;
 }
 
 export interface CodeSample {
@@ -167,7 +179,7 @@ export interface VerifiedLibraryAsset extends LibraryAsset {
   maturity: "verified";
   preview: VerifiedPreviewKey;
   verification: VerifiedAssetContract;
-  code: [CodeSample, ...CodeSample[]];
+  code?: [CodeSample, ...CodeSample[]];
 }
 
 export type AnimationCategory =

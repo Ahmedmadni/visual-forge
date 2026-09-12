@@ -8,6 +8,7 @@ import {
   type ControlValues,
 } from "@/components/library/CustomizePanel";
 import { CodePanel } from "@/components/library/CodePanel";
+import { VerifiedCodePanel } from "@/components/library/VerifiedCodePanel";
 import { LiveAsset } from "@/components/library/LiveAsset";
 import { AssetCard } from "@/components/library/AssetCard";
 import { SaveButton } from "@/components/library/SaveButton";
@@ -64,7 +65,8 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
   const isVerified = isVerifiedAsset(asset);
   const verifiedFrameworks = isConcept ? [] : asset.frameworks;
   const promptTargets = isConcept ? asset.frameworks : [];
-  const hasVerifiedCode = asset.code?.some((sample) => sample.framework !== "prompt") ?? false;
+  const hasVerifiedCode =
+    isVerified || (asset.code?.some((sample) => sample.framework !== "prompt") ?? false);
 
   const related = componentAssets
     .filter((item) => item.id !== asset.id && item.categorySlug === asset.categorySlug)
@@ -136,7 +138,11 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
             <LiveAsset asset={asset} values={values} replayKey={replayKey} />
           </PreviewCanvas>
 
-          {asset.code && asset.code.length > 0 && <CodePanel samples={asset.code} />}
+          {isVerified ? (
+            <VerifiedCodePanel asset={asset} />
+          ) : (
+            asset.code && asset.code.length > 0 && <CodePanel samples={asset.code} />
+          )}
         </div>
 
         <aside className="flex flex-col gap-4">
@@ -180,9 +186,23 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
               )}
               {isVerified && (
                 <>
-                  <Row label={t("asset.origin")} value={t("asset.originOriginal")} />
+                  <Row
+                    label={t("asset.origin")}
+                    value={
+                      asset.verification.origin === "oss-adapted"
+                        ? t("asset.originAdapted")
+                        : t("asset.originOriginal")
+                    }
+                  />
                   <Row label={t("asset.license")} value={asset.verification.license.name} />
-                  <Row label={t("asset.provenance")} value={asset.verification.functionalFamily} />
+                  <Row
+                    label={t("asset.provenance")}
+                    value={
+                      asset.verification.source
+                        ? `${asset.verification.source.repositoryUrl.replace("https://github.com/", "")} @ ${asset.verification.source.revision.slice(0, 7)}`
+                        : asset.verification.functionalFamily
+                    }
+                  />
                 </>
               )}
             </dl>

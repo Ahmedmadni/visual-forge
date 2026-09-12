@@ -141,6 +141,8 @@ const messages = {
     "asset.curated": "Curated",
     "asset.promptOnly": "Prompt available",
     "asset.codeAvailable": "Code available",
+    "asset.codeLoading": "Loading the verified implementation…",
+    "asset.codeLoadFailed": "The verified implementation could not be loaded.",
     "asset.details": "Details",
     "asset.category": "Category",
     "asset.style": "Style",
@@ -155,6 +157,7 @@ const messages = {
     "asset.noVerifiedFrameworks": "No verified framework implementation yet",
     "asset.origin": "Origin",
     "asset.originOriginal": "FABRIK original",
+    "asset.originAdapted": "Adapted from open source",
     "asset.license": "License",
     "asset.provenance": "Functional family",
 
@@ -311,6 +314,8 @@ const messages = {
     "asset.curated": "منسق",
     "asset.promptOnly": "برومبت متاح",
     "asset.codeAvailable": "كود متاح",
+    "asset.codeLoading": "جارٍ تحميل التنفيذ المتحقق منه…",
+    "asset.codeLoadFailed": "تعذر تحميل التنفيذ المتحقق منه.",
     "asset.details": "التفاصيل",
     "asset.category": "التصنيف",
     "asset.style": "النمط",
@@ -325,6 +330,7 @@ const messages = {
     "asset.noVerifiedFrameworks": "لا يوجد تنفيذ متحقق منه لإطار عمل حتى الآن",
     "asset.origin": "الأصل",
     "asset.originOriginal": "تنفيذ أصلي من FABRIK",
+    "asset.originAdapted": "مقتبس من مصدر مفتوح",
     "asset.license": "الترخيص",
     "asset.provenance": "العائلة الوظيفية",
 

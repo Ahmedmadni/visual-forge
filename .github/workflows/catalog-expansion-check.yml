@@ -6,8 +6,10 @@ on:
       - "src/**"
       - "scripts/verify-generated-catalog.ts"
       - "scripts/verify-verified-assets.ts"
+      - "scripts/verify-implementation-samples.ts"
       - "scripts/verify-preview-accessibility.ts"
       - "docs/catalog-expansion-2026.md"
+      - "docs/verified-assets-phase-3.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
 
@@ -36,11 +38,14 @@ jobs:
       - name: Preview accessibility contract
         run: bun scripts/verify-preview-accessibility.ts
 
+      - name: React and Tailwind implementation syntax
+        run: bun scripts/verify-implementation-samples.ts
+
       - name: TypeScript
         run: bunx tsc --noEmit
 
       - name: ESLint
-        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts scripts/verify-preview-accessibility.ts
+        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts scripts/verify-implementation-samples.ts scripts/verify-preview-accessibility.ts
 
       - name: Production build
         run: bun run build
@@ -68,7 +73,7 @@ jobs:
           chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           test -n "$chrome_bin"
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/ > /tmp/fabrik-home.html
-          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager > /tmp/fabrik-detail.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/help-center-accordion > /tmp/fabrik-detail.html
 
           assert_dom() {
             local file="$1"
@@ -76,13 +81,14 @@ jobs:
             local label="$3"
             if ! grep -Fq "$expected" "$file"; then
               echo "::error::$label"
-              grep -Eo '<body[^>]*>|data-catalog-count-kind="[^"]+" data-catalog-count="[^"]+"|Cart Item Manager|Code available|data-verified-preview="[^"]+"' "$file" | head -40 || true
+              grep -Eo '<body[^>]*>|data-catalog-count-kind="[^"]+" data-catalog-count="[^"]+"|Help Center Accordion|Code available|data-verified-preview="[^"]+"|data-code-loaded="[^"]+"' "$file" | head -40 || true
               exit 1
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="200"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="300"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
-          assert_dom /tmp/fabrik-detail.html "Cart Item Manager" "Phase 2 detail route did not render"
+          assert_dom /tmp/fabrik-detail.html "Help Center Accordion" "Phase 3 detail route did not render"
           assert_dom /tmp/fabrik-detail.html "Code available" "Verified implementation status is missing"
-          assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:commerce-checkout:cart-item-manager"' "Registered Phase 2 preview did not hydrate"
+          assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:customer-support:help-center-accordion"' "Registered Phase 3 preview did not hydrate"
+          assert_dom /tmp/fabrik-detail.html 'data-code-loaded="verified:customer-support:help-center-accordion"' "Lazy Phase 3 implementation did not load"

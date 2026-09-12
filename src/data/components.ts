@@ -2,6 +2,7 @@ import type { LibraryAsset } from "./types";
 import { generatedCatalogAssets } from "./generated-catalog";
 import { verifiedAssets } from "./verified-assets";
 import { verifiedAssetsPhase2 } from "./verified-assets-phase2";
+import { verifiedAssetsPhase3 } from "./verified-assets-phase3";
 
 const magneticPrompt = `Implement a "Magnetic Button" component.
 
@@ -398,6 +399,7 @@ export function MagneticButton({
 export const componentAssets: LibraryAsset[] = [
   ...verifiedAssets,
   ...verifiedAssetsPhase2,
+  ...verifiedAssetsPhase3,
   ...curatedComponentAssets,
   ...generatedCatalogAssets,
 ];
