@@ -6,18 +6,18 @@ import type {
   VerifiedPreviewKey,
 } from "./types";
 
-type Phase1CategorySlug = Exclude<
+type Phase1CategorySlug = Extract<
   VerifiedCategorySlug,
-  | "commerce-checkout"
-  | "search-discovery"
-  | "feedback-notifications"
-  | "analytics-visualization"
-  | "collaboration-teams"
-  | "content-publishing"
-  | "settings-preferences"
-  | "maps-location"
-  | "onboarding-education"
-  | "system-status-security"
+  | "actions-buttons"
+  | "verified-navigation"
+  | "forms-inputs"
+  | "data-tables"
+  | "overlays-modals"
+  | "marketing-sections"
+  | "authentication-account"
+  | "ai-chat"
+  | "file-media"
+  | "scheduling-workflow"
 >;
 
 type Blueprint = {
