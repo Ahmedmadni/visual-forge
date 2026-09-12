@@ -25,7 +25,17 @@ export type VerifiedCategorySlug =
   | "authentication-account"
   | "ai-chat"
   | "file-media"
-  | "scheduling-workflow";
+  | "scheduling-workflow"
+  | "commerce-checkout"
+  | "search-discovery"
+  | "feedback-notifications"
+  | "analytics-visualization"
+  | "collaboration-teams"
+  | "content-publishing"
+  | "settings-preferences"
+  | "maps-location"
+  | "onboarding-education"
+  | "system-status-security";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
