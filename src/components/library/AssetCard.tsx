@@ -13,7 +13,8 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
   const { t } = useLocale();
   const isConcept = isGeneratedCatalogAsset(asset);
   const isVerified = isVerifiedAsset(asset);
-  const hasVerifiedCode = asset.code?.some((sample) => sample.framework !== "prompt") ?? false;
+  const hasVerifiedCode =
+    isVerified || (asset.code?.some((sample) => sample.framework !== "prompt") ?? false);
 
   return (
     <article
