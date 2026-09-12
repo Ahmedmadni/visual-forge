@@ -6,6 +6,7 @@ on:
       - "src/**"
       - "scripts/verify-generated-catalog.ts"
       - "scripts/verify-verified-assets.ts"
+      - "scripts/verify-preview-accessibility.ts"
       - "docs/catalog-expansion-2026.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -32,11 +33,45 @@ jobs:
       - name: Verified asset intake integrity
         run: bun scripts/verify-verified-assets.ts
 
+      - name: Preview accessibility contract
+        run: bun scripts/verify-preview-accessibility.ts
+
       - name: TypeScript
         run: bunx tsc --noEmit
 
       - name: ESLint
-        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts
+        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts scripts/verify-preview-accessibility.ts
 
       - name: Production build
         run: bun run build
+
+      - name: Headless browser smoke
+        shell: bash
+        run: |
+          bun run dev --host 127.0.0.1 --port 4173 > /tmp/fabrik-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          ready=false
+          for _ in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "true" ]; then
+            cat /tmp/fabrik-preview.log
+            exit 1
+          fi
+
+          chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          test -n "$chrome_bin"
+          home_html="$($chrome_bin --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/)"
+          detail_html="$($chrome_bin --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager)"
+
+          grep -q "VERIFIED DESIGNS" <<< "$home_html"
+          grep -q "3,000 CONCEPTS" <<< "$home_html"
+          grep -q "Cart Item Manager" <<< "$detail_html"
+          grep -q "Code available" <<< "$detail_html"
+          grep -q "data-verified-preview=\"verified:commerce-checkout:cart-item-manager\"" <<< "$detail_html"

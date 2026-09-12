@@ -3,11 +3,13 @@ import { join } from "node:path";
 import { componentAssets } from "../src/data/components";
 import { generatedCatalogAssets } from "../src/data/generated-catalog";
 import { verifiedAssetBlueprints } from "../src/data/verified-assets";
+import { verifiedAssetBlueprintsPhase2 } from "../src/data/verified-assets-phase2";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
-const EXPECTED_CATEGORY_COUNT = 10;
+const EXPECTED_PHASE_SIZE = 100;
+const EXPECTED_CATEGORY_COUNT = 20;
 const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -22,8 +24,16 @@ assert(
   `Expected ${EXPECTED_VERIFIED_TOTAL} verified assets, got ${verified.length}`,
 );
 assert(
-  verifiedAssetBlueprints.length === EXPECTED_VERIFIED_TOTAL,
-  "The deterministic intake manifest and loaded verified dataset must have the same exact size",
+  verifiedAssetBlueprints.length === EXPECTED_PHASE_SIZE,
+  `Phase 1 must remain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
+  verifiedAssetBlueprintsPhase2.length === EXPECTED_PHASE_SIZE,
+  `Phase 2 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
+  verifiedAssetBlueprints.length + verifiedAssetBlueprintsPhase2.length === EXPECTED_VERIFIED_TOTAL,
+  "The two deterministic intake manifests and loaded verified dataset must have the same size",
 );
 assert(
   concepts.length === generatedCatalogAssets.length,
@@ -170,11 +180,11 @@ function sourceFiles(directory: string): string[] {
 for (const file of sourceFiles("src")) {
   const source = readFileSync(file, "utf8");
   assert(
-    !/\b100\s+(verified|Verified Designs)\b/.test(source),
+    !/\b\d[\d,]*\s+(verified|Verified Designs)\b/.test(source),
     `${file} hardcodes the public verified total`,
   );
   assert(
-    !/verified(?:Asset)?Count\s*=\s*100\b/.test(source),
+    !/verified(?:Asset)?Count\s*=\s*\d+\b/.test(source),
     `${file} hardcodes verifiedAssetCount`,
   );
 }
