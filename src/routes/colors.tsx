@@ -21,13 +21,12 @@ export const Route = createFileRoute("/colors")({
       {
         name: "description",
         content:
-          "Build a five-colour palette, lock the swatches you like, randomize the rest and see it applied to real SaaS, dashboard and storefront layouts.",
+          "Build a palette, lock the swatches you like, randomize the rest and preview the generated semantic token mapping.",
       },
       { property: "og:title", content: "Color Lab — FABRIK" },
       {
         property: "og:description",
-        content:
-          "Edit a palette and watch a real website preview repaint, then copy semantic tokens.",
+        content: "Edit a palette, preview its token mapping and copy generated semantic tokens.",
       },
     ],
   }),
@@ -69,7 +68,9 @@ function Colors() {
   const tokens = useMemo(() => buildTokens(colors), [colors]);
 
   const randomize = () =>
-    setSwatches((prev) => prev.map((s) => (s.locked ? s : { ...s, color: randomHex() })));
+    setSwatches((prev) =>
+      prev.map((swatch) => (swatch.locked ? swatch : { ...swatch, color: randomHex() })),
+    );
 
   const setColor = (index: number, color: string) => {
     const normalized = color.toUpperCase();
@@ -82,7 +83,11 @@ function Colors() {
   };
 
   const toggleLock = (index: number) =>
-    setSwatches((prev) => prev.map((s, i) => (i === index ? { ...s, locked: !s.locked } : s)));
+    setSwatches((prev) =>
+      prev.map((swatch, swatchIndex) =>
+        swatchIndex === index ? { ...swatch, locked: !swatch.locked } : swatch,
+      ),
+    );
 
   const addSwatch = () =>
     setSwatches((prev) =>
@@ -92,10 +97,12 @@ function Colors() {
   const removeSwatch = (index: number) =>
     setSwatches((prev) => (prev.length <= 2 ? prev : prev.filter((_, i) => i !== index)));
 
-  const cssCode = `:root {\n${tokens.map((t) => `  --${t.name}: ${t.value};`).join("\n")}\n}`;
-  const tailwindCode = `@theme {\n${tokens.map((t) => `  --color-${t.name}: ${t.value};`).join("\n")}\n}`;
+  const cssCode = `:root {\n${tokens.map((token) => `  --${token.name}: ${token.value};`).join("\n")}\n}`;
+  const tailwindCode = `@theme {\n${tokens.map((token) => `  --color-${token.name}: ${token.value};`).join("\n")}\n}`;
   const jsonCode = JSON.stringify(
-    Object.fromEntries(tokens.map((t) => [t.name, { value: t.value, role: t.role }])),
+    Object.fromEntries(
+      tokens.map((token) => [token.name, { value: token.value, role: token.role }]),
+    ),
     null,
     2,
   );
@@ -105,7 +112,7 @@ function Colors() {
       <PageHeader
         eyebrow="Color Lab"
         title="Palette Editor & Visualizer"
-        description="Edit swatches directly, lock the ones you want to keep, then randomize the rest. The website preview and semantic tokens repaint instantly."
+        description="Edit swatches directly, lock the ones you want to keep, then randomize the rest. The visualizer and generated semantic tokens update from the current palette values."
         actions={
           <div className="flex gap-2">
             <button
@@ -139,7 +146,7 @@ function Colors() {
                 onChange={(event) => setColor(index, event.target.value.toUpperCase())}
                 className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
-              <div className="pointer-events-none absolute right-2 top-2 flex gap-1">
+              <div className="pointer-events-none absolute end-2 top-2 flex gap-1">
                 {swatch.locked && (
                   <span className="rounded bg-black/45 p-1 text-white">
                     <Icon name="Lock" className="size-3" />
@@ -200,7 +207,7 @@ function Colors() {
               {item.label}
             </button>
           ))}
-          <span className="label-mono ml-auto pr-2">Live visualizer</span>
+          <span className="label-mono ms-auto pe-2">Live visualizer</span>
         </header>
         <div className="p-4 sm:p-6">
           <PaletteVisualizer tab={tab} tokens={tokens} />
@@ -244,16 +251,15 @@ function Colors() {
               key={palette.id}
               type="button"
               onClick={() => setSwatches(palette.colors.map((color) => ({ color, locked: false })))}
-              className="panel focus-ring overflow-hidden text-left transition-colors hover:border-foreground/25"
+              className="panel focus-ring overflow-hidden text-start transition-colors hover:border-foreground/25"
             >
               <div className="flex h-16">
                 {palette.colors.map((color) => (
                   <span key={color} className="flex-1" style={{ backgroundColor: color }} />
                 ))}
               </div>
-              <div className="flex items-center justify-between px-3 py-2.5">
+              <div className="px-3 py-2.5">
                 <span className="text-[13px] font-medium">{palette.name}</span>
-                <span className="label-mono">{palette.saves.toLocaleString()} saves</span>
               </div>
             </button>
           ))}

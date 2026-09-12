@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { PreviewKind } from "@/data/types";
+import type { CuratedPreviewKind } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -248,7 +248,7 @@ function SegmentedTabsPreview() {
   );
 }
 
-const registry: Record<PreviewKind, (props: { scale?: number }) => React.ReactElement> = {
+const registry: Record<CuratedPreviewKind, (props: { scale?: number }) => React.ReactElement> = {
   "magnetic-button": MagneticPreview,
   "shimmer-button": ShimmerPreview,
   "gradient-border-card": GradientBorderPreview,
@@ -263,7 +263,7 @@ const registry: Record<PreviewKind, (props: { scale?: number }) => React.ReactEl
   "segmented-tabs": SegmentedTabsPreview,
 };
 
-export function PreviewRenderer({ kind, scale = 1 }: { kind: PreviewKind; scale?: number }) {
+export function PreviewRenderer({ kind, scale = 1 }: { kind: CuratedPreviewKind; scale?: number }) {
   const Component = registry[kind] ?? SegmentedTabsPreview;
   return <Component scale={scale} />;
 }

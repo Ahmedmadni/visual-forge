@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "nitro preview --prebuilt",
     "lint": "eslint .",
+    "verify:catalog": "bun scripts/verify-generated-catalog.ts && bun scripts/verify-verified-assets.ts",
     "format": "prettier --write ."
   },
   "overrides": {

@@ -1,0 +1,186 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { componentAssets } from "../src/data/components";
+import { generatedCatalogAssets } from "../src/data/generated-catalog";
+import { verifiedAssetBlueprints } from "../src/data/verified-assets";
+import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
+import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
+
+const EXPECTED_CATEGORY_SIZE = 10;
+const EXPECTED_CATEGORY_COUNT = 10;
+const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
+
+function assert(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new Error(message);
+}
+
+const verified = componentAssets.filter(isVerifiedAsset);
+const concepts = componentAssets.filter(isConceptAsset);
+
+assert(
+  verified.length === EXPECTED_VERIFIED_TOTAL,
+  `Expected ${EXPECTED_VERIFIED_TOTAL} verified assets, got ${verified.length}`,
+);
+assert(
+  verifiedAssetBlueprints.length === EXPECTED_VERIFIED_TOTAL,
+  "The deterministic intake manifest and loaded verified dataset must have the same exact size",
+);
+assert(
+  concepts.length === generatedCatalogAssets.length,
+  "Every generated concept must remain a concept",
+);
+assert(concepts.length === 3000, `Expected the existing 3000 concepts, got ${concepts.length}`);
+assert(
+  generatedCatalogAssets.every((asset) => !isVerifiedAsset(asset)),
+  "A concept leaked into verified results",
+);
+
+const unique = (values: string[], label: string) =>
+  assert(new Set(values).size === values.length, `${label} must be unique`);
+
+unique(
+  componentAssets.map((asset) => asset.id),
+  "Catalog IDs",
+);
+unique(
+  componentAssets.map((asset) => asset.slug),
+  "Catalog slugs",
+);
+unique(
+  verified.map((asset) => asset.verification.functionalFamily),
+  "Verified functional families",
+);
+unique(
+  verified.map((asset) => asset.verification.functionalSpec),
+  "Verified functional specs",
+);
+unique(
+  verified.map((asset) => asset.verification.previewKey),
+  "Verified preview keys",
+);
+
+const categoryCounts = new Map<string, number>();
+for (const asset of verified) {
+  categoryCounts.set(asset.categorySlug, (categoryCounts.get(asset.categorySlug) ?? 0) + 1);
+
+  const contract = asset.verification;
+  assert(
+    contract.previewKey in VERIFIED_PREVIEW_REGISTRY,
+    `${asset.id} has no preview registry entry`,
+  );
+  assert(
+    contract.previewBehavior.trim().length >= 40,
+    `${asset.id} has an incomplete preview behavior`,
+  );
+  assert(
+    contract.functionalSpec.trim().length >= 40,
+    `${asset.id} has an incomplete functional spec`,
+  );
+  assert(
+    contract.accessibility.trim().length >= 30,
+    `${asset.id} is missing accessibility consideration`,
+  );
+  assert(
+    contract.reducedMotion.trim().length >= 30,
+    `${asset.id} is missing reduced-motion consideration`,
+  );
+  assert(
+    contract.mobileTouch.trim().length >= 30,
+    `${asset.id} is missing mobile/touch consideration`,
+  );
+  assert(contract.evidence.length >= 2, `${asset.id} is missing validation evidence`);
+
+  if (contract.origin === "oss-adapted") {
+    assert(contract.source, `${asset.id} is adapted but has no exact source metadata`);
+    assert(
+      /^https:\/\/github\.com\//.test(contract.source.repositoryUrl),
+      `${asset.id} has an invalid source repository URL`,
+    );
+    assert(
+      /^[0-9a-f]{7,40}$/i.test(contract.source.revision),
+      `${asset.id} has an invalid source revision`,
+    );
+    assert(contract.source.sourcePath.trim().length > 0, `${asset.id} has no source path`);
+    assert(
+      contract.license.kind === "open-source",
+      `${asset.id} has incompatible license metadata`,
+    );
+    assert(/^https:\/\//.test(contract.license.url ?? ""), `${asset.id} has no license URL`);
+  } else {
+    assert(!contract.source, `${asset.id} is original and must not imply an external source`);
+    assert(
+      contract.license.kind === "project-original",
+      `${asset.id} must use project-original license metadata`,
+    );
+    assert(
+      contract.license.spdx === "LicenseRef-FABRIK-Original",
+      `${asset.id} has invalid original license metadata`,
+    );
+  }
+
+  const implementations = asset.code.filter((sample) => sample.framework !== "prompt");
+  assert(implementations.length >= 1, `${asset.id} has no real implementation sample`);
+  assert(
+    asset.frameworks.includes("react") && asset.frameworks.includes("tailwind"),
+    `${asset.id} must declare React and Tailwind`,
+  );
+  assert(
+    implementations.some(
+      (sample) =>
+        sample.framework === "react" &&
+        sample.language === "tsx" &&
+        sample.code.includes("export function") &&
+        sample.code.includes("className=") &&
+        sample.code.includes("onClick=") &&
+        sample.code.includes(`data-fabrik-preview=${JSON.stringify(asset.preview)}`),
+    ),
+    `${asset.id} does not contain a concrete React + Tailwind sample tied to its preview`,
+  );
+}
+
+assert(
+  categoryCounts.size === EXPECTED_CATEGORY_COUNT,
+  `Expected ${EXPECTED_CATEGORY_COUNT} verified categories`,
+);
+for (const [category, count] of categoryCounts) {
+  assert(
+    count === EXPECTED_CATEGORY_SIZE,
+    `${category} must contain exactly ${EXPECTED_CATEGORY_SIZE} verified assets`,
+  );
+}
+
+const registeredKeys = Object.keys(VERIFIED_PREVIEW_REGISTRY);
+assert(
+  registeredKeys.length === EXPECTED_VERIFIED_TOTAL,
+  "Preview registry must contain exactly one entry per verified asset",
+);
+assert(
+  registeredKeys.every((key) => verified.some((asset) => asset.preview === key)),
+  "Preview registry contains an orphan key",
+);
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+for (const file of sourceFiles("src")) {
+  const source = readFileSync(file, "utf8");
+  assert(
+    !/\b100\s+(verified|Verified Designs)\b/.test(source),
+    `${file} hardcodes the public verified total`,
+  );
+  assert(
+    !/verified(?:Asset)?Count\s*=\s*100\b/.test(source),
+    `${file} hardcodes verifiedAssetCount`,
+  );
+}
+
+console.log(`Verified ${verified.length} assets across ${categoryCounts.size} categories.`);
+console.log(`Confirmed ${concepts.length} concepts remain excluded from the verified predicate.`);
+for (const [category, count] of [...categoryCounts].sort(([a], [b]) => a.localeCompare(b))) {
+  console.log(`- ${category}: ${count}`);
+}

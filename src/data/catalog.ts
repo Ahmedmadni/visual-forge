@@ -12,3 +12,5 @@ export {
   GENERATED_CATALOG_VERSION,
   catalogResearchSources,
 } from "./generated-catalog";
+
+export { verifiedAssets, verifiedAssetBlueprints } from "./verified-assets";

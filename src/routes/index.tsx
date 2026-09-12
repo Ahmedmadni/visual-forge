@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBody } from "@/components/layout/AppShell";
 import { AssetCard } from "@/components/library/AssetCard";
-import { categories, totalAssetCount } from "@/data/categories";
-import { trendingAssets, newestAssets } from "@/data/components";
+import { categories, conceptAssetCount, verifiedAssetCount } from "@/data/categories";
+import { componentAssets } from "@/data/components";
 import { searchSuggestions } from "@/data/search";
 import { useCommandPalette } from "@/lib/command-palette";
+import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
+import { isVerifiedAsset } from "@/domain/catalog/verified";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,12 +16,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Browse real previews of components, sections, animations, icons and palettes. Customize, then copy Tailwind, React, HTML or Blade code.",
+          "Browse real previews of components, sections, animations, icons and palettes. Concept records and curated implementations are labeled separately.",
       },
       { property: "og:title", content: "FABRIK — Visual library for UI components & motion" },
       {
         property: "og:description",
-        content: "Preview, customize and copy production-ready interface parts.",
+        content:
+          "Preview interface concepts and curated implementations with transparent status labels.",
       },
     ],
   }),
@@ -28,6 +31,8 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { setOpen } = useCommandPalette();
+  const { locale, direction, t } = useLocale();
+  const verifiedAssets = componentAssets.filter(isVerifiedAsset);
 
   return (
     <PageBody>
@@ -44,29 +49,34 @@ function Home() {
         />
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <span className="label-mono flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
-            <Icon name="Blocks" className="size-3" />
-            {totalAssetCount.toLocaleString()} curated assets
-          </span>
+          <div className="flex flex-wrap justify-center gap-2">
+            <span className="label-mono flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">
+              <Icon name="BadgeCheck" className="size-3" />
+              {t("home.verifiedCount", { count: verifiedAssetCount.toLocaleString(locale) })}
+            </span>
+            <span className="label-mono flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-300">
+              <Icon name="Lightbulb" className="size-3" />
+              {t("home.conceptCount", { count: conceptAssetCount.toLocaleString(locale) })}
+            </span>
+          </div>
 
           <h1 className="mt-5 font-display text-[38px] font-semibold leading-[1.05] tracking-tight sm:text-[58px]">
-            The visual library for
-            <span className="block text-primary">building interfaces</span>
+            {t("home.titleLine1")}
+            <span className="block text-primary">{t("home.titleLine2")}</span>
           </h1>
 
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-            Browse real, running previews. Tune them in the workspace. Copy Tailwind, HTML/CSS,
-            React or Blade — or an implementation prompt for your own stack.
+            {t("home.description")}
           </p>
 
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="focus-ring mt-8 flex h-12 w-full max-w-xl items-center gap-3 rounded-lg border border-border bg-background px-4 text-left text-[14px] text-muted-foreground transition-colors hover:border-border-strong"
+            className="focus-ring mt-8 flex h-12 w-full max-w-xl items-center gap-3 rounded-lg border border-border bg-background px-4 text-start text-[14px] text-muted-foreground transition-colors hover:border-border-strong"
           >
             <Icon name="Search" className="size-4" />
-            Search components, animations, icons, palettes…
-            <kbd className="ml-auto rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px]">
+            {t("home.search")}
+            <kbd className="ms-auto rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px]">
               ⌘K
             </kbd>
           </button>
@@ -88,9 +98,10 @@ function Home() {
 
       <section className="flex flex-col gap-4">
         <SectionHead
-          eyebrow="Browse"
-          title="Categories"
-          action={{ to: "/explore", label: "Explore everything" }}
+          eyebrow={t("home.browse")}
+          title={t("home.categories")}
+          action={{ to: "/explore", label: t("home.exploreEverything") }}
+          direction={direction}
         />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {categories.map((category) => (
@@ -108,7 +119,7 @@ function Home() {
                     {category.name}
                   </span>
                   <span className="font-mono text-[10px] text-muted-foreground">
-                    {category.count}
+                    {category.count.toLocaleString(locale)}
                   </span>
                 </span>
                 <span className="mt-0.5 block truncate text-[12.5px] text-muted-foreground">
@@ -122,25 +133,13 @@ function Home() {
 
       <section className="flex flex-col gap-4">
         <SectionHead
-          eyebrow="Live previews"
-          title="Trending this week"
-          action={{ to: "/components", label: "All components" }}
+          eyebrow={t("home.curatedEyebrow")}
+          title={t("home.curatedTitle")}
+          action={{ to: "/components", label: t("home.allComponents") }}
+          direction={direction}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {trendingAssets.slice(0, 8).map((asset) => (
-            <AssetCard key={asset.id} asset={asset} />
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <SectionHead
-          eyebrow="Fresh"
-          title="Recently added"
-          action={{ to: "/explore", label: "See all" }}
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {newestAssets.slice(0, 4).map((asset) => (
+          {verifiedAssets.slice(0, 8).map((asset) => (
             <AssetCard key={asset.id} asset={asset} />
           ))}
         </div>
@@ -153,10 +152,12 @@ function SectionHead({
   eyebrow,
   title,
   action,
+  direction,
 }: {
   eyebrow: string;
   title: string;
   action: { to: string; label: string };
+  direction: "ltr" | "rtl";
 }) {
   return (
     <div className="flex items-end justify-between gap-4 border-b border-border pb-3">
@@ -169,7 +170,7 @@ function SectionHead({
         className="focus-ring flex shrink-0 items-center gap-1 rounded-md text-[13px] text-muted-foreground hover:text-foreground"
       >
         {action.label}
-        <Icon name="ArrowRight" className="size-3.5" />
+        <Icon name={direction === "rtl" ? "ArrowLeft" : "ArrowRight"} className="size-3.5" />
       </Link>
     </div>
   );

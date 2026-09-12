@@ -1,4 +1,5 @@
 import type { LibraryAsset } from "@/data/types";
+import { isConceptAsset } from "@/domain/catalog/verified";
 import { cn } from "@/lib/utils";
 
 function hashString(value: string) {
@@ -29,7 +30,7 @@ const surfaceClasses = [
 ] as const;
 
 export function isGeneratedCatalogAsset(asset: LibraryAsset) {
-  return asset.id.startsWith("gen-");
+  return isConceptAsset(asset);
 }
 
 export function GeneratedCatalogPreview({

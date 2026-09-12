@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
-import type { LibraryAsset } from "@/data/types";
+import type { CuratedPreviewKind, LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
 import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
+import { VerifiedAssetPreview } from "./VerifiedAssetPreview";
+import { isVerifiedAsset } from "@/domain/catalog/verified";
 import { Icon } from "@/lib/icon";
 import type { ControlValues } from "./CustomizePanel";
 
@@ -25,6 +27,14 @@ export function LiveAsset({
     return <LiveMagneticButton values={values} />;
   }
 
+  if (isVerifiedAsset(asset)) {
+    return (
+      <div key={replayKey} className="h-[320px] w-full overflow-hidden rounded-lg">
+        <VerifiedAssetPreview asset={asset} scale={1.05} />
+      </div>
+    );
+  }
+
   if (isGeneratedCatalogAsset(asset)) {
     return (
       <div key={replayKey} className="h-[320px] w-full overflow-hidden rounded-lg">
@@ -35,7 +45,7 @@ export function LiveAsset({
 
   return (
     <div key={replayKey} className="grid w-full place-items-center py-4">
-      <PreviewRenderer kind={asset.preview} scale={1.15} />
+      <PreviewRenderer kind={asset.preview as CuratedPreviewKind} scale={1.15} />
     </div>
   );
 }

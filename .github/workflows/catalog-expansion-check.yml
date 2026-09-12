@@ -1,11 +1,11 @@
-name: Catalog expansion checks
+name: Catalog and frontend checks
 
 on:
   pull_request:
     paths:
-      - "src/data/**"
-      - "src/components/library/**"
+      - "src/**"
       - "scripts/verify-generated-catalog.ts"
+      - "scripts/verify-verified-assets.ts"
       - "docs/catalog-expansion-2026.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -29,20 +29,14 @@ jobs:
       - name: Catalog integrity
         run: bun scripts/verify-generated-catalog.ts
 
+      - name: Verified asset intake integrity
+        run: bun scripts/verify-verified-assets.ts
+
       - name: TypeScript
         run: bunx tsc --noEmit
 
-      - name: Targeted lint
-        run: >-
-          bunx eslint
-          scripts/verify-generated-catalog.ts
-          src/data/generated-catalog.ts
-          src/data/components.ts
-          src/data/categories.ts
-          src/components/library/GeneratedCatalogPreview.tsx
-          src/components/library/AssetBrowser.tsx
-          src/components/library/AssetCard.tsx
-          src/components/library/LiveAsset.tsx
+      - name: ESLint
+        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts
 
       - name: Production build
         run: bun run build

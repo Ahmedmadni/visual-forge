@@ -7,6 +7,7 @@ import { FilterBar } from "@/components/library/FilterBar";
 import { iconAssets, iconFilters, type IconFilter } from "@/data/icons";
 import type { IconAsset } from "@/data/types";
 import { Icon } from "@/lib/icon";
+import { useLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/icons")({
@@ -16,12 +17,12 @@ export const Route = createFileRoute("/icons")({
       {
         name: "description",
         content:
-          "Browse outline and filled icons with hover motion — spin, pulse, bounce, draw and morph — and copy the JSX in one click.",
+          "Browse the current static and animated icon records and copy their JSX icon names.",
       },
       { property: "og:title", content: "Animated Icons — FABRIK" },
       {
         property: "og:description",
-        content: "Static and animated icon sets with copy-ready markup.",
+        content: "Static and animated icon records with copyable JSX names.",
       },
     ],
   }),
@@ -40,6 +41,7 @@ const motionClass: Record<IconAsset["motion"], string> = {
 function Icons() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<IconFilter>("all");
+  const { t } = useLocale();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -57,18 +59,18 @@ function Icons() {
   const copy = async (asset: IconAsset) => {
     try {
       await navigator.clipboard.writeText(`<${asset.icon} className="size-5" />`);
-      toast.success(`${asset.name} icon copied`);
+      toast.success(t("icons.copySuccess", { name: asset.name }));
     } catch {
-      toast.error("Copy failed — copy the name manually");
+      toast.error(t("icons.copyFailed"));
     }
   };
 
   return (
     <PageBody>
       <PageHeader
-        eyebrow="Icons"
-        title="Animated Icons"
-        description="Hover any tile to see its motion. Click to copy the JSX — outline and filled variants share the same names, so swapping style never breaks markup."
+        eyebrow={t("icons.eyebrow")}
+        title={t("icons.title")}
+        description={t("icons.description")}
       />
 
       <FilterBar
@@ -78,16 +80,16 @@ function Icons() {
         groups={[
           {
             id: "variant",
-            label: "Set",
+            label: t("icons.set"),
             value: filter,
             onChange: (value) => setFilter(value as IconFilter),
-            options: iconFilters.map((f) => ({ value: f.value, label: f.label })),
+            options: iconFilters.map((item) => ({ value: item.value, label: item.label })),
           },
         ]}
       />
 
       {results.length === 0 ? (
-        <EmptyState title="No icons match" description="Try a different name or switch the set." />
+        <EmptyState title={t("icons.noMatches")} description={t("icons.noMatchesDescription")} />
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
           {results.map((asset) => (
