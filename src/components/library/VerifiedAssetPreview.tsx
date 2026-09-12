@@ -39,6 +39,8 @@ export function VerifiedAssetPreview({
         return <FilePreview {...common} />;
       case "scheduling-workflow":
         return <WorkflowPreview {...common} />;
+      default:
+        return null;
     }
   })();
 

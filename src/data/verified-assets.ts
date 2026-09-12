@@ -6,8 +6,22 @@ import type {
   VerifiedPreviewKey,
 } from "./types";
 
+type Phase1CategorySlug = Exclude<
+  VerifiedCategorySlug,
+  | "commerce-checkout"
+  | "search-discovery"
+  | "feedback-notifications"
+  | "analytics-visualization"
+  | "collaboration-teams"
+  | "content-publishing"
+  | "settings-preferences"
+  | "maps-location"
+  | "onboarding-education"
+  | "system-status-security"
+>;
+
 type Blueprint = {
-  category: VerifiedCategorySlug;
+  category: Phase1CategorySlug;
   slug: string;
   name: string;
   family: string;
@@ -20,7 +34,7 @@ type Blueprint = {
 };
 
 const blueprint = (
-  category: VerifiedCategorySlug,
+  category: Phase1CategorySlug,
   slug: string,
   name: string,
   family: string,
@@ -1248,37 +1262,43 @@ export const verifiedAssetBlueprints: readonly Blueprint[] = [
   ),
 ] as const;
 
-const categoryMeta: Record<
-  VerifiedCategorySlug,
-  { name: string; type: AssetType; tags: string[] }
-> = {
-  "actions-buttons": { name: "Actions / Buttons", type: "component", tags: ["actions", "buttons"] },
-  "verified-navigation": {
-    name: "Navigation",
-    type: "component",
-    tags: ["navigation", "wayfinding"],
-  },
-  "forms-inputs": { name: "Forms / Inputs", type: "component", tags: ["forms", "inputs"] },
-  "data-tables": { name: "Data / Tables", type: "component", tags: ["data", "tables"] },
-  "overlays-modals": { name: "Overlays / Modals", type: "component", tags: ["overlays", "modals"] },
-  "marketing-sections": {
-    name: "Marketing / Sections",
-    type: "section",
-    tags: ["marketing", "sections"],
-  },
-  "authentication-account": {
-    name: "Authentication / Account",
-    type: "component",
-    tags: ["authentication", "account"],
-  },
-  "ai-chat": { name: "AI / Chat Interfaces", type: "component", tags: ["ai", "chat"] },
-  "file-media": { name: "File / Media Management", type: "component", tags: ["files", "media"] },
-  "scheduling-workflow": {
-    name: "Scheduling / Workflow",
-    type: "component",
-    tags: ["scheduling", "workflow"],
-  },
-};
+const categoryMeta: Record<Phase1CategorySlug, { name: string; type: AssetType; tags: string[] }> =
+  {
+    "actions-buttons": {
+      name: "Actions / Buttons",
+      type: "component",
+      tags: ["actions", "buttons"],
+    },
+    "verified-navigation": {
+      name: "Navigation",
+      type: "component",
+      tags: ["navigation", "wayfinding"],
+    },
+    "forms-inputs": { name: "Forms / Inputs", type: "component", tags: ["forms", "inputs"] },
+    "data-tables": { name: "Data / Tables", type: "component", tags: ["data", "tables"] },
+    "overlays-modals": {
+      name: "Overlays / Modals",
+      type: "component",
+      tags: ["overlays", "modals"],
+    },
+    "marketing-sections": {
+      name: "Marketing / Sections",
+      type: "section",
+      tags: ["marketing", "sections"],
+    },
+    "authentication-account": {
+      name: "Authentication / Account",
+      type: "component",
+      tags: ["authentication", "account"],
+    },
+    "ai-chat": { name: "AI / Chat Interfaces", type: "component", tags: ["ai", "chat"] },
+    "file-media": { name: "File / Media Management", type: "component", tags: ["files", "media"] },
+    "scheduling-workflow": {
+      name: "Scheduling / Workflow",
+      type: "component",
+      tags: ["scheduling", "workflow"],
+    },
+  };
 
 const styles: readonly StyleTrait[] = ["minimal", "bold", "editorial", "neo", "glass", "playful"];
 

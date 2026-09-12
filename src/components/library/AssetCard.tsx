@@ -6,7 +6,7 @@ import { SaveButton } from "./SaveButton";
 import { Icon } from "@/lib/icon";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/locale";
-import { VerifiedAssetPreview } from "./VerifiedAssetPreview";
+import { VerifiedAssetPreviewLoader } from "./VerifiedAssetPreviewLoader";
 import { isVerifiedAsset } from "@/domain/catalog/verified";
 
 export function AssetCard({ asset, className }: { asset: LibraryAsset; className?: string }) {
@@ -41,7 +41,7 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
           {isConcept ? (
             <GeneratedCatalogPreview asset={asset} />
           ) : isVerified ? (
-            <VerifiedAssetPreview asset={asset} />
+            <VerifiedAssetPreviewLoader asset={asset} />
           ) : (
             <PreviewRenderer kind={asset.preview as CuratedPreviewKind} />
           )}

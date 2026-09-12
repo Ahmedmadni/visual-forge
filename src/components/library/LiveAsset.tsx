@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { CuratedPreviewKind, LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
 import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
-import { VerifiedAssetPreview } from "./VerifiedAssetPreview";
+import { VerifiedAssetPreviewLoader } from "./VerifiedAssetPreviewLoader";
 import { isVerifiedAsset } from "@/domain/catalog/verified";
 import { Icon } from "@/lib/icon";
 import type { ControlValues } from "./CustomizePanel";
@@ -30,7 +30,7 @@ export function LiveAsset({
   if (isVerifiedAsset(asset)) {
     return (
       <div key={replayKey} className="h-[320px] w-full overflow-hidden rounded-lg">
-        <VerifiedAssetPreview asset={asset} scale={1.05} />
+        <VerifiedAssetPreviewLoader asset={asset} scale={1.05} />
       </div>
     );
   }

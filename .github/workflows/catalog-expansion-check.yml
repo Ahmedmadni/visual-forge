@@ -6,6 +6,7 @@ on:
       - "src/**"
       - "scripts/verify-generated-catalog.ts"
       - "scripts/verify-verified-assets.ts"
+      - "scripts/verify-preview-accessibility.ts"
       - "docs/catalog-expansion-2026.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -32,11 +33,56 @@ jobs:
       - name: Verified asset intake integrity
         run: bun scripts/verify-verified-assets.ts
 
+      - name: Preview accessibility contract
+        run: bun scripts/verify-preview-accessibility.ts
+
       - name: TypeScript
         run: bunx tsc --noEmit
 
       - name: ESLint
-        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts
+        run: bunx eslint src scripts/verify-generated-catalog.ts scripts/verify-verified-assets.ts scripts/verify-preview-accessibility.ts
 
       - name: Production build
         run: bun run build
+
+      - name: Headless browser smoke
+        shell: bash
+        run: |
+          bun run dev --host 127.0.0.1 --port 4173 > /tmp/fabrik-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          ready=false
+          for _ in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "true" ]; then
+            cat /tmp/fabrik-preview.log
+            exit 1
+          fi
+
+          chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          test -n "$chrome_bin"
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/ > /tmp/fabrik-home.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager > /tmp/fabrik-detail.html
+
+          assert_dom() {
+            local file="$1"
+            local expected="$2"
+            local label="$3"
+            if ! grep -Fq "$expected" "$file"; then
+              echo "::error::$label"
+              grep -Eo '<body[^>]*>|data-catalog-count-kind="[^"]+" data-catalog-count="[^"]+"|Cart Item Manager|Code available|data-verified-preview="[^"]+"' "$file" | head -40 || true
+              exit 1
+            fi
+          }
+
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="200"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
+          assert_dom /tmp/fabrik-detail.html "Cart Item Manager" "Phase 2 detail route did not render"
+          assert_dom /tmp/fabrik-detail.html "Code available" "Verified implementation status is missing"
+          assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:commerce-checkout:cart-item-manager"' "Registered Phase 2 preview did not hydrate"
