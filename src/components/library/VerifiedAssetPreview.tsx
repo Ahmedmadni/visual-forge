@@ -45,7 +45,7 @@ export function VerifiedAssetPreview({
   return (
     <div
       data-verified-preview={asset.preview}
-      className="grid h-full w-full place-items-center overflow-hidden p-3 motion-reduce:[&_*.animate-pulse]:animate-none motion-reduce:[&_*.animate-spin]:animate-none"
+      className="grid h-full w-full place-items-center overflow-hidden p-3 motion-reduce:[&_*]:animate-none motion-reduce:[&_*]:transition-none"
       style={{ transform: `scale(${scale})` }}
     >
       {content}
