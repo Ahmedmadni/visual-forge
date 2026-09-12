@@ -76,13 +76,13 @@ jobs:
             local label="$3"
             if ! grep -Fq "$expected" "$file"; then
               echo "::error::$label"
-              grep -Eo '<body[^>]*>|200 VERIFIED DESIGNS|3,000 CONCEPTS|Cart Item Manager|Code available|data-verified-preview="[^"]+"' "$file" | head -40 || true
+              grep -Eo '<body[^>]*>|data-catalog-count-kind="[^"]+" data-catalog-count="[^"]+"|Cart Item Manager|Code available|data-verified-preview="[^"]+"' "$file" | head -40 || true
               exit 1
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html "VERIFIED DESIGNS" "Derived verified total is missing from the home page"
-          assert_dom /tmp/fabrik-home.html "3,000 CONCEPTS" "Concept total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="200"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-detail.html "Cart Item Manager" "Phase 2 detail route did not render"
           assert_dom /tmp/fabrik-detail.html "Code available" "Verified implementation status is missing"
           assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:commerce-checkout:cart-item-manager"' "Registered Phase 2 preview did not hydrate"

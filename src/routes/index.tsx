@@ -50,11 +50,19 @@ function Home() {
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
           <div className="flex flex-wrap justify-center gap-2">
-            <span className="label-mono flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">
+            <span
+              data-catalog-count-kind="verified"
+              data-catalog-count={verifiedAssetCount}
+              className="label-mono flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-300"
+            >
               <Icon name="BadgeCheck" className="size-3" />
               {t("home.verifiedCount", { count: verifiedAssetCount.toLocaleString(locale) })}
             </span>
-            <span className="label-mono flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-300">
+            <span
+              data-catalog-count-kind="concept"
+              data-catalog-count={conceptAssetCount}
+              className="label-mono flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-300"
+            >
               <Icon name="Lightbulb" className="size-3" />
               {t("home.conceptCount", { count: conceptAssetCount.toLocaleString(locale) })}
             </span>
