@@ -67,11 +67,22 @@ jobs:
 
           chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           test -n "$chrome_bin"
-          home_html="$($chrome_bin --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/)"
-          detail_html="$($chrome_bin --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager)"
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/ > /tmp/fabrik-home.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager > /tmp/fabrik-detail.html
 
-          grep -q "VERIFIED DESIGNS" <<< "$home_html"
-          grep -q "3,000 CONCEPTS" <<< "$home_html"
-          grep -q "Cart Item Manager" <<< "$detail_html"
-          grep -q "Code available" <<< "$detail_html"
-          grep -q "data-verified-preview=\"verified:commerce-checkout:cart-item-manager\"" <<< "$detail_html"
+          assert_dom() {
+            local file="$1"
+            local expected="$2"
+            local label="$3"
+            if ! grep -Fq "$expected" "$file"; then
+              echo "::error::$label"
+              grep -Eo '<body[^>]*>|200 VERIFIED DESIGNS|3,000 CONCEPTS|Cart Item Manager|Code available|data-verified-preview="[^"]+"' "$file" | head -40 || true
+              exit 1
+            fi
+          }
+
+          assert_dom /tmp/fabrik-home.html "VERIFIED DESIGNS" "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html "3,000 CONCEPTS" "Concept total is missing from the home page"
+          assert_dom /tmp/fabrik-detail.html "Cart Item Manager" "Phase 2 detail route did not render"
+          assert_dom /tmp/fabrik-detail.html "Code available" "Verified implementation status is missing"
+          assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:commerce-checkout:cart-item-manager"' "Registered Phase 2 preview did not hydrate"
