@@ -1,6 +1,32 @@
 import type { CodeSample, VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 import { VERIFIED_PREVIEW_REGISTRY } from "./verified-preview-registry";
 
+const phase1Categories = new Set<VerifiedCategorySlug>([
+  "actions-buttons",
+  "verified-navigation",
+  "forms-inputs",
+  "data-tables",
+  "overlays-modals",
+  "marketing-sections",
+  "authentication-account",
+  "ai-chat",
+  "file-media",
+  "scheduling-workflow",
+]);
+
+const phase2Categories = new Set<VerifiedCategorySlug>([
+  "commerce-checkout",
+  "search-discovery",
+  "feedback-notifications",
+  "analytics-visualization",
+  "collaboration-teams",
+  "content-publishing",
+  "settings-preferences",
+  "maps-location",
+  "onboarding-education",
+  "system-status-security",
+]);
+
 const phase3Categories = new Set<VerifiedCategorySlug>([
   "customer-support",
   "finance-billing",
@@ -16,16 +42,26 @@ const phase3Categories = new Set<VerifiedCategorySlug>([
 
 export function hasLazyVerifiedImplementation(key: unknown): key is VerifiedPreviewKey {
   if (typeof key !== "string") return false;
-  const entry = VERIFIED_PREVIEW_REGISTRY[key as VerifiedPreviewKey];
-  return Boolean(entry && phase3Categories.has(entry.category));
+  return Boolean(VERIFIED_PREVIEW_REGISTRY[key as VerifiedPreviewKey]);
 }
 
 export async function loadVerifiedImplementation(key: VerifiedPreviewKey): Promise<CodeSample[]> {
-  if (!hasLazyVerifiedImplementation(key)) {
+  const entry = VERIFIED_PREVIEW_REGISTRY[key];
+  if (!entry) {
     throw new Error(`Unknown lazy verified implementation: ${key}`);
   }
-  const { PHASE_3_IMPLEMENTATIONS } = await import("./verified-implementations-phase3");
-  const sample = PHASE_3_IMPLEMENTATIONS[key];
+  const category = entry.category;
+  let sample: CodeSample | undefined;
+  if (phase1Categories.has(category)) {
+    const { getPhase1Implementation } = await import("./verified-implementations-phase1");
+    sample = getPhase1Implementation(key);
+  } else if (phase2Categories.has(category)) {
+    const { getPhase2Implementation } = await import("./verified-implementations-phase2");
+    sample = getPhase2Implementation(key);
+  } else if (phase3Categories.has(category)) {
+    const { getPhase3Implementation } = await import("./verified-implementations-phase3");
+    sample = getPhase3Implementation(key);
+  }
   if (!sample) throw new Error(`Missing lazy verified implementation: ${key}`);
   return [sample];
 }

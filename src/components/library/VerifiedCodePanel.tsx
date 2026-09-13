@@ -11,8 +11,13 @@ export function VerifiedCodePanel({ asset }: { asset: VerifiedLibraryAsset }) {
   const implementationKey = asset.verification.implementationKey;
 
   useEffect(() => {
-    if (asset.code?.length || !implementationKey) return;
+    if (asset.code?.length) {
+      setSamples(asset.code);
+      return;
+    }
+    if (!implementationKey) return;
     let current = true;
+    setSamples(null);
     setFailed(false);
     void loadVerifiedImplementation(implementationKey)
       .then((loaded) => {
