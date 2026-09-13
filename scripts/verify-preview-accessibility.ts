@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import { componentAssets } from "../src/data/components";
+import { verifiedAssets } from "../src/data/verified-assets";
 import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
 import { verifiedAssetsPhase3 } from "../src/data/verified-assets-phase3";
-import { PHASE_3_IMPLEMENTATIONS } from "../src/data/verified-implementations-phase3";
+import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
+import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
+import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
@@ -12,33 +15,40 @@ function assert(condition: unknown, message: string): asserts condition {
 
 const verified = componentAssets.filter(isVerifiedAsset);
 assert(verified.length === 300, `Expected 300 verified assets, received ${verified.length}`);
+assert(verifiedAssets.length === 100, "Phase 1 must remain exactly 100 assets");
 assert(verifiedAssetsPhase2.length === 100, "Phase 2 must remain exactly 100 assets");
 assert(verifiedAssetsPhase3.length === 100, "Phase 3 must remain exactly 100 assets");
 
-for (const asset of verifiedAssetsPhase2) {
-  const sample = asset.code.find((entry) => entry.framework === "react")?.code ?? "";
-  assert(sample.includes("min-h-11"), `${asset.id} has no 44px-equivalent primary target`);
-  assert(sample.includes("focus-visible:"), `${asset.id} has no visible keyboard focus style`);
-  assert(sample.includes("aria-label="), `${asset.id} has no programmatic name`);
-  assert(sample.includes('aria-live="polite"'), `${asset.id} has no state announcement channel`);
-  assert(sample.includes("motion-reduce:"), `${asset.id} does not encode reduced-motion behavior`);
-  assert(
-    asset.verification.evidence.some((evidence) => evidence.validator === "phase-2-browser-a11y"),
-    `${asset.id} is missing Phase 2 accessibility evidence`,
-  );
-}
+const phaseChecks = [
+  { assets: verifiedAssets, implementation: getPhase1Implementation, evidence: "phase-1-smoke" },
+  {
+    assets: verifiedAssetsPhase2,
+    implementation: getPhase2Implementation,
+    evidence: "phase-2-browser-a11y",
+  },
+  {
+    assets: verifiedAssetsPhase3,
+    implementation: getPhase3Implementation,
+    evidence: "phase-3-browser-a11y",
+  },
+] as const;
 
-for (const asset of verifiedAssetsPhase3) {
-  const sample = PHASE_3_IMPLEMENTATIONS[asset.preview]?.code ?? "";
-  assert(sample.includes("min-h-11"), `${asset.id} has no 44px-equivalent primary target`);
-  assert(sample.includes("focus-visible:"), `${asset.id} has no visible keyboard focus style`);
-  assert(/aria-(label|pressed|live)=/.test(sample), `${asset.id} has no programmatic state`);
-  assert(sample.includes('aria-live="polite"'), `${asset.id} has no state announcement channel`);
-  assert(sample.includes("motion-reduce:"), `${asset.id} does not encode reduced-motion behavior`);
-  assert(
-    asset.verification.evidence.some((evidence) => evidence.validator === "phase-3-browser-a11y"),
-    `${asset.id} is missing Phase 3 accessibility evidence`,
-  );
+for (const phase of phaseChecks) {
+  for (const asset of phase.assets) {
+    const sample = phase.implementation(asset.preview)?.code ?? "";
+    assert(sample.includes("min-h-11"), `${asset.id} has no 44px-equivalent primary target`);
+    assert(sample.includes("focus-visible:"), `${asset.id} has no visible keyboard focus style`);
+    assert(/aria-(label|pressed|live)=/.test(sample), `${asset.id} has no programmatic state`);
+    assert(sample.includes('aria-live="polite"'), `${asset.id} has no state announcement channel`);
+    assert(
+      sample.includes("motion-reduce:"),
+      `${asset.id} does not encode reduced-motion behavior`,
+    );
+    assert(
+      asset.verification.evidence.some((evidence) => evidence.validator === phase.evidence),
+      `${asset.id} is missing ${phase.evidence} evidence`,
+    );
+  }
 }
 
 const loader = readFileSync("src/components/library/VerifiedAssetPreviewLoader.tsx", "utf8");
@@ -48,6 +58,16 @@ assert(
   loader.includes("motion-reduce:animate-none"),
   "Preview fallback must respect reduced motion",
 );
+
+const implementationRegistry = readFileSync("src/data/verified-implementation-registry.ts", "utf8");
+for (const phase of [1, 2, 3]) {
+  assert(
+    implementationRegistry.includes(`import("./verified-implementations-phase${phase}")`),
+    `Phase ${phase} code samples are not dynamically imported`,
+  );
+}
+const codePanel = readFileSync("src/components/library/VerifiedCodePanel.tsx", "utf8");
+assert(codePanel.includes("setSamples(null)"), "Code panel must clear stale code between assets");
 
 for (const file of [
   "src/components/library/VerifiedAssetPreview.tsx",
@@ -67,5 +87,5 @@ assert(
 );
 
 console.log(
-  `Verified accessibility contracts for ${verifiedAssetsPhase2.length + verifiedAssetsPhase3.length} Phase 2–3 assets and lazy preview loading for ${verified.length} total assets.`,
+  `Verified accessibility contracts and lazy implementation loading for ${verified.length} assets.`,
 );

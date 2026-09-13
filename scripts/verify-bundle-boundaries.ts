@@ -1,0 +1,42 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+function assert(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new Error(message);
+}
+
+const assetDirectory = ".output/public/assets";
+const files = readdirSync(assetDirectory);
+const entryFiles = files.filter((file) => /^index-[^.]+\.js$/.test(file));
+assert(entryFiles.length === 1, `Expected one client entry chunk, found ${entryFiles.length}`);
+
+const entryPath = join(assetDirectory, entryFiles[0]!);
+const entryBytes = statSync(entryPath).size;
+assert(entryBytes < 950_000, `Client entry chunk regressed to ${entryBytes} bytes`);
+
+for (const phase of [1, 2, 3]) {
+  assert(
+    files.some(
+      (file) => file.startsWith(`verified-implementations-phase${phase}-`) && file.endsWith(".js"),
+    ),
+    `Phase ${phase} implementation samples are not isolated in a lazy chunk`,
+  );
+}
+
+const entrySource = readFileSync(entryPath, "utf8");
+assert(
+  !entrySource.includes("export function AsyncSubmitButton"),
+  "Phase 1 code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function CartItemManager"),
+  "Phase 2 code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function HelpCenterAccordion"),
+  "Phase 3 code leaked into the client entry chunk",
+);
+
+const phase3Baseline = 1_331_440;
+const reduction = Math.round((1 - entryBytes / phase3Baseline) * 1000) / 10;
+console.log(`Client entry is ${entryBytes} bytes (${reduction}% below the Phase 3 baseline).`);

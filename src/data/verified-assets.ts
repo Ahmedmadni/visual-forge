@@ -20,7 +20,7 @@ type Phase1CategorySlug = Extract<
   | "scheduling-workflow"
 >;
 
-type Blueprint = {
+export type Phase1Blueprint = {
   category: Phase1CategorySlug;
   slug: string;
   name: string;
@@ -44,13 +44,24 @@ const blueprint = (
   idle: string,
   active: string,
   animated = false,
-): Blueprint => ({ category, slug, name, family, spec, behavior, action, idle, active, animated });
+): Phase1Blueprint => ({
+  category,
+  slug,
+  name,
+  family,
+  spec,
+  behavior,
+  action,
+  idle,
+  active,
+  animated,
+});
 
 /**
  * Phase 1 intake manifest. Every row describes a different job-to-be-done, not a visual theme.
  * Implementations are FABRIK originals and intentionally carry no external source metadata.
  */
-export const verifiedAssetBlueprints: readonly Blueprint[] = [
+export const verifiedAssetBlueprints: readonly Phase1Blueprint[] = [
   blueprint(
     "actions-buttons",
     "async-submit-button",
@@ -1302,46 +1313,6 @@ const categoryMeta: Record<Phase1CategorySlug, { name: string; type: AssetType; 
 
 const styles: readonly StyleTrait[] = ["minimal", "bold", "editorial", "neo", "glass", "playful"];
 
-const toComponentName = (slug: string) =>
-  slug
-    .split("-")
-    .map((part) => `${part[0]!.toUpperCase()}${part.slice(1)}`)
-    .join("");
-
-function implementationFor(item: Blueprint, previewKey: VerifiedPreviewKey) {
-  const ComponentName = toComponentName(item.slug);
-  const semantic =
-    item.category === "verified-navigation"
-      ? "nav"
-      : item.category === "marketing-sections"
-        ? "section"
-        : "div";
-  return `import { useState } from "react";
-
-export function ${ComponentName}() {
-  const [status, setStatus] = useState(${JSON.stringify(item.idle)});
-
-  return (
-    <${semantic}
-      data-fabrik-preview=${JSON.stringify(previewKey)}
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-      aria-label=${JSON.stringify(item.name)}
-    >
-      <h2 className="text-sm font-semibold text-slate-950">${item.name}</h2>
-      <p className="mt-1 text-xs leading-5 text-slate-600">${item.spec}</p>
-      <button
-        type="button"
-        onClick={() => setStatus(${JSON.stringify(item.active)})}
-        className="mt-3 min-h-11 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
-      >
-        ${item.action}
-      </button>
-      <output aria-live="polite" className="ms-3 text-xs text-slate-600">{status}</output>
-    </${semantic}>
-  );
-}`;
-}
-
 export const verifiedAssets: VerifiedLibraryAsset[] = verifiedAssetBlueprints.map((item, index) => {
   const meta = categoryMeta[item.category];
   const previewKey = `verified:${item.category}:${item.slug}` as VerifiedPreviewKey;
@@ -1365,14 +1336,6 @@ export const verifiedAssets: VerifiedLibraryAsset[] = verifiedAssetBlueprints.ma
     trendScore: 0,
     popularity: 0,
     metricsVerified: false,
-    code: [
-      {
-        framework: "react",
-        label: "React + Tailwind",
-        language: "tsx",
-        code: implementationFor(item, previewKey),
-      },
-    ],
     verification: {
       status: "verified",
       functionalFamily: item.family,
@@ -1384,6 +1347,7 @@ export const verifiedAssets: VerifiedLibraryAsset[] = verifiedAssetBlueprints.ma
         name: "FABRIK original implementation",
       },
       previewKey,
+      implementationKey: previewKey,
       previewBehavior: item.behavior,
       accessibility:
         "Uses semantic controls, visible focus styles, keyboard activation, and a polite status channel for state changes.",
@@ -1395,7 +1359,8 @@ export const verifiedAssets: VerifiedLibraryAsset[] = verifiedAssetBlueprints.ma
       evidence: [
         {
           validator: "verify-verified-assets",
-          assertion: "Contract, unique family, code sample and preview registry entry validated.",
+          assertion:
+            "Contract, unique family, lazy implementation key and preview registry entry validated.",
         },
         {
           validator: "phase-1-smoke",

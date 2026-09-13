@@ -1,6 +1,11 @@
 import ts from "typescript";
 import { componentAssets } from "../src/data/components";
-import { PHASE_3_IMPLEMENTATIONS } from "../src/data/verified-implementations-phase3";
+import { verifiedAssets } from "../src/data/verified-assets";
+import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
+import { verifiedAssetsPhase3 } from "../src/data/verified-assets-phase3";
+import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
+import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
+import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -8,14 +13,21 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const verified = componentAssets.filter(isVerifiedAsset);
-const implementations = new Map(
-  Object.entries(PHASE_3_IMPLEMENTATIONS).map(([key, sample]) => [key, sample]),
-);
+const implementations = new Map([
+  ...verifiedAssets.map(
+    (asset) => [asset.preview, getPhase1Implementation(asset.preview)] as const,
+  ),
+  ...verifiedAssetsPhase2.map(
+    (asset) => [asset.preview, getPhase2Implementation(asset.preview)] as const,
+  ),
+  ...verifiedAssetsPhase3.map(
+    (asset) => [asset.preview, getPhase3Implementation(asset.preview)] as const,
+  ),
+]);
 
 for (const asset of verified) {
-  const sample =
-    asset.code?.find((entry) => entry.framework === "react") ??
-    implementations.get(asset.verification.implementationKey ?? "");
+  assert(asset.code === undefined, `${asset.id} leaks code into the eager catalog payload`);
+  const sample = implementations.get(asset.verification.implementationKey ?? "");
   assert(sample, `${asset.id} has no resolvable React implementation`);
   assert(sample.language === "tsx", `${asset.id} implementation must be TSX`);
   assert(sample.code.includes("export function"), `${asset.id} has no exported React function`);
@@ -43,12 +55,20 @@ for (const asset of verified) {
 
 assert(verified.length === 300, `Expected 300 compiled verified samples, got ${verified.length}`);
 assert(
-  Object.keys(PHASE_3_IMPLEMENTATIONS).length === 100,
+  verifiedAssets.every((asset) => Boolean(getPhase1Implementation(asset.preview))),
+  "Phase 1 must expose exactly 100 lazy implementation samples",
+);
+assert(
+  verifiedAssetsPhase2.every((asset) => Boolean(getPhase2Implementation(asset.preview))),
+  "Phase 2 must expose exactly 100 lazy implementation samples",
+);
+assert(
+  verifiedAssetsPhase3.every((asset) => Boolean(getPhase3Implementation(asset.preview))),
   "Phase 3 must expose exactly 100 lazy implementation samples",
 );
 assert(
-  new Set(Object.values(PHASE_3_IMPLEMENTATIONS).map((sample) => sample.code)).size === 100,
-  "Every Phase 3 implementation sample must be dedicated and unique",
+  new Set([...implementations.values()].map((sample) => sample?.code)).size === 300,
+  "Every verified implementation sample must be dedicated and unique",
 );
 
-console.log(`Parsed ${verified.length} React + Tailwind implementation samples (100 lazy).`);
+console.log(`Parsed ${verified.length} lazy React + Tailwind implementation samples.`);

@@ -1301,46 +1301,6 @@ const categoryMeta: Record<string, { name: string; type: AssetType; tags: string
 
 const styles: readonly StyleTrait[] = ["minimal", "editorial", "bold", "glass", "neo", "playful"];
 
-const toComponentName = (slug: string) =>
-  slug
-    .split("-")
-    .map((part) => `${part[0]!.toUpperCase()}${part.slice(1)}`)
-    .join("");
-
-function implementationFor(item: Phase2Blueprint, previewKey: VerifiedPreviewKey) {
-  const ComponentName = toComponentName(item.slug);
-  const semantic =
-    item.category === "content-publishing"
-      ? "article"
-      : item.category === "maps-location"
-        ? "section"
-        : "div";
-  return `import { useState } from "react";
-
-export function ${ComponentName}() {
-  const [status, setStatus] = useState(${JSON.stringify(item.idle)});
-
-  return (
-    <${semantic}
-      data-fabrik-preview=${JSON.stringify(previewKey)}
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-      aria-label=${JSON.stringify(item.name)}
-    >
-      <h2 className="text-sm font-semibold text-slate-950">${item.name}</h2>
-      <p className="mt-1 text-xs leading-5 text-slate-600">${item.spec}</p>
-      <button
-        type="button"
-        onClick={() => setStatus(${JSON.stringify(item.active)})}
-        className="mt-3 min-h-11 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 motion-reduce:transition-none"
-      >
-        ${item.action}
-      </button>
-      <output aria-live="polite" className="ms-3 text-xs text-slate-600">{status}</output>
-    </${semantic}>
-  );
-}`;
-}
-
 export const verifiedAssetsPhase2: VerifiedLibraryAsset[] = verifiedAssetBlueprintsPhase2.map(
   (item, index) => {
     const meta = categoryMeta[item.category]!;
@@ -1365,14 +1325,6 @@ export const verifiedAssetsPhase2: VerifiedLibraryAsset[] = verifiedAssetBluepri
       trendScore: 0,
       popularity: 0,
       metricsVerified: false,
-      code: [
-        {
-          framework: "react",
-          label: "React + Tailwind",
-          language: "tsx",
-          code: implementationFor(item, previewKey),
-        },
-      ],
       verification: {
         status: "verified",
         functionalFamily: item.family,
@@ -1384,6 +1336,7 @@ export const verifiedAssetsPhase2: VerifiedLibraryAsset[] = verifiedAssetBluepri
           name: "FABRIK original implementation",
         },
         previewKey,
+        implementationKey: previewKey,
         previewBehavior: item.behavior,
         accessibility:
           "Uses a semantic named control, visible focus treatment, keyboard activation, and a polite text status that does not depend on color.",
@@ -1396,7 +1349,7 @@ export const verifiedAssetsPhase2: VerifiedLibraryAsset[] = verifiedAssetBluepri
           {
             validator: "verify-verified-assets",
             assertion:
-              "Contract, unique family and specification, implementation sample, and preview registration validated.",
+              "Contract, unique family, specification, lazy implementation key, and preview registration validated.",
           },
           {
             validator: "phase-2-browser-a11y",

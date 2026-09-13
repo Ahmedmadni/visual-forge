@@ -134,18 +134,13 @@ export function ${name}() {
 }`;
 }
 
-export const PHASE_3_IMPLEMENTATIONS = Object.fromEntries(
-  verifiedAssetBlueprintsPhase3.map((item) => {
-    const previewKey = `verified:${item.category}:${item.slug}` as VerifiedPreviewKey;
-    const code = PHASE_3_OSS_SOURCES[item.slug]
-      ? adaptedImplementation(item, previewKey)
-      : originalImplementation(item, previewKey);
-    const sample: CodeSample = {
-      framework: "react",
-      label: "React + Tailwind",
-      language: "tsx",
-      code,
-    };
-    return [previewKey, sample];
-  }),
-) as Record<VerifiedPreviewKey, CodeSample>;
+export function getPhase3Implementation(key: VerifiedPreviewKey): CodeSample | undefined {
+  const item = verifiedAssetBlueprintsPhase3.find(
+    (candidate) => `verified:${candidate.category}:${candidate.slug}` === key,
+  );
+  if (!item) return undefined;
+  const code = PHASE_3_OSS_SOURCES[item.slug]
+    ? adaptedImplementation(item, key)
+    : originalImplementation(item, key);
+  return { framework: "react", label: "React + Tailwind", language: "tsx", code };
+}
