@@ -60,7 +60,7 @@ const templates = [
     id: "tpl-checkout",
     name: "Checkout Flow",
     blurb: "Commerce checkout concept with cart line management, stepped checkout and gift card redemption.",
-    parts: ["cart-item-manager", "checkout-stepper", "gift-card-redemption"],
+    parts: ["cart-item-manager", "checkout-stepper", "gift-card-balance"],
     tone: "Ecommerce",
   },
   {
@@ -74,7 +74,7 @@ const templates = [
     id: "tpl-support",
     name: "Support Desk",
     blurb: "Helpdesk concept with a comment thread, canned reply inserter and escalation timeline.",
-    parts: ["comment-thread", "canned-reply-inserter", "escalation-timeline"],
+    parts: ["inline-comment-thread", "canned-reply-inserter", "escalation-timeline"],
     tone: "Support",
   },
   {
@@ -95,7 +95,7 @@ const templates = [
     id: "tpl-care",
     name: "Care Portal",
     blurb: "Healthcare concept with a care plan checklist, health reading entry and appointment preparation.",
-    parts: ["care-plan-checklist", "health-reading-entry", "appointment-preparation"],
+    parts: ["care-plan-checklist", "vital-reading-entry", "appointment-preparation"],
     tone: "Healthcare",
   },
   {
