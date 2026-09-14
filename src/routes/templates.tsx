@@ -56,6 +56,62 @@ const templates = [
     parts: ["shimmer-button", "floating-dock", "bento-features"],
     tone: "Ecommerce",
   },
+  {
+    id: "tpl-checkout",
+    name: "Checkout Flow",
+    blurb: "Commerce checkout concept with cart line management, stepped checkout and gift card redemption.",
+    parts: ["cart-item-manager", "checkout-stepper", "gift-card-balance"],
+    tone: "Ecommerce",
+  },
+  {
+    id: "tpl-analytics",
+    name: "Analytics Suite",
+    blurb: "Analytics concept pairing an exportable chart panel, funnel inspector and cohort retention grid.",
+    parts: ["exportable-chart-panel", "funnel-stage-inspector", "cohort-retention-grid"],
+    tone: "Product",
+  },
+  {
+    id: "tpl-support",
+    name: "Support Desk",
+    blurb: "Helpdesk concept with a comment thread, canned reply inserter and escalation timeline.",
+    parts: ["inline-comment-thread", "canned-reply-inserter", "escalation-timeline"],
+    tone: "Support",
+  },
+  {
+    id: "tpl-devhub",
+    name: "Developer Hub",
+    blurb: "Developer tools concept with an API command console, token manager and environment editor.",
+    parts: ["api-command-console", "api-token-manager", "environment-variable-editor"],
+    tone: "Developer",
+  },
+  {
+    id: "tpl-finance",
+    name: "Finance Ops",
+    blurb: "Finance concept combining a grouped ledger table, receipt review and budget threshold alert.",
+    parts: ["grouped-ledger-table", "expense-receipt-review", "budget-threshold-alert"],
+    tone: "Finance",
+  },
+  {
+    id: "tpl-care",
+    name: "Care Portal",
+    blurb: "Healthcare concept with a care plan checklist, health reading entry and appointment preparation.",
+    parts: ["care-plan-checklist", "vital-reading-entry", "appointment-preparation"],
+    tone: "Healthcare",
+  },
+  {
+    id: "tpl-learning",
+    name: "Learning Studio",
+    blurb: "Education concept with a flashcard study session, course search combobox and submission status.",
+    parts: ["flashcard-study-session", "course-search-combobox", "assignment-submission-status"],
+    tone: "Education",
+  },
+  {
+    id: "tpl-people",
+    name: "People Ops",
+    blurb: "HR concept with an employee directory sidebar, compensation review and approval request card.",
+    parts: ["employee-directory-sidebar", "compensation-change-review", "approval-request-card"],
+    tone: "HR",
+  },
 ] as const;
 
 function Templates() {
