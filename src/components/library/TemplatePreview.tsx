@@ -1,0 +1,156 @@
+import { cn } from "@/lib/utils";
+
+type TemplatePreviewProps = {
+  templateId: string;
+};
+
+const line = "block h-1 rounded-full bg-foreground/15";
+
+function SaaSPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1.3fr_1fr] gap-3 p-5">
+      <div className="flex flex-col justify-center">
+        <span className="label-mono text-primary">NEW RELEASE</span>
+        <strong className="mt-2 max-w-36 font-display text-lg leading-tight">Ship your next idea.</strong>
+        <span className={cn(line, "mt-3 w-4/5")} />
+        <span className={cn(line, "mt-1.5 w-3/5")} />
+        <span className="mt-3 w-fit rounded bg-primary px-3 py-1 font-mono text-[8px] text-primary-foreground">Start building</span>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 py-2">
+        <span className="col-span-2 rounded border border-border bg-surface p-2 font-mono text-[8px]">Analytics +24%</span>
+        <span className="rounded bg-primary/15" />
+        <span className="rounded border border-border bg-surface" />
+      </div>
+    </div>
+  );
+}
+
+function ConsolePreview() {
+  return (
+    <div className="flex h-full gap-2 p-4 font-mono text-[8px]">
+      <aside className="flex w-14 flex-col gap-1.5 rounded bg-foreground p-2 text-background">
+        <b className="mb-2 text-[9px]">OPS</b>
+        {['Overview', 'Jobs', 'Logs', 'Team'].map((item, index) => <span key={item} className={cn("rounded px-1 py-1", index === 1 && "bg-primary text-primary-foreground")}>{item}</span>)}
+      </aside>
+      <div className="flex-1 rounded border border-border bg-surface p-2">
+        <div className="flex justify-between"><b>Runtime</b><span className="text-primary">● Live</span></div>
+        <div className="mt-3 grid grid-cols-3 gap-1.5">
+          {['84%', '12.4k', '38ms'].map((value) => <span key={value} className="rounded bg-surface-muted p-2 text-center font-display text-xs font-bold">{value}</span>)}
+        </div>
+        <div className="mt-2 space-y-1.5">{[0, 1, 2].map((item) => <span key={item} className={cn(line, item === 1 ? "w-4/5" : "w-full")} />)}</div>
+      </div>
+    </div>
+  );
+}
+
+function DocsPreview() {
+  return (
+    <div className="flex h-full p-4 text-[8px]">
+      <div className="w-20 border-e border-border pe-3 font-mono text-muted-foreground">
+        <b className="text-foreground">DOCUMENTATION</b>
+        {['Start', 'Install', 'API', 'Examples'].map((item, index) => <div key={item} className={cn("mt-2", index === 2 && "text-primary")}>{item}</div>)}
+      </div>
+      <article className="flex-1 ps-4">
+        <span className="font-mono text-primary">GET /v1/assets</span>
+        <h3 className="mt-1 font-display text-base font-bold">Catalog API</h3>
+        <div className="mt-2 space-y-1.5"><span className={line} /><span className={cn(line, "w-2/3")} /></div>
+        <pre className="mt-3 rounded bg-foreground p-2 font-mono text-[7px] text-background">curl fabrik.dev/assets</pre>
+      </article>
+    </div>
+  );
+}
+
+function StorePreview() {
+  return (
+    <div className="grid h-full grid-cols-[1fr_1.4fr] gap-3 p-4">
+      <div className="relative overflow-hidden rounded bg-primary/15">
+        <span className="absolute inset-x-4 bottom-3 h-14 rounded-t-full bg-primary/35" />
+        <span className="absolute left-1/2 top-5 h-16 w-10 -translate-x-1/2 rounded-t-full bg-foreground" />
+      </div>
+      <div className="flex flex-col justify-center">
+        <span className="label-mono">NEW COLLECTION</span>
+        <strong className="mt-2 font-display text-base">Form No. 04</strong>
+        <span className="mt-1 font-mono text-[10px] text-muted-foreground">$128.00</span>
+        <div className="mt-3 flex gap-1.5">{[0,1,2].map((item) => <span key={item} className={cn("size-4 rounded-full border", item === 0 ? "bg-primary" : item === 1 ? "bg-foreground" : "bg-surface")}/>)}</div>
+        <span className="mt-3 rounded bg-foreground py-1.5 text-center font-mono text-[8px] text-background">Add to bag</span>
+      </div>
+    </div>
+  );
+}
+
+function CheckoutPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1.2fr_0.8fr] gap-3 p-4 font-mono text-[8px]">
+      <div>
+        <div className="mb-3 flex items-center gap-1"><span className="grid size-4 place-items-center rounded-full bg-primary text-primary-foreground">1</span><span className="h-px flex-1 bg-primary"/><span className="grid size-4 place-items-center rounded-full border">2</span><span className="h-px flex-1 bg-border"/><span className="grid size-4 place-items-center rounded-full border">3</span></div>
+        {['Canvas tote', 'Studio notebook'].map((item, index) => <div key={item} className="mb-2 flex items-center gap-2 rounded border border-border bg-surface p-2"><span className={cn("size-8 rounded", index ? "bg-accent/25" : "bg-primary/20")}/><span className="flex-1">{item}<small className="mt-1 block text-muted-foreground">Qty 1</small></span><b>${index ? 18 : 42}</b></div>)}
+      </div>
+      <div className="rounded bg-foreground p-3 text-background"><b>Order</b><div className="mt-3 flex justify-between text-background/65"><span>Subtotal</span><span>$60</span></div><div className="mt-2 flex justify-between"><span>Total</span><b>$66</b></div><span className="mt-4 block rounded bg-primary py-2 text-center text-primary-foreground">Pay now</span></div>
+    </div>
+  );
+}
+
+function AnalyticsPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1.5fr_0.7fr] gap-2 p-4">
+      <div className="rounded border border-border bg-surface p-3"><div className="flex justify-between"><span className="font-mono text-[8px] text-muted-foreground">REVENUE</span><b className="font-display text-sm">$84,290</b></div><div className="mt-4 flex h-16 items-end gap-1">{[35,58,44,76,55,88,70,96,82].map((height, index) => <span key={index} className={cn("flex-1 rounded-t", index > 6 ? "bg-primary" : "bg-accent/30")} style={{height: `${height}%`}} />)}</div><div className="mt-2 flex justify-between font-mono text-[7px] text-muted-foreground"><span>SEP 01</span><span>SEP 17</span></div></div>
+      <div className="grid gap-2"><div className="rounded bg-primary p-2 text-primary-foreground"><span className="font-mono text-[7px]">CONVERSION</span><b className="mt-1 block font-display text-xl">18.4%</b></div><div className="grid place-items-center rounded border border-border bg-surface"><span className="grid size-11 place-items-center rounded-full border-4 border-primary font-mono text-[9px]">72%</span></div></div>
+    </div>
+  );
+}
+
+function SupportPreview() {
+  return (
+    <div className="grid h-full grid-cols-[0.75fr_1.25fr] gap-px bg-border font-mono text-[8px]">
+      <div className="bg-surface p-3"><b>INBOX</b>{['Payment failed', 'Export issue', 'Invite team'].map((item,index) => <div key={item} className={cn("mt-2 rounded p-2", index === 0 ? "bg-primary/15 text-primary" : "bg-surface-muted")}>{item}</div>)}</div>
+      <div className="bg-surface p-3"><div className="flex justify-between"><b>#4821</b><span className="rounded-full bg-accent/20 px-2 py-0.5 text-accent">OPEN</span></div><div className="mt-3 rounded-e rounded-bl bg-surface-muted p-2">I cannot complete the payment.</div><div className="ms-5 mt-2 rounded-s rounded-br bg-primary p-2 text-primary-foreground">I’m checking this for you now.</div><div className="mt-3 rounded border border-border p-2 text-muted-foreground">Write a reply… <span className="float-end text-primary">Send</span></div></div>
+    </div>
+  );
+}
+
+function DeveloperPreview() {
+  return (
+    <div className="h-full bg-foreground p-4 font-mono text-[8px] text-background">
+      <div className="flex items-center justify-between border-b border-background/15 pb-2"><b>API CONSOLE</b><span className="text-primary">200 OK · 42ms</span></div>
+      <div className="mt-3 flex gap-2"><span className="rounded bg-primary px-2 py-1 text-primary-foreground">POST</span><span className="flex-1 rounded border border-background/15 px-2 py-1 text-background/60">/v1/deployments</span><span className="rounded border border-background/20 px-2 py-1">Send</span></div>
+      <pre className="mt-3 leading-relaxed text-background/65"><span className="text-primary">{'{'}</span>{'\n'}  "project": <span className="text-accent">"fabrik"</span>,{'\n'}  "region": <span className="text-accent">"riyadh"</span>{'\n'}<span className="text-primary">{'}'}</span></pre>
+    </div>
+  );
+}
+
+function FinancePreview() {
+  const rows = [['Design services','+$8,400'],['Cloud hosting','−$680'],['Payroll','−$4,210']];
+  return <div className="h-full p-4"><div className="flex items-end justify-between"><div><span className="label-mono">CASH FLOW</span><b className="mt-1 block font-display text-xl">$128,420</b></div><span className="rounded bg-primary/15 px-2 py-1 font-mono text-[8px] text-primary">+8.2%</span></div><div className="mt-3 border-t border-border font-mono text-[8px]">{rows.map(([name,value],index) => <div key={name} className="grid grid-cols-[1fr_auto] border-b border-border py-2"><span><i className={cn("me-2 inline-block size-1.5 rounded-full", index === 0 ? "bg-primary" : "bg-destructive")}/>{name}</span><b className={index === 0 ? "text-primary" : ""}>{value}</b></div>)}</div></div>;
+}
+
+function CarePreview() {
+  return <div className="grid h-full grid-cols-[0.8fr_1.2fr] gap-3 p-4"><div className="grid place-items-center rounded bg-accent/15"><div className="text-center"><span className="font-mono text-[8px] text-muted-foreground">HEART RATE</span><b className="mt-1 block font-display text-2xl text-accent">72</b><small className="font-mono text-[7px]">BPM</small><div className="mt-3 flex items-center gap-1 text-accent">⌁⌁⌁</div></div></div><div><span className="label-mono">TODAY'S PLAN</span>{['Morning medication','20 min walk','Log blood pressure'].map((item,index) => <div key={item} className="mt-2 flex items-center gap-2 rounded border border-border p-2 font-mono text-[8px]"><span className={cn("grid size-4 place-items-center rounded-full border", index < 2 && "border-primary bg-primary text-primary-foreground")}>{index < 2 ? '✓' : ''}</span>{item}</div>)}</div></div>;
+}
+
+function LearningPreview() {
+  return <div className="grid h-full grid-cols-[1.3fr_0.7fr] gap-3 p-4"><div className="relative grid place-items-center rounded border border-border bg-surface shadow-sm"><span className="absolute left-3 top-3 label-mono">CARD 12 / 24</span><div className="text-center"><span className="font-display text-lg font-bold">Encapsulation</span><p className="mt-2 max-w-36 font-mono text-[8px] text-muted-foreground">Bundling data and methods into one unit.</p></div><span className="absolute inset-x-3 bottom-3 rounded bg-primary py-1 text-center font-mono text-[8px] text-primary-foreground">Reveal answer</span></div><div><span className="label-mono">PROGRESS</span><div className="mt-3 grid aspect-square place-items-center rounded-full border-[6px] border-primary"><b className="font-display text-lg">68%</b></div><div className="mt-3 grid grid-cols-3 gap-1">{[1,1,1,1,0,0].map((done,index)=><span key={index} className={cn("h-3 rounded-sm", done ? "bg-primary" : "bg-surface-muted")}/>)}</div></div></div>;
+}
+
+function PeoplePreview() {
+  return <div className="grid h-full grid-cols-[0.75fr_1.25fr] gap-3 p-4"><div><span className="label-mono">TEAM</span>{['AM','SK','NO','JD'].map((initials,index)=><div key={initials} className={cn("mt-2 flex items-center gap-2 rounded p-1.5 font-mono text-[8px]",index===1&&"bg-primary/15 text-primary")}><span className={cn("grid size-6 place-items-center rounded-full", index===1?"bg-primary text-primary-foreground":"bg-surface-muted")}>{initials}</span>{['Ahmed','Sara','Noura','John'][index]}</div>)}</div><div className="rounded border border-border bg-surface p-3"><div className="flex items-center gap-2"><span className="grid size-9 place-items-center rounded-full bg-primary font-display font-bold text-primary-foreground">SK</span><div><b className="font-display text-sm">Sara Khalid</b><small className="block font-mono text-[7px] text-muted-foreground">Product Designer</small></div></div><div className="mt-4 grid grid-cols-2 gap-2">{[['Reviews','12'],['Time off','8d']].map(([label,value])=><div key={label} className="rounded bg-surface-muted p-2"><span className="font-mono text-[7px] text-muted-foreground">{label}</span><b className="block font-display text-base">{value}</b></div>)}</div><span className="mt-3 block rounded border border-border py-1.5 text-center font-mono text-[8px]">View profile</span></div></div>;
+}
+
+const previews: Record<string, () => React.ReactElement> = {
+  "tpl-saas": SaaSPreview,
+  "tpl-console": ConsolePreview,
+  "tpl-docs": DocsPreview,
+  "tpl-store": StorePreview,
+  "tpl-checkout": CheckoutPreview,
+  "tpl-analytics": AnalyticsPreview,
+  "tpl-support": SupportPreview,
+  "tpl-devhub": DeveloperPreview,
+  "tpl-finance": FinancePreview,
+  "tpl-care": CarePreview,
+  "tpl-learning": LearningPreview,
+  "tpl-people": PeoplePreview,
+};
+
+export function TemplatePreview({ templateId }: TemplatePreviewProps) {
+  const Preview = previews[templateId] ?? SaaSPreview;
+  return <div className="h-[180px] overflow-hidden bg-surface-muted text-foreground" dir="ltr"><Preview /></div>;
+}

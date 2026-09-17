@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
-import { PreviewRenderer } from "@/components/library/PreviewRenderer";
-import type { CuratedPreviewKind } from "@/data/types";
+import { TemplatePreview } from "@/components/library/TemplatePreview";
 import { componentAssets } from "@/data/components";
 import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
@@ -136,15 +135,8 @@ function Templates() {
               key={template.id}
               className="flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-all hover:border-border-strong hover:shadow-lift"
             >
-              <div className="grid grid-cols-3 gap-px border-b border-border bg-border">
-                {parts.map((part) => (
-                  <div
-                    key={part!.id}
-                    className="grid h-[150px] place-items-center overflow-hidden bg-surface-muted p-3"
-                  >
-                    <PreviewRenderer kind={part!.preview as CuratedPreviewKind} scale={0.72} />
-                  </div>
-                ))}
+              <div className="border-b border-border">
+                <TemplatePreview templateId={template.id} />
               </div>
 
               <div className="flex flex-1 flex-col gap-2 p-4">
