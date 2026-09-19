@@ -109,29 +109,33 @@ try {
   });
 
   await navigate(
-    `${baseUrl}/components/cash-position-workbench`,
-    `Boolean(document.querySelector('[data-code-loaded="verified:banking-treasury:cash-position-workbench"]'))`,
-    "the Phase 8 preview and code",
+    `${baseUrl}/components/rail-service-control-desk`,
+    `Boolean(document.querySelector('[data-verified-preview="verified:rail-transit-operations:rail-service-control-desk"]'))`,
+    "the Phase 9 preview",
   );
-  const phase8 = await evaluate(`(async()=>{
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:rail-transit-operations:rail-service-control-desk"]'))`,
+    "the Phase 9 lazy implementation",
+  );
+  const phase9 = await evaluate(`(async()=>{
     const button=(name)=>[...document.querySelectorAll('button')].find((element)=>(element.textContent||'').includes(name));
-    button('Later')?.click();
-    button('Approve morning position')?.click();
+    button('Relief')?.click();
+    button('Apply recovery path')?.click();
     document.querySelector('button[aria-label="Copy code"]')?.click();
     await new Promise((resolve)=>setTimeout(resolve,200));
     const clipboard=await navigator.clipboard.readText();
     const body=document.body.innerText;
     return {
-      stateChanged:body.includes('Position approved with two forecast gaps'),
-      codeLoaded:body.includes('export function CashPositionWorkbench'),
-      copied:clipboard.includes('export function CashPositionWorkbench')&&clipboard.includes('verified:banking-treasury:cash-position-workbench'),
-      total:body.toLowerCase().includes('800 verified')
+      stateChanged:body.includes('Recovery path applied · connections protected'),
+      codeLoaded:body.includes('export function RailServiceControlDesk'),
+      copied:clipboard.includes('export function RailServiceControlDesk')&&clipboard.includes('verified:rail-transit-operations:rail-service-control-desk'),
+      total:body.toLowerCase().includes('900 verified')
     };
   })()`);
-  assert(phase8.stateChanged, "Phase 8 interaction did not change its announced state");
-  assert(phase8.codeLoaded, "Phase 8 implementation did not render");
-  assert(phase8.copied, "Phase 8 copy control did not place its implementation on the clipboard");
-  assert(phase8.total, "The derived 800 verified total is not visible");
+  assert(phase9.stateChanged, "Phase 9 interaction did not change its announced state");
+  assert(phase9.codeLoaded, "Phase 9 implementation did not render");
+  assert(phase9.copied, "Phase 9 copy control did not place its implementation on the clipboard");
+  assert(phase9.total, "The derived 900 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -140,7 +144,7 @@ try {
     mobile: true,
   });
   const mobile = await evaluate(`(()=>{
-    const names=['Now','Later','Range','Approve morning position'];
+    const names=['Primary','Relief','Hold','Apply recovery path'];
     const controls=[...document.querySelectorAll('button')].filter((element)=>names.some((name)=>(element.textContent||'').includes(name))||element.getAttribute('aria-label')==='Copy code');
     return {
       innerWidth:window.innerWidth,
@@ -148,10 +152,10 @@ try {
       controls:controls.map((element)=>Math.round(element.getBoundingClientRect().height))
     };
   })()`);
-  assert(mobile.scrollWidth <= mobile.innerWidth, "Phase 8 introduces horizontal mobile overflow");
+  assert(mobile.scrollWidth <= mobile.innerWidth, "Phase 9 introduces horizontal mobile overflow");
   assert(
     mobile.controls.length >= 5 && mobile.controls.every((height) => height >= 44),
-    "Phase 8 has a primary mobile target below 44px",
+    "Phase 9 has a primary mobile target below 44px",
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
@@ -176,7 +180,7 @@ try {
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
-  console.log(JSON.stringify({ phase8, mobile, icons }));
+  console.log(JSON.stringify({ phase9, mobile, icons }));
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");

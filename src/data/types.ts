@@ -95,7 +95,17 @@ export type VerifiedCategorySlug =
   | "chemical-process-operations"
   | "hotel-property-operations"
   | "postal-mail-operations"
-  | "satellite-space-operations";
+  | "satellite-space-operations"
+  | "rail-transit-operations"
+  | "mortgage-lending-operations"
+  | "clinical-trial-operations"
+  | "food-production-safety"
+  | "elections-administration"
+  | "court-justice-operations"
+  | "childcare-family-services"
+  | "eldercare-community-operations"
+  | "renewable-energy-operations"
+  | "warehouse-fulfillment-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

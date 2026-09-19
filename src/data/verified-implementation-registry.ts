@@ -101,6 +101,18 @@ const phase8Categories = new Set<VerifiedCategorySlug>([
   "postal-mail-operations",
   "satellite-space-operations",
 ]);
+const phase9Categories = new Set<VerifiedCategorySlug>([
+  "rail-transit-operations",
+  "mortgage-lending-operations",
+  "clinical-trial-operations",
+  "food-production-safety",
+  "elections-administration",
+  "court-justice-operations",
+  "childcare-family-services",
+  "eldercare-community-operations",
+  "renewable-energy-operations",
+  "warehouse-fulfillment-operations",
+]);
 
 export function hasLazyVerifiedImplementation(key: unknown): key is VerifiedPreviewKey {
   if (typeof key !== "string") return false;
@@ -138,6 +150,9 @@ export async function loadVerifiedImplementation(key: VerifiedPreviewKey): Promi
   } else if (phase8Categories.has(category)) {
     const { getPhase8Implementation } = await import("./verified-implementations-phase8");
     sample = getPhase8Implementation(key);
+  } else if (phase9Categories.has(category)) {
+    const { getPhase9Implementation } = await import("./verified-implementations-phase9");
+    sample = getPhase9Implementation(key);
   }
   if (!sample) throw new Error(`Missing lazy verified implementation: ${key}`);
   return [sample];
