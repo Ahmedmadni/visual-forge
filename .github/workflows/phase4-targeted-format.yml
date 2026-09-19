@@ -1,0 +1,37 @@
+name: Phase 4 targeted formatter
+
+on:
+  push:
+    branches:
+      - feat/verified-designs-phase-4
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/verified-designs-phase-4
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Format targeted files only
+        run: |
+          bunx prettier --write             scripts/verify-implementation-samples.ts             src/components/library/Phase4VerifiedAssetPreview.tsx             src/components/library/TemplatePreview.tsx             src/data/verified-assets-phase4.ts             src/data/verified-implementations-phase4.ts             src/routes/templates.tsx
+      - name: Commit targeted formatting
+        run: |
+          if git diff --quiet --             scripts/verify-implementation-samples.ts             src/components/library/Phase4VerifiedAssetPreview.tsx             src/components/library/TemplatePreview.tsx             src/data/verified-assets-phase4.ts             src/data/verified-implementations-phase4.ts             src/routes/templates.tsx; then
+            echo "No formatting changes needed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add             scripts/verify-implementation-samples.ts             src/components/library/Phase4VerifiedAssetPreview.tsx             src/components/library/TemplatePreview.tsx             src/data/verified-assets-phase4.ts             src/data/verified-implementations-phase4.ts             src/routes/templates.tsx
+          git commit -m "Format Phase 4 targeted sources"
+          git push origin HEAD:feat/verified-designs-phase-4
