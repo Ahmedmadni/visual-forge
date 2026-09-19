@@ -4,10 +4,12 @@ import { verifiedAssets } from "../src/data/verified-assets";
 import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
 import { verifiedAssetsPhase3 } from "../src/data/verified-assets-phase3";
 import { verifiedAssetsPhase4 } from "../src/data/verified-assets-phase4";
+import { verifiedAssetsPhase5 } from "../src/data/verified-assets-phase5";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
 import { getPhase4Implementation } from "../src/data/verified-implementations-phase4";
+import { getPhase5Implementation } from "../src/data/verified-implementations-phase5";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -27,6 +29,9 @@ const implementations = new Map([
   ),
   ...verifiedAssetsPhase4.map(
     (asset) => [asset.preview, getPhase4Implementation(asset.preview)] as const,
+  ),
+  ...verifiedAssetsPhase5.map(
+    (asset) => [asset.preview, getPhase5Implementation(asset.preview)] as const,
   ),
 ]);
 
@@ -58,7 +63,7 @@ for (const asset of verified) {
   );
 }
 
-assert(verified.length === 400, `Expected 400 compiled verified samples, got ${verified.length}`);
+assert(verified.length === 500, `Expected 500 compiled verified samples, got ${verified.length}`);
 assert(
   verifiedAssets.every((asset) => Boolean(getPhase1Implementation(asset.preview))),
   "Phase 1 must expose exactly 100 lazy implementation samples",
@@ -75,8 +80,14 @@ assert(
   verifiedAssetsPhase4.every((asset) => Boolean(getPhase4Implementation(asset.preview))),
   "Phase 4 must expose exactly 100 lazy implementation samples",
 );
-for (const asset of verifiedAssetsPhase4) {
-  const sample = getPhase4Implementation(asset.preview);
+assert(
+  verifiedAssetsPhase5.every((asset) => Boolean(getPhase5Implementation(asset.preview))),
+  "Phase 5 must expose exactly 100 lazy implementation samples",
+);
+for (const asset of [...verifiedAssetsPhase4, ...verifiedAssetsPhase5]) {
+  const sample = asset.tags.includes("phase-5")
+    ? getPhase5Implementation(asset.preview)
+    : getPhase4Implementation(asset.preview);
   assert(sample, `${asset.id} is missing its copy-ready Phase 4 implementation`);
   assert(
     !/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code),
@@ -100,7 +111,7 @@ for (const asset of verifiedAssetsPhase4) {
   );
 }
 assert(
-  new Set([...implementations.values()].map((sample) => sample?.code)).size === 400,
+  new Set([...implementations.values()].map((sample) => sample?.code)).size === 500,
   "Every verified implementation sample must be dedicated and unique",
 );
 

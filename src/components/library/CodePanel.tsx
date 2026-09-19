@@ -20,7 +20,7 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
   };
 
   return (
-    <section className="overflow-hidden rounded-lg border border-border bg-surface">
+    <section className="min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-surface">
       <header className="flex flex-wrap items-center gap-1 border-b border-border bg-chrome/25 px-2 py-1.5">
         {samples.map((sample, index) => (
           <button
@@ -29,7 +29,7 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
             onClick={() => setActiveIndex(index)}
             aria-pressed={index === activeIndex}
             className={cn(
-              "focus-ring rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors",
+              "focus-ring min-h-11 rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors",
               index === activeIndex
                 ? "bg-foreground text-background"
                 : "text-muted-foreground hover:bg-surface-muted hover:text-foreground",
@@ -41,8 +41,9 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
 
         <button
           type="button"
+          aria-label="Copy code"
           onClick={() => void copy()}
-          className="focus-ring ml-auto flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
+          className="focus-ring ml-auto flex min-h-11 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
         >
           <Icon name="Copy" className="size-3.5" />
           Copy
@@ -54,7 +55,7 @@ export function CodePanel({ samples }: { samples: CodeSample[] }) {
         <span className="label-mono">{active.code.split("\n").length} lines</span>
       </div>
 
-      <pre className="max-h-[460px] overflow-auto bg-background p-4 font-mono text-[12px] leading-relaxed">
+      <pre className="max-h-[460px] max-w-full overflow-auto bg-background p-4 font-mono text-[12px] leading-relaxed">
         <code>{active.code}</code>
       </pre>
     </section>

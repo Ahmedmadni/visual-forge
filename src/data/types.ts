@@ -55,7 +55,17 @@ export type VerifiedCategorySlug =
   | "subscriptions-membership"
   | "admin-operations"
   | "mobile-app-patterns"
-  | "automation-integrations";
+  | "automation-integrations"
+  | "real-estate-property"
+  | "restaurants-food-service"
+  | "nonprofit-fundraising"
+  | "insurance-claims"
+  | "manufacturing-quality"
+  | "procurement-sourcing"
+  | "identity-access"
+  | "community-social"
+  | "creator-economy"
+  | "reporting-audit";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

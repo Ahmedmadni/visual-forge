@@ -4,10 +4,12 @@ import { verifiedAssets } from "../src/data/verified-assets";
 import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
 import { verifiedAssetsPhase3 } from "../src/data/verified-assets-phase3";
 import { verifiedAssetsPhase4 } from "../src/data/verified-assets-phase4";
+import { verifiedAssetsPhase5 } from "../src/data/verified-assets-phase5";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
 import { getPhase4Implementation } from "../src/data/verified-implementations-phase4";
+import { getPhase5Implementation } from "../src/data/verified-implementations-phase5";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
@@ -16,11 +18,12 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const verified = componentAssets.filter(isVerifiedAsset);
-assert(verified.length === 400, `Expected 400 verified assets, received ${verified.length}`);
+assert(verified.length === 500, `Expected 500 verified assets, received ${verified.length}`);
 assert(verifiedAssets.length === 100, "Phase 1 must remain exactly 100 assets");
 assert(verifiedAssetsPhase2.length === 100, "Phase 2 must remain exactly 100 assets");
 assert(verifiedAssetsPhase3.length === 100, "Phase 3 must remain exactly 100 assets");
 assert(verifiedAssetsPhase4.length === 100, "Phase 4 must remain exactly 100 assets");
+assert(verifiedAssetsPhase5.length === 100, "Phase 5 must remain exactly 100 assets");
 
 const phaseChecks = [
   { assets: verifiedAssets, implementation: getPhase1Implementation, evidence: "phase-1-smoke" },
@@ -38,6 +41,11 @@ const phaseChecks = [
     assets: verifiedAssetsPhase4,
     implementation: getPhase4Implementation,
     evidence: "phase-4-browser-a11y",
+  },
+  {
+    assets: verifiedAssetsPhase5,
+    implementation: getPhase5Implementation,
+    evidence: "phase-5-browser-a11y",
   },
 ] as const;
 
@@ -68,7 +76,7 @@ assert(
 );
 
 const implementationRegistry = readFileSync("src/data/verified-implementation-registry.ts", "utf8");
-for (const phase of [1, 2, 3, 4]) {
+for (const phase of [1, 2, 3, 4, 5]) {
   assert(
     implementationRegistry.includes(`import("./verified-implementations-phase${phase}")`),
     `Phase ${phase} code samples are not dynamically imported`,
@@ -82,6 +90,7 @@ for (const file of [
   "src/components/library/Phase2VerifiedAssetPreview.tsx",
   "src/components/library/Phase3VerifiedAssetPreview.tsx",
   "src/components/library/Phase4VerifiedAssetPreview.tsx",
+  "src/components/library/Phase5VerifiedAssetPreview.tsx",
 ]) {
   const source = readFileSync(file, "utf8");
   assert(source.includes("data-verified-preview"), `${file} is not tied to verified preview keys`);

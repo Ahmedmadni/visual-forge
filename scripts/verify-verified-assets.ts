@@ -15,13 +15,17 @@ import {
   verifiedAssetBlueprintsPhase4,
   verifiedAssetsPhase4,
 } from "../src/data/verified-assets-phase4";
+import {
+  verifiedAssetBlueprintsPhase5,
+  verifiedAssetsPhase5,
+} from "../src/data/verified-assets-phase5";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
 const EXPECTED_PHASE_SIZE = 100;
-const EXPECTED_CATEGORY_COUNT = 40;
+const EXPECTED_CATEGORY_COUNT = 50;
 const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -52,12 +56,17 @@ assert(
   `Phase 4 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
 );
 assert(
+  verifiedAssetBlueprintsPhase5.length === EXPECTED_PHASE_SIZE,
+  `Phase 5 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
-    verifiedAssetBlueprintsPhase4.length ===
+    verifiedAssetBlueprintsPhase4.length +
+    verifiedAssetBlueprintsPhase5.length ===
     EXPECTED_VERIFIED_TOTAL,
-  "The four deterministic intake manifests and loaded verified dataset must have the same size",
+  "The five deterministic intake manifests and loaded verified dataset must have the same size",
 );
 assert(
   concepts.length === generatedCatalogAssets.length,
@@ -182,6 +191,7 @@ for (const asset of verified) {
 
 assert(verifiedAssetsPhase3.length === EXPECTED_PHASE_SIZE, "Phase 3 dataset is incomplete");
 assert(verifiedAssetsPhase4.length === EXPECTED_PHASE_SIZE, "Phase 4 dataset is incomplete");
+assert(verifiedAssetsPhase5.length === EXPECTED_PHASE_SIZE, "Phase 5 dataset is incomplete");
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
   "Phase 4 must remain FABRIK-original so every copy-ready template has unambiguous reuse provenance",
@@ -210,6 +220,55 @@ for (let family = 0; family < 10; family += 1) {
     variants.length === 10 && new Set(variants).size === 10,
     `Phase 4 presentation family ${family} must expose ten distinct structures`,
   );
+}
+assert(
+  verifiedAssetsPhase5.every((asset) => asset.origin === "fabrik-original"),
+  "Phase 5 must remain FABRIK-original",
+);
+assert(
+  verifiedAssetsPhase5.every((asset) => asset.type === "template"),
+  "Phase 5 must expose all additions as reusable templates",
+);
+unique(
+  verifiedAssetBlueprintsPhase5.map((item) => item.behavior),
+  "Phase 5 interaction behaviors",
+);
+unique(
+  verifiedAssetBlueprintsPhase5.map((item) => `${item.layoutFamily}:${item.variant}`),
+  "Phase 5 presentation recipes",
+);
+assert(
+  new Set(verifiedAssetBlueprintsPhase5.map((item) => item.layoutFamily)).size === 10,
+  "Phase 5 must retain ten distinct presentation families",
+);
+
+const contentTokens = (value: string) =>
+  new Set(
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .split(/\s+/)
+      .filter((token) => token.length > 3),
+  );
+const similarity = (left: string, right: string) => {
+  const a = contentTokens(left);
+  const b = contentTokens(right);
+  const overlap = [...a].filter((token) => b.has(token)).length;
+  return overlap / Math.max(1, a.size + b.size - overlap);
+};
+for (let left = 0; left < verified.length; left += 1) {
+  for (let right = left + 1; right < verified.length; right += 1) {
+    const a = verified[left]!;
+    const b = verified[right]!;
+    assert(
+      similarity(a.description, b.description) < 0.86,
+      `Near-duplicate descriptions: ${a.id} and ${b.id}`,
+    );
+    assert(
+      similarity(a.verification.previewBehavior, b.verification.previewBehavior) < 0.86,
+      `Near-duplicate preview behaviors: ${a.id} and ${b.id}`,
+    );
+  }
 }
 const adaptedPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "oss-adapted");
 const originalPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "fabrik-original");
