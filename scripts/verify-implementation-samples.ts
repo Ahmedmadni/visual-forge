@@ -75,6 +75,15 @@ assert(
   verifiedAssetsPhase4.every((asset) => Boolean(getPhase4Implementation(asset.preview))),
   "Phase 4 must expose exactly 100 lazy implementation samples",
 );
+for (const asset of verifiedAssetsPhase4) {
+  const sample = getPhase4Implementation(asset.preview);
+  assert(sample, `${asset.id} is missing its copy-ready Phase 4 implementation`);
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished implementation markers`);
+  assert(!sample.code.includes('from "@/'), `${asset.id} depends on an undeclared project-local import`);
+  assert(sample.code.includes("data-fabrik-preview"), `${asset.id} implementation is not tied to the visible preview`);
+  assert(sample.code.includes('aria-live="polite"'), `${asset.id} implementation is missing state announcement`);
+  assert(sample.code.includes("motion-reduce:"), `${asset.id} implementation is missing reduced-motion support`);
+}
 assert(
   new Set([...implementations.values()].map((sample) => sample?.code)).size === 400,
   "Every verified implementation sample must be dedicated and unique",
