@@ -197,7 +197,12 @@ try {
       await rm(profile, { recursive: true, force: true });
       break;
     } catch (error) {
-      if (error?.code !== "EBUSY" || attempt === 19) throw error;
+      const retryable = ["EBUSY", "ENOTEMPTY", "EPERM"].includes(error?.code);
+      if (!retryable) throw error;
+      if (attempt === 19) {
+        console.warn(`Chrome profile cleanup deferred: ${error.code}`);
+        break;
+      }
       await delay(100);
     }
   }
