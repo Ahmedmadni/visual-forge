@@ -65,7 +65,17 @@ export type VerifiedCategorySlug =
   | "identity-access"
   | "community-social"
   | "creator-economy"
-  | "reporting-audit";
+  | "reporting-audit"
+  | "civic-public-services"
+  | "agriculture-farm-operations"
+  | "energy-utilities"
+  | "construction-field"
+  | "automotive-fleet"
+  | "aviation-ground"
+  | "newsroom-media"
+  | "gaming-liveops"
+  | "research-laboratory"
+  | "environmental-sustainability";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
