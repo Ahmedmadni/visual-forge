@@ -11,13 +11,17 @@ import {
   verifiedAssetBlueprintsPhase3,
   verifiedAssetsPhase3,
 } from "../src/data/verified-assets-phase3";
+import {
+  verifiedAssetBlueprintsPhase4,
+  verifiedAssetsPhase4,
+} from "../src/data/verified-assets-phase4";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
 const EXPECTED_PHASE_SIZE = 100;
-const EXPECTED_CATEGORY_COUNT = 30;
+const EXPECTED_CATEGORY_COUNT = 40;
 const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -44,11 +48,16 @@ assert(
   `Phase 3 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
 );
 assert(
+  verifiedAssetBlueprintsPhase4.length === EXPECTED_PHASE_SIZE,
+  `Phase 4 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
-    verifiedAssetBlueprintsPhase3.length ===
+    verifiedAssetBlueprintsPhase3.length +
+    verifiedAssetBlueprintsPhase4.length ===
     EXPECTED_VERIFIED_TOTAL,
-  "The three deterministic intake manifests and loaded verified dataset must have the same size",
+  "The four deterministic intake manifests and loaded verified dataset must have the same size",
 );
 assert(
   concepts.length === generatedCatalogAssets.length,
@@ -172,6 +181,15 @@ for (const asset of verified) {
 }
 
 assert(verifiedAssetsPhase3.length === EXPECTED_PHASE_SIZE, "Phase 3 dataset is incomplete");
+assert(verifiedAssetsPhase4.length === EXPECTED_PHASE_SIZE, "Phase 4 dataset is incomplete");
+assert(
+  verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
+  "Phase 4 must remain FABRIK-original so every copy-ready template has unambiguous reuse provenance",
+);
+assert(
+  verifiedAssetsPhase4.every((asset) => asset.type === "template"),
+  "Phase 4 must expose all 100 additions as reusable templates",
+);
 const adaptedPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "oss-adapted");
 const originalPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "fabrik-original");
 assert(adaptedPhase3.length === 10, "Phase 3 must contain exactly 10 OSS adaptations");
