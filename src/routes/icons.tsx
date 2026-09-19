@@ -58,7 +58,7 @@ function Icons() {
 
   const copy = async (asset: IconAsset) => {
     try {
-      await navigator.clipboard.writeText(`<${asset.icon} className="size-5" />`);
+      await navigator.clipboard.writeText(`<${asset.icon} className="size-8" />`);
       toast.success(t("icons.copySuccess", { name: asset.name }));
     } catch {
       toast.error(t("icons.copyFailed"));
@@ -97,17 +97,19 @@ function Icons() {
               key={asset.id}
               type="button"
               onClick={() => copy(asset)}
-              className="panel focus-ring group flex flex-col items-center gap-3 px-3 py-6 transition-colors hover:border-foreground/25"
+              className="panel focus-ring group flex min-h-44 flex-col items-center justify-center gap-4 px-3 py-7 transition-colors hover:border-foreground/25"
             >
-              <Icon
-                name={asset.icon}
-                className={cn(
-                  "size-7 transition-transform duration-300",
-                  asset.variant === "filled" ? "fill-foreground/15" : "",
-                  asset.animated ? motionClass[asset.motion] : "",
-                )}
-                strokeWidth={1.6}
-              />
+              <span className="grid size-20 place-items-center rounded-2xl bg-surface-muted text-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+                <Icon
+                  name={asset.icon}
+                  className={cn(
+                    "size-12 transition-transform duration-300",
+                    asset.variant === "filled" ? "fill-current/15" : "",
+                    asset.animated ? motionClass[asset.motion] : "",
+                  )}
+                  strokeWidth={1.7}
+                />
+              </span>
               <span className="text-[13px] font-medium">{asset.name}</span>
               <span className="label-mono">{asset.animated ? asset.motion : asset.variant}</span>
             </button>

@@ -34,6 +34,11 @@ const Phase7Preview = lazy(() =>
     default: module.Phase7VerifiedAssetPreview,
   })),
 );
+const Phase8Preview = lazy(() =>
+  import("./Phase8VerifiedAssetPreview").then((module) => ({
+    default: module.Phase8VerifiedAssetPreview,
+  })),
+);
 
 const phase2Categories = new Set<VerifiedCategorySlug>([
   "commerce-checkout",
@@ -110,6 +115,18 @@ const phase7Categories = new Set<VerifiedCategorySlug>([
   "waste-circular-economy",
   "disaster-resilience",
 ]);
+const phase8Categories = new Set<VerifiedCategorySlug>([
+  "banking-treasury",
+  "pharmacy-medication-operations",
+  "water-wastewater",
+  "fisheries-aquaculture",
+  "forestry-land-management",
+  "semiconductor-electronics",
+  "chemical-process-operations",
+  "hotel-property-operations",
+  "postal-mail-operations",
+  "satellite-space-operations",
+]);
 
 export function VerifiedAssetPreviewLoader({
   asset,
@@ -127,6 +144,7 @@ export function VerifiedAssetPreviewLoader({
   const isPhase5 = phase5Categories.has(category);
   const isPhase6 = phase6Categories.has(category);
   const isPhase7 = phase7Categories.has(category);
+  const isPhase8 = phase8Categories.has(category);
 
   return (
     <Suspense
@@ -138,7 +156,9 @@ export function VerifiedAssetPreviewLoader({
         />
       }
     >
-      {isPhase7 ? (
+      {isPhase8 ? (
+        <Phase8Preview asset={asset} scale={scale} />
+      ) : isPhase7 ? (
         <Phase7Preview asset={asset} scale={scale} />
       ) : isPhase6 ? (
         <Phase6Preview asset={asset} scale={scale} />

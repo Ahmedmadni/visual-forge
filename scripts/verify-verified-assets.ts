@@ -27,13 +27,17 @@ import {
   verifiedAssetBlueprintsPhase7,
   verifiedAssetsPhase7,
 } from "../src/data/verified-assets-phase7";
+import {
+  verifiedAssetBlueprintsPhase8,
+  verifiedAssetsPhase8,
+} from "../src/data/verified-assets-phase8";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
 const EXPECTED_PHASE_SIZE = 100;
-const EXPECTED_CATEGORY_COUNT = 70;
+const EXPECTED_CATEGORY_COUNT = 80;
 const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * EXPECTED_CATEGORY_COUNT;
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -76,15 +80,20 @@ assert(
   `Phase 7 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
 );
 assert(
+  verifiedAssetBlueprintsPhase8.length === EXPECTED_PHASE_SIZE,
+  `Phase 8 must contain exactly ${EXPECTED_PHASE_SIZE} verified assets`,
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
     verifiedAssetBlueprintsPhase4.length +
     verifiedAssetBlueprintsPhase5.length +
     verifiedAssetBlueprintsPhase6.length +
-    verifiedAssetBlueprintsPhase7.length ===
+    verifiedAssetBlueprintsPhase7.length +
+    verifiedAssetBlueprintsPhase8.length ===
     EXPECTED_VERIFIED_TOTAL,
-  "The seven deterministic intake manifests and loaded verified dataset must have the same size",
+  "The eight deterministic intake manifests and loaded verified dataset must have the same size",
 );
 assert(
   concepts.length === generatedCatalogAssets.length,
@@ -212,6 +221,7 @@ assert(verifiedAssetsPhase4.length === EXPECTED_PHASE_SIZE, "Phase 4 dataset is 
 assert(verifiedAssetsPhase5.length === EXPECTED_PHASE_SIZE, "Phase 5 dataset is incomplete");
 assert(verifiedAssetsPhase6.length === EXPECTED_PHASE_SIZE, "Phase 6 dataset is incomplete");
 assert(verifiedAssetsPhase7.length === EXPECTED_PHASE_SIZE, "Phase 7 dataset is incomplete");
+assert(verifiedAssetsPhase8.length === EXPECTED_PHASE_SIZE, "Phase 8 dataset is incomplete");
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
   "Phase 4 must remain FABRIK-original so every copy-ready template has unambiguous reuse provenance",
@@ -288,6 +298,20 @@ unique(
 unique(
   verifiedAssetBlueprintsPhase7.map((item) => `${item.layoutFamily}:${item.variant}`),
   "Phase 7 presentation recipes",
+);
+assert(
+  verifiedAssetsPhase8.every(
+    (asset) => asset.origin === "fabrik-original" && asset.type === "template",
+  ),
+  "Phase 8 must contain 100 FABRIK-original templates",
+);
+unique(
+  verifiedAssetBlueprintsPhase8.map((item) => item.behavior),
+  "Phase 8 interaction behaviors",
+);
+unique(
+  verifiedAssetBlueprintsPhase8.map((item) => `${item.layoutFamily}:${item.variant}`),
+  "Phase 8 presentation recipes",
 );
 
 const contentTokens = (value: string) =>
