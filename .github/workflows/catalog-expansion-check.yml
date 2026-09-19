@@ -10,11 +10,13 @@ on:
       - "scripts/verify-preview-accessibility.ts"
       - "scripts/verify-icon-registry.ts"
       - "scripts/verify-bundle-boundaries.ts"
+      - "scripts/verify-headless-browser.mjs"
       - "docs/catalog-expansion-2026.md"
       - "docs/verified-assets-phase-3.md"
       - "docs/verified-assets-phase-5.md"
       - "docs/verified-assets-phase-6.md"
       - "docs/verified-assets-phase-7.md"
+      - "docs/verified-assets-phase-8.md"
       - "docs/verified-library-performance.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -62,6 +64,30 @@ jobs:
       - name: Client bundle boundaries
         run: bun scripts/verify-bundle-boundaries.ts
 
+      - name: Stateful browser and icon sizing smoke
+        shell: bash
+        env:
+          FABRIK_BASE_URL: http://127.0.0.1:4173
+        run: |
+          bun run dev --host 127.0.0.1 --port 4173 > /tmp/fabrik-stateful.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "true" ]; then
+            cat /tmp/fabrik-stateful.log
+            exit 1
+          fi
+          chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          test -n "$chrome_bin"
+          CHROME_BIN="$chrome_bin" node scripts/verify-headless-browser.mjs
+
       - name: Headless browser smoke
         shell: bash
         run: |
@@ -92,6 +118,8 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/property-search-workspace > /tmp/fabrik-phase5.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/permit-application-intake > /tmp/fabrik-phase6.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/berth-window-coordinator > /tmp/fabrik-phase7.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/cash-position-workbench > /tmp/fabrik-phase8.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
             local file="$1"
@@ -104,7 +132,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="700"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="800"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -128,3 +156,8 @@ jobs:
           assert_dom /tmp/fabrik-phase7.html 'data-verified-preview="verified:maritime-port-operations:berth-window-coordinator"' "Registered Phase 7 preview did not hydrate"
           assert_dom /tmp/fabrik-phase7.html 'data-code-loaded="verified:maritime-port-operations:berth-window-coordinator"' "Lazy Phase 7 implementation did not load"
           assert_dom /tmp/fabrik-phase7.html "Copy" "Phase 7 copy action is missing"
+          assert_dom /tmp/fabrik-phase8.html "Cash Position Workbench" "Phase 8 detail route did not render"
+          assert_dom /tmp/fabrik-phase8.html 'data-verified-preview="verified:banking-treasury:cash-position-workbench"' "Registered Phase 8 preview did not hydrate"
+          assert_dom /tmp/fabrik-phase8.html 'data-code-loaded="verified:banking-treasury:cash-position-workbench"' "Lazy Phase 8 implementation did not load"
+          assert_dom /tmp/fabrik-phase8.html "Copy" "Phase 8 copy action is missing"
+          assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"

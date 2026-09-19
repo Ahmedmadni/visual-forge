@@ -85,7 +85,17 @@ export type VerifiedCategorySlug =
   | "veterinary-animal-care"
   | "home-field-services"
   | "waste-circular-economy"
-  | "disaster-resilience";
+  | "disaster-resilience"
+  | "banking-treasury"
+  | "pharmacy-medication-operations"
+  | "water-wastewater"
+  | "fisheries-aquaculture"
+  | "forestry-land-management"
+  | "semiconductor-electronics"
+  | "chemical-process-operations"
+  | "hotel-property-operations"
+  | "postal-mail-operations"
+  | "satellite-space-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
