@@ -1,7 +1,7 @@
 import { verifiedAssetBlueprintsPhase4 } from "./verified-assets-phase4";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
-const previewSlugsByCategory: Record<VerifiedCategorySlug, readonly string[]> = {
+const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
   "actions-buttons": [
     "async-submit-button",
     "hold-to-confirm-button",
