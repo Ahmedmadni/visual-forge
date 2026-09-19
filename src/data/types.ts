@@ -45,7 +45,17 @@ export type VerifiedCategorySlug =
   | "logistics-operations"
   | "hr-people"
   | "legal-compliance"
-  | "iot-device-control";
+  | "iot-device-control"
+  | "marketplace-vendor"
+  | "crm-sales"
+  | "project-management"
+  | "email-communication"
+  | "documents-knowledge"
+  | "booking-events"
+  | "subscriptions-membership"
+  | "admin-operations"
+  | "mobile-app-patterns"
+  | "automation-integrations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

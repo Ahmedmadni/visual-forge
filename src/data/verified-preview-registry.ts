@@ -1,6 +1,7 @@
+import { verifiedAssetBlueprintsPhase4 } from "./verified-assets-phase4";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
-const previewSlugsByCategory: Record<VerifiedCategorySlug, readonly string[]> = {
+const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
   "actions-buttons": [
     "async-submit-button",
     "hold-to-confirm-button",
@@ -368,14 +369,18 @@ export type VerifiedPreviewRegistryEntry = {
   variant: number;
 };
 
-export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries(
-  Object.entries(previewSlugsByCategory).flatMap(([category, slugs]) =>
+export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries([
+  ...Object.entries(previewSlugsByCategory).flatMap(([category, slugs]) =>
     slugs.map((slug, variant) => [
       `verified:${category}:${slug}`,
       { category: category as VerifiedCategorySlug, variant },
     ]),
   ),
-) as Record<VerifiedPreviewKey, VerifiedPreviewRegistryEntry>;
+  ...verifiedAssetBlueprintsPhase4.map((item) => [
+    `verified:${item.category}:${item.slug}`,
+    { category: item.category, variant: item.variant },
+  ]),
+]) as Record<VerifiedPreviewKey, VerifiedPreviewRegistryEntry>;
 
 export const verifiedPreviewKeys = Object.keys(VERIFIED_PREVIEW_REGISTRY) as VerifiedPreviewKey[];
 

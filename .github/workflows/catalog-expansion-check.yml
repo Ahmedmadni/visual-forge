@@ -85,6 +85,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/async-submit-button > /tmp/fabrik-phase1.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/cart-item-manager > /tmp/fabrik-phase2.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/help-center-accordion > /tmp/fabrik-detail.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/vendor-onboarding-workspace > /tmp/fabrik-phase4.html
 
           assert_dom() {
             local file="$1"
@@ -97,7 +98,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="300"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="400"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -105,3 +106,7 @@ jobs:
           assert_dom /tmp/fabrik-detail.html "Code available" "Verified implementation status is missing"
           assert_dom /tmp/fabrik-detail.html 'data-verified-preview="verified:customer-support:help-center-accordion"' "Registered Phase 3 preview did not hydrate"
           assert_dom /tmp/fabrik-detail.html 'data-code-loaded="verified:customer-support:help-center-accordion"' "Lazy Phase 3 implementation did not load"
+          assert_dom /tmp/fabrik-phase4.html "Vendor Onboarding Workspace" "Phase 4 detail route did not render"
+          assert_dom /tmp/fabrik-phase4.html 'data-verified-preview="verified:marketplace-vendor:vendor-onboarding-workspace"' "Registered Phase 4 preview did not hydrate"
+          assert_dom /tmp/fabrik-phase4.html 'data-code-loaded="verified:marketplace-vendor:vendor-onboarding-workspace"' "Lazy Phase 4 implementation did not load"
+          assert_dom /tmp/fabrik-phase4.html "Copy" "Phase 4 copy action is missing"
