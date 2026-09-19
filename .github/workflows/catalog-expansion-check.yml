@@ -14,6 +14,7 @@ on:
       - "docs/verified-assets-phase-3.md"
       - "docs/verified-assets-phase-5.md"
       - "docs/verified-assets-phase-6.md"
+      - "docs/verified-assets-phase-7.md"
       - "docs/verified-library-performance.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -90,6 +91,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/vendor-onboarding-workspace > /tmp/fabrik-phase4.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/property-search-workspace > /tmp/fabrik-phase5.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/permit-application-intake > /tmp/fabrik-phase6.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/berth-window-coordinator > /tmp/fabrik-phase7.html
 
           assert_dom() {
             local file="$1"
@@ -102,7 +104,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="600"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="700"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -122,3 +124,7 @@ jobs:
           assert_dom /tmp/fabrik-phase6.html 'data-verified-preview="verified:civic-public-services:permit-application-intake"' "Registered Phase 6 preview did not hydrate"
           assert_dom /tmp/fabrik-phase6.html 'data-code-loaded="verified:civic-public-services:permit-application-intake"' "Lazy Phase 6 implementation did not load"
           assert_dom /tmp/fabrik-phase6.html "Copy" "Phase 6 copy action is missing"
+          assert_dom /tmp/fabrik-phase7.html "Berth Window Coordinator" "Phase 7 detail route did not render"
+          assert_dom /tmp/fabrik-phase7.html 'data-verified-preview="verified:maritime-port-operations:berth-window-coordinator"' "Registered Phase 7 preview did not hydrate"
+          assert_dom /tmp/fabrik-phase7.html 'data-code-loaded="verified:maritime-port-operations:berth-window-coordinator"' "Lazy Phase 7 implementation did not load"
+          assert_dom /tmp/fabrik-phase7.html "Copy" "Phase 7 copy action is missing"

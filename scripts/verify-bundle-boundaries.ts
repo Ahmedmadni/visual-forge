@@ -14,7 +14,7 @@ const entryPath = join(assetDirectory, entryFiles[0]!);
 const entryBytes = statSync(entryPath).size;
 assert(entryBytes < 950_000, `Client entry chunk regressed to ${entryBytes} bytes`);
 
-for (const phase of [1, 2, 3, 4, 5, 6]) {
+for (const phase of [1, 2, 3, 4, 5, 6, 7]) {
   assert(
     files.some(
       (file) => file.startsWith(`verified-implementations-phase${phase}-`) && file.endsWith(".js"),
@@ -47,6 +47,10 @@ assert(
 assert(
   !entrySource.includes("export function PermitApplicationIntake"),
   "Phase 6 code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function BerthWindowCoordinator"),
+  "Phase 7 code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;
