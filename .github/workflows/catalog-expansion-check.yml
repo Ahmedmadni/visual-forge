@@ -18,6 +18,7 @@ on:
       - "docs/verified-assets-phase-7.md"
       - "docs/verified-assets-phase-8.md"
       - "docs/verified-assets-phase-9.md"
+      - "docs/verified-assets-phase-10.md"
       - "docs/verified-library-performance.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -121,6 +122,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/berth-window-coordinator > /tmp/fabrik-phase7.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/cash-position-workbench > /tmp/fabrik-phase8.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/rail-service-control-desk > /tmp/fabrik-phase9.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/dental-appointment-triage > /tmp/fabrik-phase10.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
@@ -134,7 +136,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="900"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1000"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -166,4 +168,8 @@ jobs:
           assert_dom /tmp/fabrik-phase9.html 'data-verified-preview="verified:rail-transit-operations:rail-service-control-desk"' "Registered Phase 9 preview did not hydrate"
           assert_dom /tmp/fabrik-phase9.html 'data-code-loaded="verified:rail-transit-operations:rail-service-control-desk"' "Lazy Phase 9 implementation did not load"
           assert_dom /tmp/fabrik-phase9.html "Copy" "Phase 9 copy action is missing"
+          assert_dom /tmp/fabrik-phase10.html "Dental Appointment Triage" "Phase 10 detail route did not render"
+          assert_dom /tmp/fabrik-phase10.html 'data-verified-preview="verified:dental-practice-operations:dental-appointment-triage"' "Registered Phase 10 preview did not hydrate"
+          assert_dom /tmp/fabrik-phase10.html 'data-code-loaded="verified:dental-practice-operations:dental-appointment-triage"' "Lazy Phase 10 implementation did not load"
+          assert_dom /tmp/fabrik-phase10.html "Copy" "Phase 10 copy action is missing"
           assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"

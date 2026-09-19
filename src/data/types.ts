@@ -105,7 +105,17 @@ export type VerifiedCategorySlug =
   | "childcare-family-services"
   | "eldercare-community-operations"
   | "renewable-energy-operations"
-  | "warehouse-fulfillment-operations";
+  | "warehouse-fulfillment-operations"
+  | "dental-practice-operations"
+  | "diagnostic-laboratory-operations"
+  | "blood-bank-transfusion-operations"
+  | "ambulance-emergency-operations"
+  | "fire-rescue-operations"
+  | "emergency-dispatch-operations"
+  | "public-health-operations"
+  | "weather-climate-operations"
+  | "surveying-geospatial-operations"
+  | "ocean-marine-research";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

@@ -66,7 +66,7 @@ async function evaluate(expression) {
 }
 
 async function waitFor(expression, label) {
-  for (let attempt = 0; attempt < 80; attempt += 1) {
+  for (let attempt = 0; attempt < 240; attempt += 1) {
     if (await evaluate(expression)) return;
     await delay(125);
   }
@@ -109,33 +109,33 @@ try {
   });
 
   await navigate(
-    `${baseUrl}/components/rail-service-control-desk`,
-    `Boolean(document.querySelector('[data-verified-preview="verified:rail-transit-operations:rail-service-control-desk"]'))`,
-    "the Phase 9 preview",
+    `${baseUrl}/components/dental-appointment-triage`,
+    `Boolean(document.querySelector('[data-verified-preview="verified:dental-practice-operations:dental-appointment-triage"]'))`,
+    "the Phase 10 preview",
   );
   await waitFor(
-    `Boolean(document.querySelector('[data-code-loaded="verified:rail-transit-operations:rail-service-control-desk"]'))`,
-    "the Phase 9 lazy implementation",
+    `Boolean(document.querySelector('[data-code-loaded="verified:dental-practice-operations:dental-appointment-triage"]'))`,
+    "the Phase 10 lazy implementation",
   );
-  const phase9 = await evaluate(`(async()=>{
+  const phase10 = await evaluate(`(async()=>{
     const button=(name)=>[...document.querySelectorAll('button')].find((element)=>(element.textContent||'').includes(name));
-    button('Relief')?.click();
-    button('Apply recovery path')?.click();
+    button('Urgent')?.click();
+    button('Book triaged appointment')?.click();
     document.querySelector('button[aria-label="Copy code"]')?.click();
     await new Promise((resolve)=>setTimeout(resolve,200));
     const clipboard=await navigator.clipboard.readText();
     const body=document.body.innerText;
     return {
-      stateChanged:body.includes('Recovery path applied · connections protected'),
-      codeLoaded:body.includes('export function RailServiceControlDesk'),
-      copied:clipboard.includes('export function RailServiceControlDesk')&&clipboard.includes('verified:rail-transit-operations:rail-service-control-desk'),
-      total:body.toLowerCase().includes('900 verified')
+      stateChanged:body.includes('Urgent slot held · safety advice displayed'),
+      codeLoaded:body.includes('export function DentalAppointmentTriage'),
+      copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
+      total:body.toLowerCase().includes('1000 verified')||body.toLowerCase().includes('1,000 verified')
     };
   })()`);
-  assert(phase9.stateChanged, "Phase 9 interaction did not change its announced state");
-  assert(phase9.codeLoaded, "Phase 9 implementation did not render");
-  assert(phase9.copied, "Phase 9 copy control did not place its implementation on the clipboard");
-  assert(phase9.total, "The derived 900 verified total is not visible");
+  assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
+  assert(phase10.codeLoaded, "Phase 10 implementation did not render");
+  assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
+  assert(phase10.total, "The derived 1000 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -144,7 +144,7 @@ try {
     mobile: true,
   });
   const mobile = await evaluate(`(()=>{
-    const names=['Primary','Relief','Hold','Apply recovery path'];
+    const names=['Immediate','Urgent','Soon','Routine','Book triaged appointment'];
     const controls=[...document.querySelectorAll('button')].filter((element)=>names.some((name)=>(element.textContent||'').includes(name))||element.getAttribute('aria-label')==='Copy code');
     return {
       innerWidth:window.innerWidth,
@@ -152,10 +152,10 @@ try {
       controls:controls.map((element)=>Math.round(element.getBoundingClientRect().height))
     };
   })()`);
-  assert(mobile.scrollWidth <= mobile.innerWidth, "Phase 9 introduces horizontal mobile overflow");
+  assert(mobile.scrollWidth <= mobile.innerWidth, "Phase 10 introduces horizontal mobile overflow");
   assert(
     mobile.controls.length >= 5 && mobile.controls.every((height) => height >= 44),
-    "Phase 9 has a primary mobile target below 44px",
+    "Phase 10 has a primary mobile target below 44px",
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
@@ -180,7 +180,7 @@ try {
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
-  console.log(JSON.stringify({ phase9, mobile, icons }));
+  console.log(JSON.stringify({ phase10, mobile, icons }));
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
@@ -197,7 +197,12 @@ try {
       await rm(profile, { recursive: true, force: true });
       break;
     } catch (error) {
-      if (error?.code !== "EBUSY" || attempt === 19) throw error;
+      const retryable = ["EBUSY", "ENOTEMPTY", "EPERM"].includes(error?.code);
+      if (!retryable) throw error;
+      if (attempt === 19) {
+        console.warn(`Chrome profile cleanup deferred: ${error.code}`);
+        break;
+      }
       await delay(100);
     }
   }

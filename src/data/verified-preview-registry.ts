@@ -4,6 +4,7 @@ import { verifiedAssetBlueprintsPhase6 } from "./verified-assets-phase6";
 import { verifiedAssetBlueprintsPhase7 } from "./verified-assets-phase7";
 import { verifiedAssetBlueprintsPhase8 } from "./verified-assets-phase8";
 import { verifiedAssetBlueprintsPhase9 } from "./verified-assets-phase9";
+import { verifiedAssetBlueprintsPhase10 } from "./verified-assets-phase10";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
 const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
@@ -402,6 +403,10 @@ export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries([
     { category: item.category, variant: item.variant },
   ]),
   ...verifiedAssetBlueprintsPhase9.map((item) => [
+    `verified:${item.category}:${item.slug}`,
+    { category: item.category, variant: item.variant },
+  ]),
+  ...verifiedAssetBlueprintsPhase10.map((item) => [
     `verified:${item.category}:${item.slug}`,
     { category: item.category, variant: item.variant },
   ]),
