@@ -14,7 +14,7 @@ const entryPath = join(assetDirectory, entryFiles[0]!);
 const entryBytes = statSync(entryPath).size;
 assert(entryBytes < 950_000, `Client entry chunk regressed to ${entryBytes} bytes`);
 
-for (const phase of [1, 2, 3, 4, 5, 6, 7, 8]) {
+for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
   assert(
     files.some(
       (file) => file.startsWith(`verified-implementations-phase${phase}-`) && file.endsWith(".js"),
@@ -22,7 +22,6 @@ for (const phase of [1, 2, 3, 4, 5, 6, 7, 8]) {
     `Phase ${phase} implementation samples are not isolated in a lazy chunk`,
   );
 }
-
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
   !entrySource.includes("export function AsyncSubmitButton"),
@@ -55,6 +54,10 @@ assert(
 assert(
   !entrySource.includes("export function CashPositionWorkbench"),
   "Phase 8 code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function RailServiceControlDesk"),
+  "Phase 9 code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;

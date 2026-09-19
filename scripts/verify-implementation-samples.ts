@@ -8,6 +8,7 @@ import { verifiedAssetsPhase5 } from "../src/data/verified-assets-phase5";
 import { verifiedAssetsPhase6 } from "../src/data/verified-assets-phase6";
 import { verifiedAssetsPhase7 } from "../src/data/verified-assets-phase7";
 import { verifiedAssetsPhase8 } from "../src/data/verified-assets-phase8";
+import { verifiedAssetsPhase9 } from "../src/data/verified-assets-phase9";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -16,6 +17,7 @@ import { getPhase5Implementation } from "../src/data/verified-implementations-ph
 import { getPhase6Implementation } from "../src/data/verified-implementations-phase6";
 import { getPhase7Implementation } from "../src/data/verified-implementations-phase7";
 import { getPhase8Implementation } from "../src/data/verified-implementations-phase8";
+import { getPhase9Implementation } from "../src/data/verified-implementations-phase9";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -48,6 +50,9 @@ const implementations = new Map([
   ...verifiedAssetsPhase8.map(
     (asset) => [asset.preview, getPhase8Implementation(asset.preview)] as const,
   ),
+  ...verifiedAssetsPhase9.map(
+    (asset) => [asset.preview, getPhase9Implementation(asset.preview)] as const,
+  ),
 ]);
 
 for (const asset of verified) {
@@ -78,7 +83,7 @@ for (const asset of verified) {
   );
 }
 
-assert(verified.length === 800, `Expected 800 compiled verified samples, got ${verified.length}`);
+assert(verified.length === 900, `Expected 900 compiled verified samples, got ${verified.length}`);
 assert(
   verifiedAssets.every((asset) => Boolean(getPhase1Implementation(asset.preview))),
   "Phase 1 must expose exactly 100 lazy implementation samples",
@@ -111,22 +116,29 @@ assert(
   verifiedAssetsPhase8.every((asset) => Boolean(getPhase8Implementation(asset.preview))),
   "Phase 8 must expose exactly 100 lazy implementation samples",
 );
+assert(
+  verifiedAssetsPhase9.every((asset) => Boolean(getPhase9Implementation(asset.preview))),
+  "Phase 9 must expose exactly 100 lazy implementation samples",
+);
 for (const asset of [
   ...verifiedAssetsPhase4,
   ...verifiedAssetsPhase5,
   ...verifiedAssetsPhase6,
   ...verifiedAssetsPhase7,
   ...verifiedAssetsPhase8,
+  ...verifiedAssetsPhase9,
 ]) {
-  const sample = asset.tags.includes("phase-8")
-    ? getPhase8Implementation(asset.preview)
-    : asset.tags.includes("phase-7")
-      ? getPhase7Implementation(asset.preview)
-      : asset.tags.includes("phase-6")
-        ? getPhase6Implementation(asset.preview)
-        : asset.tags.includes("phase-5")
-          ? getPhase5Implementation(asset.preview)
-          : getPhase4Implementation(asset.preview);
+  const sample = asset.tags.includes("phase-9")
+    ? getPhase9Implementation(asset.preview)
+    : asset.tags.includes("phase-8")
+      ? getPhase8Implementation(asset.preview)
+      : asset.tags.includes("phase-7")
+        ? getPhase7Implementation(asset.preview)
+        : asset.tags.includes("phase-6")
+          ? getPhase6Implementation(asset.preview)
+          : asset.tags.includes("phase-5")
+            ? getPhase5Implementation(asset.preview)
+            : getPhase4Implementation(asset.preview);
   assert(sample, `${asset.id} is missing its copy-ready Phase 4 implementation`);
   assert(
     !/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code),
@@ -150,7 +162,7 @@ for (const asset of [
   );
 }
 assert(
-  new Set([...implementations.values()].map((sample) => sample?.code)).size === 800,
+  new Set([...implementations.values()].map((sample) => sample?.code)).size === 900,
   "Every verified implementation sample must be dedicated and unique",
 );
 
