@@ -75,7 +75,17 @@ export type VerifiedCategorySlug =
   | "newsroom-media"
   | "gaming-liveops"
   | "research-laboratory"
-  | "environmental-sustainability";
+  | "environmental-sustainability"
+  | "maritime-port-operations"
+  | "mining-extraction"
+  | "telecommunications-network"
+  | "education-administration"
+  | "arts-cultural-institutions"
+  | "sports-competition"
+  | "veterinary-animal-care"
+  | "home-field-services"
+  | "waste-circular-economy"
+  | "disaster-resilience";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
