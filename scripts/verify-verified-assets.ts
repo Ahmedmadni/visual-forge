@@ -190,6 +190,27 @@ assert(
   verifiedAssetsPhase4.every((asset) => asset.type === "template"),
   "Phase 4 must expose all 100 additions as reusable templates",
 );
+unique(
+  verifiedAssetBlueprintsPhase4.map((item) => item.behavior),
+  "Phase 4 interaction behaviors",
+);
+unique(
+  verifiedAssetBlueprintsPhase4.map((item) => `${item.layoutFamily}:${item.variant}`),
+  "Phase 4 presentation recipes",
+);
+assert(
+  new Set(verifiedAssetBlueprintsPhase4.map((item) => item.layoutFamily)).size === 10,
+  "Phase 4 must retain ten distinct presentation families",
+);
+for (let family = 0; family < 10; family += 1) {
+  const variants = verifiedAssetBlueprintsPhase4
+    .filter((item) => item.layoutFamily === family)
+    .map((item) => item.variant);
+  assert(
+    variants.length === 10 && new Set(variants).size === 10,
+    `Phase 4 presentation family ${family} must expose ten distinct structures`,
+  );
+}
 const adaptedPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "oss-adapted");
 const originalPhase3 = verifiedAssetsPhase3.filter((asset) => asset.origin === "fabrik-original");
 assert(adaptedPhase3.length === 10, "Phase 3 must contain exactly 10 OSS adaptations");
