@@ -1,8 +1,5 @@
 import type { CodeSample, VerifiedPreviewKey } from "./types";
-import {
-  PHASE_4_BLUEPRINT_BY_PREVIEW,
-  type Phase4Blueprint,
-} from "./verified-assets-phase4";
+import { PHASE_4_BLUEPRINT_BY_PREVIEW, type Phase4Blueprint } from "./verified-assets-phase4";
 
 const q = (value: string) => JSON.stringify(value);
 const componentName = (slug: string) =>
