@@ -130,7 +130,7 @@ function MockAssetDetail({ asset }: { asset: (typeof componentAssets)[number] })
       </header>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex flex-col gap-5">
+        <div className="min-w-0 max-w-full flex flex-col gap-5">
           <PreviewCanvas
             defaultEnvironment={asset.prefersDark ? "dark" : "light"}
             onReplay={asset.animated ? () => setReplayKey((key) => key + 1) : undefined}

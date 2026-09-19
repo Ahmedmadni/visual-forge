@@ -50,7 +50,7 @@ export function VerifiedCodePanel({ asset }: { asset: VerifiedLibraryAsset }) {
     );
   }
   return (
-    <div data-code-loaded={asset.preview}>
+    <div data-code-loaded={asset.preview} className="min-w-0 max-w-full">
       <CodePanel samples={samples} />
     </div>
   );
