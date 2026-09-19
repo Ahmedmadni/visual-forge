@@ -3,9 +3,11 @@ import { componentAssets } from "../src/data/components";
 import { verifiedAssets } from "../src/data/verified-assets";
 import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
 import { verifiedAssetsPhase3 } from "../src/data/verified-assets-phase3";
+import { verifiedAssetsPhase4 } from "../src/data/verified-assets-phase4";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
+import { getPhase4Implementation } from "../src/data/verified-implementations-phase4";
 import { isVerifiedAsset } from "../src/domain/catalog/verified";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -22,6 +24,9 @@ const implementations = new Map([
   ),
   ...verifiedAssetsPhase3.map(
     (asset) => [asset.preview, getPhase3Implementation(asset.preview)] as const,
+  ),
+  ...verifiedAssetsPhase4.map(
+    (asset) => [asset.preview, getPhase4Implementation(asset.preview)] as const,
   ),
 ]);
 
@@ -53,7 +58,7 @@ for (const asset of verified) {
   );
 }
 
-assert(verified.length === 300, `Expected 300 compiled verified samples, got ${verified.length}`);
+assert(verified.length === 400, `Expected 400 compiled verified samples, got ${verified.length}`);
 assert(
   verifiedAssets.every((asset) => Boolean(getPhase1Implementation(asset.preview))),
   "Phase 1 must expose exactly 100 lazy implementation samples",
@@ -67,7 +72,11 @@ assert(
   "Phase 3 must expose exactly 100 lazy implementation samples",
 );
 assert(
-  new Set([...implementations.values()].map((sample) => sample?.code)).size === 300,
+  verifiedAssetsPhase4.every((asset) => Boolean(getPhase4Implementation(asset.preview))),
+  "Phase 4 must expose exactly 100 lazy implementation samples",
+);
+assert(
+  new Set([...implementations.values()].map((sample) => sample?.code)).size === 400,
   "Every verified implementation sample must be dedicated and unique",
 );
 
