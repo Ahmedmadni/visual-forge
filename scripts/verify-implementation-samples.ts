@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { readFileSync } from "node:fs";
 import { componentAssets } from "../src/data/components";
 import { verifiedAssets } from "../src/data/verified-assets";
 import { verifiedAssetsPhase2 } from "../src/data/verified-assets-phase2";
@@ -10,6 +11,7 @@ import { verifiedAssetsPhase7 } from "../src/data/verified-assets-phase7";
 import { verifiedAssetsPhase8 } from "../src/data/verified-assets-phase8";
 import { verifiedAssetsPhase9 } from "../src/data/verified-assets-phase9";
 import { verifiedAssetsPhase10 } from "../src/data/verified-assets-phase10";
+import { verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -27,6 +29,17 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const verified = componentAssets.filter(isVerifiedAsset);
+const phase11Samples = verifiedAssetsPhase11.map((asset) => {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const code = readFileSync(`src/components/verified/phase11/${file}.tsx`, "utf8");
+  return [
+    asset.preview,
+    { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
+  ] as const;
+});
 const implementations = new Map([
   ...verifiedAssets.map(
     (asset) => [asset.preview, getPhase1Implementation(asset.preview)] as const,
@@ -58,6 +71,7 @@ const implementations = new Map([
   ...verifiedAssetsPhase10.map(
     (asset) => [asset.preview, getPhase10Implementation(asset.preview)] as const,
   ),
+  ...phase11Samples,
 ]);
 
 for (const asset of verified) {
@@ -67,7 +81,7 @@ for (const asset of verified) {
   assert(sample.language === "tsx", `${asset.id} implementation must be TSX`);
   assert(sample.code.includes("export function"), `${asset.id} has no exported React function`);
   assert(sample.code.includes("className="), `${asset.id} has no Tailwind implementation`);
-  assert(sample.code.includes("onClick="), `${asset.id} has no real interaction`);
+  assert(/on(?:Click|Submit|Change)=/.test(sample.code), `${asset.id} has no real interaction`);
   assert(sample.code.includes(asset.preview), `${asset.id} sample is not tied to its preview key`);
 
   const result = ts.transpileModule(sample.code, {
@@ -88,7 +102,10 @@ for (const asset of verified) {
   );
 }
 
-assert(verified.length === 1000, `Expected 1000 compiled verified samples, got ${verified.length}`);
+assert(
+  verified.length === 1000 + verifiedAssetsPhase11.length,
+  `Unexpected compiled verified sample count: ${verified.length}`,
+);
 assert(
   verifiedAssets.every((asset) => Boolean(getPhase1Implementation(asset.preview))),
   "Phase 1 must expose exactly 100 lazy implementation samples",
@@ -128,6 +145,10 @@ assert(
 assert(
   verifiedAssetsPhase10.every((asset) => Boolean(getPhase10Implementation(asset.preview))),
   "Phase 10 must expose exactly 100 lazy implementation samples",
+);
+assert(
+  phase11Samples.length === 10,
+  "Phase 11 library batch must expose ten exact preview sources",
 );
 for (const asset of [
   ...verifiedAssetsPhase4,
@@ -174,8 +195,54 @@ for (const asset of [
   );
 }
 assert(
-  new Set([...implementations.values()].map((sample) => sample?.code)).size === 1000,
+  new Set([...implementations.values()].map((sample) => sample?.code)).size === verified.length,
   "Every verified implementation sample must be dedicated and unique",
 );
+
+const oldSamples = [...implementations.values()].slice(0, verified.length - phase11Samples.length);
+function jsxSkeleton(source: string): string {
+  const ast = ts.createSourceFile(
+    "preview.tsx",
+    source,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const nodes: string[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))
+      nodes.push(node.tagName.getText(ast));
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return nodes.join("/");
+}
+const priorSkeletons = new Set(
+  oldSamples.filter(Boolean).map((sample) => jsxSkeleton(sample!.code)),
+);
+const newSkeletons = phase11Samples.map(([, sample]) => jsxSkeleton(sample.code));
+assert(
+  new Set(newSkeletons).size === phase11Samples.length,
+  "Phase 11 repeats a DOM skeleton internally",
+);
+for (const [index, [, sample]] of phase11Samples.entries()) {
+  const asset = verifiedAssetsPhase11[index]!;
+  assert(!priorSkeletons.has(newSkeletons[index]!), `${asset.id} repeats an earlier DOM skeleton`);
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
+  const ast = ts.createSourceFile(
+    `${asset.slug}.tsx`,
+    sample.code,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  for (const statement of ast.statements)
+    if (ts.isImportDeclaration(statement)) {
+      assert(
+        ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === "react",
+        `${asset.id} has an undeclared or project-local dependency`,
+      );
+    }
+}
 
 console.log(`Parsed ${verified.length} lazy React + Tailwind implementation samples.`);

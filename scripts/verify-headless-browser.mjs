@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -129,13 +129,13 @@ try {
       stateChanged:body.includes('Urgent slot held · safety advice displayed'),
       codeLoaded:body.includes('export function DentalAppointmentTriage'),
       copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
-      total:body.toLowerCase().includes('1000 verified')||body.toLowerCase().includes('1,000 verified')
+      total:body.toLowerCase().includes('1010 verified')||body.toLowerCase().includes('1,010 verified')
     };
   })()`);
   assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
   assert(phase10.codeLoaded, "Phase 10 implementation did not render");
   assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
-  assert(phase10.total, "The derived 1000 verified total is not visible");
+  assert(phase10.total, "The derived 1010 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -156,6 +156,93 @@ try {
   assert(
     mobile.controls.length >= 5 && mobile.controls.every((height) => height >= 44),
     "Phase 10 has a primary mobile target below 44px",
+  );
+  await send("Emulation.clearDeviceMetricsOverride");
+
+  const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
+  if (auditDirectory) {
+    const librarySlugs = [
+      "collection-accession-intake",
+      "catalog-authority-merge",
+      "circulation-checkout-desk",
+      "holds-picklist-routing",
+      "interlibrary-loan-exchange",
+      "reading-room-seat-booking",
+      "library-program-registration",
+      "digital-collection-rights",
+      "conservation-condition-survey",
+      "acquisitions-fund-allocation",
+    ];
+    await mkdir(auditDirectory, { recursive: true });
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: 1280,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    for (const slug of librarySlugs) {
+      await navigate(
+        `${baseUrl}/components/${slug}`,
+        `Boolean(document.querySelector('[data-verified-preview="verified:public-library-operations:${slug}"]'))`,
+        `Phase 11 visual audit ${slug}`,
+      );
+      await waitFor(
+        `Boolean(document.querySelector('[data-code-loaded="verified:public-library-operations:${slug}"]'))`,
+        `Phase 11 lazy implementation ${slug}`,
+      );
+      const { data } = await send("Page.captureScreenshot", { format: "png" });
+      await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
+    }
+    await send("Emulation.clearDeviceMetricsOverride");
+  }
+
+  await navigate(
+    `${baseUrl}/components/reading-room-seat-booking`,
+    `Boolean(document.querySelector('[data-verified-preview="verified:public-library-operations:reading-room-seat-booking"]'))`,
+    "the Phase 11 reading-room preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:public-library-operations:reading-room-seat-booking"]'))`,
+    "the Phase 11 exact-source implementation",
+  );
+  const phase11 = await evaluate(`(async()=>{
+    await new Promise((resolve)=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:public-library-operations:reading-room-seat-booking"]');
+    preview?.querySelector('button[aria-label="المقعد A1، متاح"]')?.click();
+    await new Promise((resolve)=>setTimeout(resolve,200));
+    document.querySelector('button[aria-label="Copy code"]')?.click();
+    await new Promise((resolve)=>setTimeout(resolve,200));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      stateChanged:preview?.textContent?.includes('حُجز المقعد A1'),
+      seatDisabled:Boolean(preview?.querySelector('button[aria-label="المقعد A1، محجوز"]:disabled')),
+      codeLoaded:document.body.innerText.includes('export function ReadingRoomSeatBooking'),
+      copied:clipboard.includes('export function ReadingRoomSeatBooking')&&clipboard.includes('verified:public-library-operations:reading-room-seat-booking')
+    };
+  })()`);
+  assert(
+    phase11.stateChanged && phase11.seatDisabled,
+    "Phase 11 seat interaction did not reserve its local state",
+  );
+  assert(phase11.codeLoaded && phase11.copied, "Phase 11 exact-source code or copy action failed");
+
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const phase11Mobile = await evaluate(
+    `(()=>({innerWidth:innerWidth,scrollWidth:document.documentElement.scrollWidth,seatHeights:[...document.querySelectorAll('[data-fabrik-preview] button[aria-label^="المقعد"]')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  assert(
+    phase11Mobile.scrollWidth <= phase11Mobile.innerWidth,
+    "Phase 11 introduces horizontal mobile overflow",
+  );
+  assert(
+    phase11Mobile.seatHeights.length === 9 &&
+      phase11Mobile.seatHeights.every((height) => height >= 44),
+    "Phase 11 seat targets are too small",
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
@@ -180,7 +267,7 @@ try {
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
-  console.log(JSON.stringify({ phase10, mobile, icons }));
+  console.log(JSON.stringify({ phase10, mobile, phase11, phase11Mobile, icons }));
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
