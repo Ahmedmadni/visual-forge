@@ -10,6 +10,7 @@ import { verifiedAssetsPhase7 } from "../src/data/verified-assets-phase7";
 import { verifiedAssetsPhase8 } from "../src/data/verified-assets-phase8";
 import { verifiedAssetsPhase9 } from "../src/data/verified-assets-phase9";
 import { verifiedAssetsPhase10 } from "../src/data/verified-assets-phase10";
+import { verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -28,7 +29,10 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const verified = componentAssets.filter(isVerifiedAsset);
-assert(verified.length === 1000, `Expected 1000 verified assets, received ${verified.length}`);
+assert(
+  verified.length === 1000 + verifiedAssetsPhase11.length,
+  `Unexpected verified asset total: ${verified.length}`,
+);
 assert(verifiedAssets.length === 100, "Phase 1 must remain exactly 100 assets");
 assert(verifiedAssetsPhase2.length === 100, "Phase 2 must remain exactly 100 assets");
 assert(verifiedAssetsPhase3.length === 100, "Phase 3 must remain exactly 100 assets");
@@ -39,6 +43,7 @@ assert(verifiedAssetsPhase7.length === 100, "Phase 7 must remain exactly 100 ass
 assert(verifiedAssetsPhase8.length === 100, "Phase 8 must remain exactly 100 assets");
 assert(verifiedAssetsPhase9.length === 100, "Phase 9 must remain exactly 100 assets");
 assert(verifiedAssetsPhase10.length === 100, "Phase 10 must remain exactly 100 assets");
+assert(verifiedAssetsPhase11.length === 10, "Phase 11 library batch must contain ten assets");
 
 const phaseChecks = [
   { assets: verifiedAssets, implementation: getPhase1Implementation, evidence: "phase-1-smoke" },
@@ -122,6 +127,10 @@ for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     `Phase ${phase} code samples are not dynamically imported`,
   );
 }
+assert(
+  implementationRegistry.includes('import("./verified-implementations-phase11")'),
+  "Phase 11 code loader must remain lazy",
+);
 const codePanel = readFileSync("src/components/library/VerifiedCodePanel.tsx", "utf8");
 assert(codePanel.includes("setSamples(null)"), "Code panel must clear stale code between assets");
 
@@ -142,6 +151,40 @@ for (const file of [
   assert(source.includes("motion-reduce:"), `${file} has no reduced-motion override`);
   assert(/aria-|role=/.test(source), `${file} has no accessibility semantics`);
   assert(/min-h-11|size-11/.test(source), `${file} has no touch-sized interaction`);
+}
+
+const phase11Wrapper = readFileSync(
+  "src/components/library/Phase11VerifiedAssetPreview.tsx",
+  "utf8",
+);
+assert(
+  phase11Wrapper.includes("data-verified-preview"),
+  "Phase 11 preview wrapper is missing the preview key",
+);
+assert(
+  phase11Wrapper.includes("motion-reduce:"),
+  "Phase 11 preview wrapper lacks reduced-motion support",
+);
+for (const asset of verifiedAssetsPhase11) {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const source = readFileSync(`src/components/verified/phase11/${file}.tsx`, "utf8");
+  assert(
+    source.includes(`data-fabrik-preview="${asset.preview}"`),
+    `${asset.id} source and preview do not match`,
+  );
+  assert(
+    source.includes("min-h-11") || source.includes("min-h-14"),
+    `${asset.id} has no touch-sized control`,
+  );
+  assert(
+    source.includes("focus-visible:") || source.includes("focus-within:"),
+    `${asset.id} has no keyboard focus style`,
+  );
+  assert(source.includes('aria-live="polite"'), `${asset.id} has no announced state`);
+  assert(source.includes("motion-reduce:"), `${asset.id} lacks reduced-motion support`);
 }
 
 assert(
