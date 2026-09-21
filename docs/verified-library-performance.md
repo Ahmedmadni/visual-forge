@@ -1,12 +1,12 @@
 # Verified Library Performance Gate
 
-This change hardens the existing 300-design verified library before the next catalog expansion. It does not add designs or change the separate 3,000-concept dataset.
+The catalog now contains 1,010 Verified designs and a separate 3,000-concept dataset. Public counts are always computed from the loaded records rather than written as constants.
 
 ## Implementation loading
 
-All three verified phases now store only an implementation key in the eager catalog contract. Opening a verified detail page resolves that key through one registry, dynamically loads the corresponding phase implementation module, and generates only the requested sample. The UI retains an accessible loading and error state.
+Every Verified record stores only an implementation key in the eager catalog contract. Opening a detail page resolves that key through a dynamic phase implementation module and generates or loads only the requested code sample. Phase 11 additionally imports the exact preview component file as a raw copy source. The UI retains an accessible loading and error state.
 
-Every one of the 300 generated React + Tailwind samples is resolved independently, checked for its preview identity and interaction/accessibility markers, and parsed as TSX. CI also opens representative detail pages from all three phases in headless Chrome and confirms that their separate code modules load.
+All 1,010 React + Tailwind samples are resolved independently, checked for preview identity and interaction/accessibility markers, and parsed as TSX. CI opens representative detail pages in headless Chrome and checks code loading, copy, local interaction, mobile targets, and icon sizing.
 
 ## Icon loading
 
@@ -14,4 +14,4 @@ The previous dynamic Lucide namespace imported every icon into the client. FABRI
 
 ## Measured boundary
 
-The minified client entry fell from 1,331,440 bytes after Phase 3 to about 873,000 bytes, a reduction of roughly 34 percent. CI caps the entry below 950,000 bytes and requires separate implementation chunks for all three phases.
+After Phase 11, the minified client entry was 938,830 bytes. To keep later phases from inflating it, Verified manifests now have one cacheable chunk per phase and the generated concepts have a separate chunk. In the first build with that boundary, the entry is about 812,000 bytes, 39 percent below the Phase 3 baseline. CI caps the entry below 850,000 bytes, requires every phase manifest to stay under 80,000 bytes, and still requires separate lazy implementation chunks. Metadata is currently loaded for catalog-wide search and counts; the potentially much larger implementation source payloads are not.
