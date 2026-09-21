@@ -704,6 +704,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Cruises, sampling, sensors, autonomous missions and data release",
   },
   {
+    id: "cat-public-library-operations",
+    slug: "public-library-operations",
+    name: "Public Library Operations",
+    icon: "BookCheck",
+    blurb: "Accession, catalog authority, circulation, holds, programs and digital rights",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

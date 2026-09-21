@@ -1,0 +1,9 @@
+# Verified assets · Phase 11, library batch
+
+The first Phase 11 batch adds ten FABRIK-original public-library full-page templates. The exact canonical total is derived from `componentAssets`: 1,010 Verified across 101 categories, ten per category. The 3,000 generated concepts remain separate and are not counted as Verified.
+
+The ten library jobs are accession intake, catalog authority resolution, circulation, holds fulfillment, interlibrary loan drafting, reading-room seat booking, event registration with a waitlist, digital collection rights decisions, conservation condition surveys, and acquisitions budget allocation. These are distinct workflows rather than color or copy variants. Each layout has its own JSX tree and state transition, and the Phase 11 validation rejects a repeated DOM skeleton against the earlier samples or another item in the batch.
+
+The preview imports each actual component from `src/components/verified/phase11/`. The implementation panel lazily imports the same `.tsx` file as raw source only when needed, so the copied code is identical to the preview implementation. Each is a single-file React + Tailwind component with only React as an external dependency. To reuse one, copy its source into a React 19 + Tailwind CSS 4 project, import and render its named export. No FABRIK utility, local CSS, icon package, backend, migration, or hidden support file is required. The examples deliberately use local in-memory state and say when a real external service is not connected.
+
+All example records and budgets are labeled as samples; there are no fabricated popularity or save counts. Arabic labels, RTL flow, keyboard focus, accessible controls, touch-sized actions, reduced-motion overrides, and live status text are included. No Supabase schema, RLS, or production data changes are made.
