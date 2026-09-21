@@ -12,7 +12,25 @@ assert(entryFiles.length === 1, `Expected one client entry chunk, found ${entryF
 
 const entryPath = join(assetDirectory, entryFiles[0]!);
 const entryBytes = statSync(entryPath).size;
-assert(entryBytes < 950_000, `Client entry chunk regressed to ${entryBytes} bytes`);
+assert(entryBytes < 850_000, `Client entry chunk regressed to ${entryBytes} bytes`);
+
+const conceptChunk = files.find((file) => /^generated-concepts-[^.]+\.js$/.test(file));
+assert(conceptChunk, "Generated concepts must be isolated from the client entry");
+assert(
+  statSync(join(assetDirectory, conceptChunk)).size < 50_000,
+  "Concept chunk is unexpectedly large",
+);
+
+for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+  const manifest = files.find(
+    (file) => file.startsWith(`verified-manifest-phase${phase}-`) && file.endsWith(".js"),
+  );
+  assert(manifest, `Phase ${phase} metadata has no dedicated cacheable chunk`);
+  assert(
+    statSync(join(assetDirectory, manifest)).size < 80_000,
+    `Phase ${phase} metadata chunk regressed`,
+  );
+}
 
 for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   assert(
@@ -70,4 +88,6 @@ assert(
 
 const phase3Baseline = 1_331_440;
 const reduction = Math.round((1 - entryBytes / phase3Baseline) * 1000) / 10;
-console.log(`Client entry is ${entryBytes} bytes (${reduction}% below the Phase 3 baseline).`);
+console.log(
+  `Client entry is ${entryBytes} bytes (${reduction}% below the Phase 3 baseline); concepts and verified manifests remain in dedicated chunks.`,
+);
