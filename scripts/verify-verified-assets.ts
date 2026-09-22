@@ -40,14 +40,17 @@ import {
   verifiedAssetsPhase10,
 } from "../src/data/verified-assets-phase10";
 import { libraryBlueprints, verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
+import { audioBlueprints, verifiedAssetsPhase11b } from "../src/data/verified-assets-phase11b";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
 
 const EXPECTED_CATEGORY_SIZE = 10;
 const EXPECTED_PHASE_SIZE = 100;
-const EXPECTED_CATEGORY_COUNT = 100 + (libraryBlueprints.length > 0 ? 1 : 0);
-const EXPECTED_VERIFIED_TOTAL = EXPECTED_CATEGORY_SIZE * 100 + libraryBlueprints.length;
+const EXPECTED_CATEGORY_COUNT =
+  100 + Number(libraryBlueprints.length > 0) + Number(audioBlueprints.length > 0);
+const EXPECTED_VERIFIED_TOTAL =
+  EXPECTED_CATEGORY_SIZE * 100 + libraryBlueprints.length + audioBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -104,6 +107,7 @@ assert(
   libraryBlueprints.length === 10,
   "Phase 11 public-library batch must contain ten complete designs",
 );
+assert(audioBlueprints.length === 10, "Phase 11b audio batch must contain ten complete designs");
 assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
@@ -115,7 +119,8 @@ assert(
     verifiedAssetBlueprintsPhase8.length +
     verifiedAssetBlueprintsPhase9.length +
     verifiedAssetBlueprintsPhase10.length +
-    libraryBlueprints.length ===
+    libraryBlueprints.length +
+    audioBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -129,8 +134,13 @@ assert(
   "A concept leaked into verified results",
 );
 
-const unique = (values: string[], label: string) =>
-  assert(new Set(values).size === values.length, `${label} must be unique`);
+const unique = (values: string[], label: string) => {
+  const seen = new Set<string>();
+  for (const value of values) {
+    assert(!seen.has(value), `${label} must be unique: ${value}`);
+    seen.add(value);
+  }
+};
 
 unique(
   componentAssets.map((asset) => asset.id),
@@ -249,6 +259,7 @@ assert(verifiedAssetsPhase8.length === EXPECTED_PHASE_SIZE, "Phase 8 dataset is 
 assert(verifiedAssetsPhase9.length === EXPECTED_PHASE_SIZE, "Phase 9 dataset is incomplete");
 assert(verifiedAssetsPhase10.length === EXPECTED_PHASE_SIZE, "Phase 10 dataset is incomplete");
 assert(verifiedAssetsPhase11.length === libraryBlueprints.length, "Phase 11 dataset is incomplete");
+assert(verifiedAssetsPhase11b.length === audioBlueprints.length, "Phase 11b dataset is incomplete");
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
   "Phase 4 must remain FABRIK-original so every copy-ready template has unambiguous reuse provenance",
@@ -375,6 +386,14 @@ unique(
 unique(
   libraryBlueprints.map((item) => item.behavior),
   "Phase 11 interaction behaviors",
+);
+unique(
+  audioBlueprints.map((item) => item.job),
+  "Phase 11b audio jobs",
+);
+unique(
+  audioBlueprints.map((item) => item.behavior),
+  "Phase 11b interaction behaviors",
 );
 
 const contentTokens = (value: string) =>

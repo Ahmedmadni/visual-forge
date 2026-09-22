@@ -129,13 +129,13 @@ try {
       stateChanged:body.includes('Urgent slot held · safety advice displayed'),
       codeLoaded:body.includes('export function DentalAppointmentTriage'),
       copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
-      total:body.toLowerCase().includes('1010 verified')||body.toLowerCase().includes('1,010 verified')
+      total:body.toLowerCase().includes('1020 verified')||body.toLowerCase().includes('1,020 verified')
     };
   })()`);
   assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
   assert(phase10.codeLoaded, "Phase 10 implementation did not render");
   assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
-  assert(phase10.total, "The derived 1010 verified total is not visible");
+  assert(phase10.total, "The derived 1020 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -173,6 +173,18 @@ try {
       "conservation-condition-survey",
       "acquisitions-fund-allocation",
     ];
+    const audioSlugs = [
+      "multitrack-session-timeline",
+      "stem-mix-console",
+      "soundcheck-input-patch",
+      "live-cue-sequencer",
+      "mastering-reference-review",
+      "microphone-pickup-planner",
+      "recording-take-comp",
+      "sync-license-clearance",
+      "podcast-chapter-editor",
+      "release-metadata-builder",
+    ];
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -189,6 +201,19 @@ try {
       await waitFor(
         `Boolean(document.querySelector('[data-code-loaded="verified:public-library-operations:${slug}"]'))`,
         `Phase 11 lazy implementation ${slug}`,
+      );
+      const { data } = await send("Page.captureScreenshot", { format: "png" });
+      await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
+    }
+    for (const slug of audioSlugs) {
+      await navigate(
+        `${baseUrl}/components/${slug}`,
+        `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:${slug}"]'))`,
+        `Phase 11b visual audit ${slug}`,
+      );
+      await waitFor(
+        `Boolean(document.querySelector('[data-code-loaded="verified:audio-production-operations:${slug}"]'))`,
+        `Phase 11b lazy implementation ${slug}`,
       );
       const { data } = await send("Page.captureScreenshot", { format: "png" });
       await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
@@ -247,6 +272,50 @@ try {
   await send("Emulation.clearDeviceMetricsOverride");
 
   await navigate(
+    `${baseUrl}/components/microphone-pickup-planner`,
+    `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:microphone-pickup-planner"]'))`,
+    "the Phase 11b microphone preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:audio-production-operations:microphone-pickup-planner"]'))`,
+    "the Phase 11b exact-source implementation",
+  );
+  const phase11b = await evaluate(`(async()=>{
+    await new Promise((resolve)=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:audio-production-operations:microphone-pickup-planner"]');
+    preview?.querySelector('input[value="omni"]')?.click();
+    await new Promise((resolve)=>setTimeout(resolve,100));
+    preview?.querySelector('button[aria-pressed="false"]')?.click();
+    await new Promise((resolve)=>setTimeout(resolve,200));
+    document.querySelector('button[aria-label="Copy code"]')?.click();
+    await new Promise((resolve)=>setTimeout(resolve,200));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      stateChanged:preview?.querySelector('output')?.textContent?.includes('النمط المحدد: شامل')&&preview?.querySelector('output')?.textContent?.includes('فحص المراقبة ظاهر'),
+      codeLoaded:document.body.innerText.includes('export function MicrophonePickupPlanner'),
+      copied:clipboard.includes('export function MicrophonePickupPlanner')&&clipboard.includes('verified:audio-production-operations:microphone-pickup-planner')
+    };
+  })()`);
+  assert(
+    phase11b.stateChanged && phase11b.codeLoaded && phase11b.copied,
+    `Phase 11b interaction or exact-source copy failed: ${JSON.stringify(phase11b)}`,
+  );
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const phase11bMobile = await evaluate(
+    `(()=>({innerWidth:innerWidth,scrollWidth:document.documentElement.scrollWidth,buttonHeight:Math.round(document.querySelector('[data-fabrik-preview="verified:audio-production-operations:microphone-pickup-planner"] button')?.getBoundingClientRect().height||0)}))()`,
+  );
+  assert(
+    phase11bMobile.scrollWidth <= phase11bMobile.innerWidth && phase11bMobile.buttonHeight >= 44,
+    "Phase 11b mobile layout or touch target failed",
+  );
+  await send("Emulation.clearDeviceMetricsOverride");
+
+  await navigate(
     `${baseUrl}/icons`,
     `document.querySelectorAll('svg.size-12').length>0`,
     "the expanded icon gallery",
@@ -267,7 +336,9 @@ try {
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
-  console.log(JSON.stringify({ phase10, mobile, phase11, phase11Mobile, icons }));
+  console.log(
+    JSON.stringify({ phase10, mobile, phase11, phase11Mobile, phase11b, phase11bMobile, icons }),
+  );
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");

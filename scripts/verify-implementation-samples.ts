@@ -12,6 +12,7 @@ import { verifiedAssetsPhase8 } from "../src/data/verified-assets-phase8";
 import { verifiedAssetsPhase9 } from "../src/data/verified-assets-phase9";
 import { verifiedAssetsPhase10 } from "../src/data/verified-assets-phase10";
 import { verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
+import { verifiedAssetsPhase11b } from "../src/data/verified-assets-phase11b";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -35,6 +36,17 @@ const phase11Samples = verifiedAssetsPhase11.map((asset) => {
     .map((part) => part[0]!.toUpperCase() + part.slice(1))
     .join("");
   const code = readFileSync(`src/components/verified/phase11/${file}.tsx`, "utf8");
+  return [
+    asset.preview,
+    { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
+  ] as const;
+});
+const phase11bSamples = verifiedAssetsPhase11b.map((asset) => {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const code = readFileSync(`src/components/verified/phase11b/${file}.tsx`, "utf8");
   return [
     asset.preview,
     { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
@@ -72,6 +84,7 @@ const implementations = new Map([
     (asset) => [asset.preview, getPhase10Implementation(asset.preview)] as const,
   ),
   ...phase11Samples,
+  ...phase11bSamples,
 ]);
 
 for (const asset of verified) {
@@ -103,7 +116,7 @@ for (const asset of verified) {
 }
 
 assert(
-  verified.length === 1000 + verifiedAssetsPhase11.length,
+  verified.length === 1000 + verifiedAssetsPhase11.length + verifiedAssetsPhase11b.length,
   `Unexpected compiled verified sample count: ${verified.length}`,
 );
 assert(
@@ -149,6 +162,10 @@ assert(
 assert(
   phase11Samples.length === 10,
   "Phase 11 library batch must expose ten exact preview sources",
+);
+assert(
+  phase11bSamples.length === 10,
+  "Phase 11b audio batch must expose ten exact preview sources",
 );
 for (const asset of [
   ...verifiedAssetsPhase4,
@@ -199,7 +216,10 @@ assert(
   "Every verified implementation sample must be dedicated and unique",
 );
 
-const oldSamples = [...implementations.values()].slice(0, verified.length - phase11Samples.length);
+const oldSamples = [...implementations.values()].slice(
+  0,
+  verified.length - phase11Samples.length - phase11bSamples.length,
+);
 function jsxSkeleton(source: string): string {
   const ast = ts.createSourceFile(
     "preview.tsx",
@@ -228,6 +248,34 @@ assert(
 for (const [index, [, sample]] of phase11Samples.entries()) {
   const asset = verifiedAssetsPhase11[index]!;
   assert(!priorSkeletons.has(newSkeletons[index]!), `${asset.id} repeats an earlier DOM skeleton`);
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
+  const ast = ts.createSourceFile(
+    `${asset.slug}.tsx`,
+    sample.code,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  for (const statement of ast.statements)
+    if (ts.isImportDeclaration(statement)) {
+      assert(
+        ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === "react",
+        `${asset.id} has an undeclared or project-local dependency`,
+      );
+    }
+}
+const audioSkeletons = phase11bSamples.map(([, sample]) => jsxSkeleton(sample.code));
+assert(
+  new Set(audioSkeletons).size === phase11bSamples.length,
+  "Phase 11b repeats a DOM skeleton internally",
+);
+const previousSkeletons = new Set([...priorSkeletons, ...newSkeletons]);
+for (const [index, [, sample]] of phase11bSamples.entries()) {
+  const asset = verifiedAssetsPhase11b[index]!;
+  assert(
+    !previousSkeletons.has(audioSkeletons[index]!),
+    `${asset.id} repeats an earlier DOM skeleton`,
+  );
   assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
   const ast = ts.createSourceFile(
     `${asset.slug}.tsx`,

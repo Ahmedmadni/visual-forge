@@ -1,0 +1,181 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawn } from "node:child_process";
+
+const chromeBin = process.env.CHROME_BIN;
+if (!chromeBin) throw new Error("CHROME_BIN is required");
+const profile = await mkdtemp(join(tmpdir(), "fabrik-audio-"));
+const port = 9340;
+const chrome = spawn(
+  chromeBin,
+  [
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-gpu",
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profile}`,
+    "about:blank",
+  ],
+  { stdio: "ignore", windowsHide: true },
+);
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let socket;
+let serial = 0;
+const pending = new Map();
+function send(method, params = {}) {
+  const id = ++serial;
+  socket.send(JSON.stringify({ id, method, params }));
+  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+}
+async function evaluate(expression) {
+  const response = await send("Runtime.evaluate", {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (response.exceptionDetails)
+    throw new Error(
+      response.exceptionDetails.exception?.description ?? response.exceptionDetails.text,
+    );
+  return response.result?.value;
+}
+async function waitFor(expression, label) {
+  for (let attempt = 0; attempt < 160; attempt += 1) {
+    if (await evaluate(expression)) return;
+    await delay(150);
+  }
+  throw new Error(`Timed out waiting for ${label}`);
+}
+try {
+  let endpoint;
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/json/version`);
+      if (response.ok) {
+        endpoint = true;
+        break;
+      }
+    } catch {
+      /* Chrome is starting. */
+    }
+    await delay(250);
+  }
+  if (!endpoint) throw new Error("Chrome debugging endpoint did not start");
+  const target = await (
+    await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })
+  ).json();
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener("open", resolve, { once: true });
+    socket.addEventListener("error", reject, { once: true });
+  });
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(String(event.data));
+    const waiter = pending.get(message.id);
+    if (!waiter) return;
+    pending.delete(message.id);
+    if (message.error) waiter.reject(new Error(message.error.message));
+    else waiter.resolve(message.result ?? {});
+  });
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await send("Page.bringToFront");
+  await send("Browser.grantPermissions", {
+    origin: "http://127.0.0.1:4173",
+    permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"],
+  });
+  await send("Page.navigate", {
+    url: "http://127.0.0.1:4173/components/microphone-pickup-planner",
+  });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:microphone-pickup-planner"]'))`,
+    "audio preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:audio-production-operations:microphone-pickup-planner"]'))`,
+    "exact source",
+  );
+  await delay(1000);
+  const result = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:audio-production-operations:microphone-pickup-planner"]');
+    preview.querySelector('input[value="omni"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    preview.querySelector('button[aria-pressed="false"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      selected:preview.querySelector('input[value="omni"]')?.checked,
+      monitor:preview.querySelector('button[aria-pressed="true"]')!==null,
+      codeLoaded:document.body.innerText.includes('export function MicrophonePickupPlanner'),
+      copied:clipboard.includes('export function MicrophonePickupPlanner')&&clipboard.includes('verified:audio-production-operations:microphone-pickup-planner')
+    };
+  })()`);
+  if (
+    !result.selected ||
+    !result.monitor ||
+    !result.codeLoaded ||
+    !result.copied ||
+    !result.announcement?.includes("النمط المحدد: شامل")
+  )
+    throw new Error(`Audio interaction or copy failed: ${JSON.stringify(result)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const mobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,target:Math.round(document.querySelector('[data-fabrik-preview] button')?.getBoundingClientRect().height||0)}))()`,
+  );
+  if (mobile.scrollWidth > mobile.width || mobile.target < 44)
+    throw new Error(`Audio mobile layout failed: ${JSON.stringify(mobile)}`);
+  const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
+  if (auditDirectory) {
+    const slugs = [
+      "multitrack-session-timeline",
+      "stem-mix-console",
+      "soundcheck-input-patch",
+      "live-cue-sequencer",
+      "mastering-reference-review",
+      "microphone-pickup-planner",
+      "recording-take-comp",
+      "sync-license-clearance",
+      "podcast-chapter-editor",
+      "release-metadata-builder",
+    ];
+    await mkdir(auditDirectory, { recursive: true });
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: 1280,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    for (const slug of slugs) {
+      await send("Page.navigate", { url: `http://127.0.0.1:4173/components/${slug}` });
+      await waitFor(
+        `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:${slug}"]'))`,
+        `${slug} preview`,
+      );
+      await waitFor(
+        `Boolean(document.querySelector('[data-code-loaded="verified:audio-production-operations:${slug}"]'))`,
+        `${slug} exact source`,
+      );
+      const { data } = await send("Page.captureScreenshot", { format: "png" });
+      await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
+    }
+  }
+  console.log(JSON.stringify({ result, mobile }));
+} finally {
+  try {
+    if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
+  } catch {
+    chrome.kill();
+  }
+  chrome.kill();
+  await delay(500);
+  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+}
