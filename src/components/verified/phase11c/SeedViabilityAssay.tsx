@@ -10,7 +10,7 @@ export function SeedViabilityAssay() {
   const [counts, setCounts] = useState<Record<string, number>>(
     Object.fromEntries(initialLots.map((lot) => [lot.id, lot.germinated])),
   );
-  const [activeId, setActiveId] = useState(initialLots[0].id);
+  const [activeId, setActiveId] = useState(initialLots[0]!.id);
   const [record, setRecord] = useState<string | null>(null);
   const active = initialLots.find((lot) => lot.id === activeId)!;
   const germinated = counts[active.id] ?? 0;

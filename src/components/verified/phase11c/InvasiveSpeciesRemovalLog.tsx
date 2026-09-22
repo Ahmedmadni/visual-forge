@@ -12,7 +12,7 @@ const methods = ["اقتلاع يدوي", "قص وإزالة", "عزل ومرا�
 export function InvasiveSpeciesRemovalLog() {
   const [selectedId, setSelectedId] = useState("N");
   const [cleared, setCleared] = useState(0);
-  const [method, setMethod] = useState(methods[0]);
+  const [method, setMethod] = useState(methods[0]!);
   const [revisit, setRevisit] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [message, setMessage] = useState("سجل جولة إزالة محلية ثم راجع المساحة المتبقية للمتابعة.");
