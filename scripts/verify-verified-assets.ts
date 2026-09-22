@@ -42,6 +42,10 @@ import {
 import { libraryBlueprints, verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
 import { audioBlueprints, verifiedAssetsPhase11b } from "../src/data/verified-assets-phase11b";
 import { botanicalBlueprints, verifiedAssetsPhase11c } from "../src/data/verified-assets-phase11c";
+import {
+  observatoryBlueprints,
+  verifiedAssetsPhase11d,
+} from "../src/data/verified-assets-phase11d";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
@@ -52,12 +56,14 @@ const EXPECTED_CATEGORY_COUNT =
   100 +
   Number(libraryBlueprints.length > 0) +
   Number(audioBlueprints.length > 0) +
-  Number(botanicalBlueprints.length > 0);
+  Number(botanicalBlueprints.length > 0) +
+  Number(observatoryBlueprints.length > 0);
 const EXPECTED_VERIFIED_TOTAL =
   EXPECTED_CATEGORY_SIZE * 100 +
   libraryBlueprints.length +
   audioBlueprints.length +
-  botanicalBlueprints.length;
+  botanicalBlueprints.length +
+  observatoryBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -120,6 +126,10 @@ assert(
   "Phase 11c botanical batch must contain ten complete designs",
 );
 assert(
+  observatoryBlueprints.length === 10,
+  "Phase 11d observatory batch must contain ten complete designs",
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
@@ -132,7 +142,8 @@ assert(
     verifiedAssetBlueprintsPhase10.length +
     libraryBlueprints.length +
     audioBlueprints.length +
-    botanicalBlueprints.length ===
+    botanicalBlueprints.length +
+    observatoryBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -275,6 +286,10 @@ assert(verifiedAssetsPhase11b.length === audioBlueprints.length, "Phase 11b data
 assert(
   verifiedAssetsPhase11c.length === botanicalBlueprints.length,
   "Phase 11c dataset is incomplete",
+);
+assert(
+  verifiedAssetsPhase11d.length === observatoryBlueprints.length,
+  "Phase 11d dataset is incomplete",
 );
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
@@ -422,6 +437,18 @@ unique(
 unique(
   botanicalBlueprints.map((item) => item.mobile),
   "Phase 11c responsive contracts",
+);
+unique(
+  observatoryBlueprints.map((item) => item.job),
+  "Phase 11d observatory jobs",
+);
+unique(
+  observatoryBlueprints.map((item) => item.behavior),
+  "Phase 11d interaction behaviors",
+);
+unique(
+  observatoryBlueprints.map((item) => item.mobile),
+  "Phase 11d responsive contracts",
 );
 
 const contentTokens = (value: string) =>
