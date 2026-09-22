@@ -718,6 +718,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Multitrack sessions, mixing, soundcheck, cues, rights and release metadata",
   },
   {
+    id: "cat-botanical-garden-operations",
+    slug: "botanical-garden-operations",
+    name: "Botanical Garden Operations",
+    icon: "Flower2",
+    blurb: "Seed assays, living collections, habitat surveys, nursery care and visitor trails",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

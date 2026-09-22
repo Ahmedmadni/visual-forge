@@ -174,6 +174,9 @@ export async function loadVerifiedImplementation(key: VerifiedPreviewKey): Promi
   } else if (category === "audio-production-operations") {
     const { getPhase11bImplementation } = await import("./verified-implementations-phase11b");
     sample = await getPhase11bImplementation(key);
+  } else if (category === "botanical-garden-operations") {
+    const { getPhase11cImplementation } = await import("./verified-implementations-phase11c");
+    sample = await getPhase11cImplementation(key);
   }
   if (!sample) throw new Error(`Missing lazy verified implementation: ${key}`);
   return [sample];

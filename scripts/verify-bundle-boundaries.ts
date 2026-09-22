@@ -39,6 +39,14 @@ assert(
   statSync(join(assetDirectory, audioManifest)).size < 80_000,
   "Phase 11b metadata chunk regressed",
 );
+const botanicalManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11c-") && file.endsWith(".js"),
+);
+assert(botanicalManifest, "Phase 11c metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, botanicalManifest)).size < 80_000,
+  "Phase 11c metadata chunk regressed",
+);
 
 for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   assert(
@@ -53,6 +61,12 @@ assert(
     (file) => file.startsWith("verified-implementations-phase11b-") && file.endsWith(".js"),
   ),
   "Phase 11b implementation samples are not isolated in a lazy chunk",
+);
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11c-") && file.endsWith(".js"),
+  ),
+  "Phase 11c implementation samples are not isolated in a lazy chunk",
 );
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
@@ -102,6 +116,10 @@ assert(
 assert(
   !entrySource.includes("export function MultitrackSessionTimeline"),
   "Phase 11b code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function SeedViabilityAssay"),
+  "Phase 11c code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;
