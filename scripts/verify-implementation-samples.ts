@@ -13,6 +13,7 @@ import { verifiedAssetsPhase9 } from "../src/data/verified-assets-phase9";
 import { verifiedAssetsPhase10 } from "../src/data/verified-assets-phase10";
 import { verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
 import { verifiedAssetsPhase11b } from "../src/data/verified-assets-phase11b";
+import { verifiedAssetsPhase11c } from "../src/data/verified-assets-phase11c";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -52,6 +53,17 @@ const phase11bSamples = verifiedAssetsPhase11b.map((asset) => {
     { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
   ] as const;
 });
+const phase11cSamples = verifiedAssetsPhase11c.map((asset) => {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const code = readFileSync(`src/components/verified/phase11c/${file}.tsx`, "utf8");
+  return [
+    asset.preview,
+    { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
+  ] as const;
+});
 const implementations = new Map([
   ...verifiedAssets.map(
     (asset) => [asset.preview, getPhase1Implementation(asset.preview)] as const,
@@ -85,6 +97,7 @@ const implementations = new Map([
   ),
   ...phase11Samples,
   ...phase11bSamples,
+  ...phase11cSamples,
 ]);
 
 for (const asset of verified) {
@@ -116,7 +129,11 @@ for (const asset of verified) {
 }
 
 assert(
-  verified.length === 1000 + verifiedAssetsPhase11.length + verifiedAssetsPhase11b.length,
+  verified.length ===
+    1000 +
+      verifiedAssetsPhase11.length +
+      verifiedAssetsPhase11b.length +
+      verifiedAssetsPhase11c.length,
   `Unexpected compiled verified sample count: ${verified.length}`,
 );
 assert(
@@ -166,6 +183,10 @@ assert(
 assert(
   phase11bSamples.length === 10,
   "Phase 11b audio batch must expose ten exact preview sources",
+);
+assert(
+  phase11cSamples.length === 10,
+  "Phase 11c botanical batch must expose ten exact preview sources",
 );
 for (const asset of [
   ...verifiedAssetsPhase4,
@@ -218,7 +239,7 @@ assert(
 
 const oldSamples = [...implementations.values()].slice(
   0,
-  verified.length - phase11Samples.length - phase11bSamples.length,
+  verified.length - phase11Samples.length - phase11bSamples.length - phase11cSamples.length,
 );
 function jsxSkeleton(source: string): string {
   const ast = ts.createSourceFile(
@@ -274,6 +295,34 @@ for (const [index, [, sample]] of phase11bSamples.entries()) {
   const asset = verifiedAssetsPhase11b[index]!;
   assert(
     !previousSkeletons.has(audioSkeletons[index]!),
+    `${asset.id} repeats an earlier DOM skeleton`,
+  );
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
+  const ast = ts.createSourceFile(
+    `${asset.slug}.tsx`,
+    sample.code,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  for (const statement of ast.statements)
+    if (ts.isImportDeclaration(statement)) {
+      assert(
+        ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === "react",
+        `${asset.id} has an undeclared or project-local dependency`,
+      );
+    }
+}
+const botanicalSkeletons = phase11cSamples.map(([, sample]) => jsxSkeleton(sample.code));
+assert(
+  new Set(botanicalSkeletons).size === phase11cSamples.length,
+  "Phase 11c repeats a DOM skeleton internally",
+);
+const preBotanicalSkeletons = new Set([...previousSkeletons, ...audioSkeletons]);
+for (const [index, [, sample]] of phase11cSamples.entries()) {
+  const asset = verifiedAssetsPhase11c[index]!;
+  assert(
+    !preBotanicalSkeletons.has(botanicalSkeletons[index]!),
     `${asset.id} repeats an earlier DOM skeleton`,
   );
   assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);

@@ -133,20 +133,65 @@ try {
   );
   if (mobile.scrollWidth > mobile.width || mobile.target < 44)
     throw new Error(`Audio mobile layout failed: ${JSON.stringify(mobile)}`);
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", {
+    url: "http://127.0.0.1:4173/components/seed-viability-assay",
+  });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:botanical-garden-operations:seed-viability-assay"]'))`,
+    "botanical preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:botanical-garden-operations:seed-viability-assay"]'))`,
+    "botanical exact source",
+  );
+  const botanical = await evaluate(`(async()=>{
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:botanical-garden-operations:seed-viability-assay"]');
+    [...preview.querySelectorAll('button')].find(button=>button.textContent.includes('تثبيت نتيجة المراجعة')).click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      rate:preview.textContent.includes('70٪'),
+      codeLoaded:document.body.innerText.includes('export function SeedViabilityAssay'),
+      copied:clipboard.includes('export function SeedViabilityAssay')&&clipboard.includes('verified:botanical-garden-operations:seed-viability-assay')
+    };
+  })()`);
+  if (
+    !botanical.rate ||
+    !botanical.codeLoaded ||
+    !botanical.copied ||
+    !botanical.announcement?.includes("سُجلت محليًا")
+  )
+    throw new Error(`Botanical interaction or copy failed: ${JSON.stringify(botanical)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const botanicalMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,target:Math.round(document.querySelector('[data-fabrik-preview] button')?.getBoundingClientRect().height||0)}))()`,
+  );
+  if (botanicalMobile.scrollWidth > botanicalMobile.width || botanicalMobile.target < 44)
+    throw new Error(`Botanical mobile layout failed: ${JSON.stringify(botanicalMobile)}`);
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
-    const slugs = [
-      "multitrack-session-timeline",
-      "stem-mix-console",
-      "soundcheck-input-patch",
-      "live-cue-sequencer",
-      "mastering-reference-review",
-      "microphone-pickup-planner",
-      "recording-take-comp",
-      "sync-license-clearance",
-      "podcast-chapter-editor",
-      "release-metadata-builder",
-    ];
+    const audits = [
+      "seed-viability-assay",
+      "phenology-observation-calendar",
+      "pollinator-transect-count",
+      "herbarium-sheet-composer",
+      "propagation-bench-tracker",
+      "plant-health-isolation-triage",
+      "canopy-shade-survey",
+      "garden-trail-accessibility-audit",
+      "invasive-species-removal-log",
+      "living-collection-lineage",
+    ].map((slug) => ({ slug, category: "botanical-garden-operations" }));
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -154,21 +199,21 @@ try {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    for (const slug of slugs) {
+    for (const { slug, category } of audits) {
       await send("Page.navigate", { url: `http://127.0.0.1:4173/components/${slug}` });
       await waitFor(
-        `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:${slug}"]'))`,
+        `Boolean(document.querySelector('[data-verified-preview="verified:${category}:${slug}"]'))`,
         `${slug} preview`,
       );
       await waitFor(
-        `Boolean(document.querySelector('[data-code-loaded="verified:audio-production-operations:${slug}"]'))`,
+        `Boolean(document.querySelector('[data-code-loaded="verified:${category}:${slug}"]'))`,
         `${slug} exact source`,
       );
       const { data } = await send("Page.captureScreenshot", { format: "png" });
       await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
     }
   }
-  console.log(JSON.stringify({ result, mobile }));
+  console.log(JSON.stringify({ result, mobile, botanical, botanicalMobile }));
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
