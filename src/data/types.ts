@@ -116,7 +116,8 @@ export type VerifiedCategorySlug =
   | "weather-climate-operations"
   | "surveying-geospatial-operations"
   | "ocean-marine-research"
-  | "public-library-operations";
+  | "public-library-operations"
+  | "audio-production-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

@@ -11,6 +11,7 @@ on:
       - "scripts/verify-icon-registry.ts"
       - "scripts/verify-bundle-boundaries.ts"
       - "scripts/verify-headless-browser.mjs"
+      - "scripts/verify-phase11b-browser.mjs"
       - "docs/catalog-expansion-2026.md"
       - "docs/verified-assets-phase-3.md"
       - "docs/verified-assets-phase-5.md"
@@ -20,6 +21,7 @@ on:
       - "docs/verified-assets-phase-9.md"
       - "docs/verified-assets-phase-10.md"
       - "docs/verified-assets-phase-11.md"
+      - "docs/verified-assets-phase-11b.md"
       - "docs/verified-library-performance.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -90,6 +92,7 @@ jobs:
           chrome_bin="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           test -n "$chrome_bin"
           CHROME_BIN="$chrome_bin" node scripts/verify-headless-browser.mjs
+          CHROME_BIN="$chrome_bin" node scripts/verify-phase11b-browser.mjs
 
       - name: Headless browser smoke
         shell: bash
@@ -125,6 +128,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/rail-service-control-desk > /tmp/fabrik-phase9.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/dental-appointment-triage > /tmp/fabrik-phase10.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/reading-room-seat-booking > /tmp/fabrik-phase11.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/microphone-pickup-planner > /tmp/fabrik-phase11b.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
@@ -138,7 +142,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1010"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1020"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -177,4 +181,7 @@ jobs:
           assert_dom /tmp/fabrik-phase11.html 'data-verified-preview="verified:public-library-operations:reading-room-seat-booking"' "Registered Phase 11 preview did not hydrate"
           assert_dom /tmp/fabrik-phase11.html 'data-code-loaded="verified:public-library-operations:reading-room-seat-booking"' "Lazy Phase 11 implementation did not load"
           assert_dom /tmp/fabrik-phase11.html "Copy" "Phase 11 copy action is missing"
+          assert_dom /tmp/fabrik-phase11b.html 'data-verified-preview="verified:audio-production-operations:microphone-pickup-planner"' "Registered Phase 11b preview did not hydrate"
+          assert_dom /tmp/fabrik-phase11b.html 'data-code-loaded="verified:audio-production-operations:microphone-pickup-planner"' "Lazy Phase 11b implementation did not load"
+          assert_dom /tmp/fabrik-phase11b.html "Copy" "Phase 11b copy action is missing"
           assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"

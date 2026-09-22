@@ -6,6 +6,7 @@ import { verifiedAssetBlueprintsPhase8 } from "./verified-assets-phase8";
 import { verifiedAssetBlueprintsPhase9 } from "./verified-assets-phase9";
 import { verifiedAssetBlueprintsPhase10 } from "./verified-assets-phase10";
 import { libraryBlueprints } from "./verified-assets-phase11";
+import { audioBlueprints } from "./verified-assets-phase11b";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
 const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
@@ -414,6 +415,10 @@ export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries([
   ...libraryBlueprints.map((item, variant) => [
     `verified:public-library-operations:${item.slug}`,
     { category: "public-library-operations" as VerifiedCategorySlug, variant },
+  ]),
+  ...audioBlueprints.map((item, variant) => [
+    `verified:audio-production-operations:${item.slug}`,
+    { category: "audio-production-operations" as VerifiedCategorySlug, variant },
   ]),
 ]) as Record<VerifiedPreviewKey, VerifiedPreviewRegistryEntry>;
 

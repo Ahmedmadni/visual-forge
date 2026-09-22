@@ -11,6 +11,7 @@ import { verifiedAssetsPhase8 } from "./verified-assets-phase8";
 import { verifiedAssetsPhase9 } from "./verified-assets-phase9";
 import { verifiedAssetsPhase10 } from "./verified-assets-phase10";
 import { verifiedAssetsPhase11 } from "./verified-assets-phase11";
+import { verifiedAssetsPhase11b } from "./verified-assets-phase11b";
 
 const magneticPrompt = `Implement a "Magnetic Button" component.
 
@@ -416,6 +417,7 @@ export const componentAssets: LibraryAsset[] = [
   ...verifiedAssetsPhase9,
   ...verifiedAssetsPhase10,
   ...verifiedAssetsPhase11,
+  ...verifiedAssetsPhase11b,
   ...curatedComponentAssets,
   ...generatedCatalogAssets,
 ];

@@ -14,7 +14,7 @@ export default defineConfig({
           manualChunks(id) {
             const path = id.replaceAll("\\", "/");
             if (path.includes("/src/data/generated-catalog.ts")) return "generated-concepts";
-            const phase = path.match(/\/src\/data\/verified-assets-phase(\d+)\.ts$/)?.[1];
+            const phase = path.match(/\/src\/data\/verified-assets-phase(\d+[a-z]?)\.ts$/)?.[1];
             if (phase) return `verified-manifest-phase${phase}`;
             if (path.endsWith("/src/data/verified-assets.ts")) return "verified-manifest-phase1";
             return undefined;

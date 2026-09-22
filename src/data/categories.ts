@@ -711,6 +711,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Accession, catalog authority, circulation, holds, programs and digital rights",
   },
   {
+    id: "cat-audio-production-operations",
+    slug: "audio-production-operations",
+    name: "Audio Production Operations",
+    icon: "Headphones",
+    blurb: "Multitrack sessions, mixing, soundcheck, cues, rights and release metadata",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",
