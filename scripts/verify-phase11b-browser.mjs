@@ -178,20 +178,65 @@ try {
   );
   if (botanicalMobile.scrollWidth > botanicalMobile.width || botanicalMobile.target < 44)
     throw new Error(`Botanical mobile layout failed: ${JSON.stringify(botanicalMobile)}`);
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", {
+    url: "http://127.0.0.1:4173/components/remote-telescope-queue",
+  });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:astronomy-observatory-operations:remote-telescope-queue"]'))`,
+    "observatory preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:astronomy-observatory-operations:remote-telescope-queue"]'))`,
+    "observatory exact source",
+  );
+  const observatory = await evaluate(`(async()=>{
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:astronomy-observatory-operations:remote-telescope-queue"]');
+    preview.querySelector('button[aria-label="رفع أولوية RQ-18"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      first:preview.querySelector('ol li code')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function RemoteTelescopeQueue'),
+      copied:clipboard.includes('export function RemoteTelescopeQueue')&&clipboard.includes('verified:astronomy-observatory-operations:remote-telescope-queue')
+    };
+  })()`);
+  if (
+    observatory.first !== "RQ-18" ||
+    !observatory.codeLoaded ||
+    !observatory.copied ||
+    !observatory.announcement?.includes("نُقل الطلب RQ-18")
+  )
+    throw new Error(`Observatory interaction or copy failed: ${JSON.stringify(observatory)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const observatoryMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,target:Math.round(document.querySelector('[data-fabrik-preview] button')?.getBoundingClientRect().height||0)}))()`,
+  );
+  if (observatoryMobile.scrollWidth > observatoryMobile.width || observatoryMobile.target < 44)
+    throw new Error(`Observatory mobile layout failed: ${JSON.stringify(observatoryMobile)}`);
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
-      "seed-viability-assay",
-      "phenology-observation-calendar",
-      "pollinator-transect-count",
-      "herbarium-sheet-composer",
-      "propagation-bench-tracker",
-      "plant-health-isolation-triage",
-      "canopy-shade-survey",
-      "garden-trail-accessibility-audit",
-      "invasive-species-removal-log",
-      "living-collection-lineage",
-    ].map((slug) => ({ slug, category: "botanical-garden-operations" }));
+      "observatory-night-planner",
+      "telescope-time-allocation",
+      "instrument-calibration-sequence",
+      "transient-alert-triage",
+      "spectral-reduction-pipeline",
+      "exoplanet-transit-monitor",
+      "solar-activity-watch",
+      "asteroid-ephemeris-followup",
+      "remote-telescope-queue",
+      "weather-closure-protocol",
+    ].map((slug) => ({ slug, category: "astronomy-observatory-operations" }));
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -213,7 +258,9 @@ try {
       await writeFile(join(auditDirectory, `${slug}.png`), Buffer.from(data, "base64"));
     }
   }
-  console.log(JSON.stringify({ result, mobile, botanical, botanicalMobile }));
+  console.log(
+    JSON.stringify({ result, mobile, botanical, botanicalMobile, observatory, observatoryMobile }),
+  );
 } finally {
   try {
     if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");

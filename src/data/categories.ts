@@ -725,6 +725,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Seed assays, living collections, habitat surveys, nursery care and visitor trails",
   },
   {
+    id: "cat-astronomy-observatory-operations",
+    slug: "astronomy-observatory-operations",
+    name: "Astronomy Observatory Operations",
+    icon: "Telescope",
+    blurb: "Night planning, telescope time, calibration, transient alerts and observing safety",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

@@ -14,6 +14,7 @@ import { verifiedAssetsPhase10 } from "../src/data/verified-assets-phase10";
 import { verifiedAssetsPhase11 } from "../src/data/verified-assets-phase11";
 import { verifiedAssetsPhase11b } from "../src/data/verified-assets-phase11b";
 import { verifiedAssetsPhase11c } from "../src/data/verified-assets-phase11c";
+import { verifiedAssetsPhase11d } from "../src/data/verified-assets-phase11d";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -64,6 +65,17 @@ const phase11cSamples = verifiedAssetsPhase11c.map((asset) => {
     { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
   ] as const;
 });
+const phase11dSamples = verifiedAssetsPhase11d.map((asset) => {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const code = readFileSync(`src/components/verified/phase11d/${file}.tsx`, "utf8");
+  return [
+    asset.preview,
+    { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
+  ] as const;
+});
 const implementations = new Map([
   ...verifiedAssets.map(
     (asset) => [asset.preview, getPhase1Implementation(asset.preview)] as const,
@@ -98,6 +110,7 @@ const implementations = new Map([
   ...phase11Samples,
   ...phase11bSamples,
   ...phase11cSamples,
+  ...phase11dSamples,
 ]);
 
 for (const asset of verified) {
@@ -133,7 +146,8 @@ assert(
     1000 +
       verifiedAssetsPhase11.length +
       verifiedAssetsPhase11b.length +
-      verifiedAssetsPhase11c.length,
+      verifiedAssetsPhase11c.length +
+      verifiedAssetsPhase11d.length,
   `Unexpected compiled verified sample count: ${verified.length}`,
 );
 assert(
@@ -188,6 +202,10 @@ assert(
   phase11cSamples.length === 10,
   "Phase 11c botanical batch must expose ten exact preview sources",
 );
+assert(
+  phase11dSamples.length === 10,
+  "Phase 11d observatory batch must expose ten exact preview sources",
+);
 for (const asset of [
   ...verifiedAssetsPhase4,
   ...verifiedAssetsPhase5,
@@ -239,7 +257,11 @@ assert(
 
 const oldSamples = [...implementations.values()].slice(
   0,
-  verified.length - phase11Samples.length - phase11bSamples.length - phase11cSamples.length,
+  verified.length -
+    phase11Samples.length -
+    phase11bSamples.length -
+    phase11cSamples.length -
+    phase11dSamples.length,
 );
 function jsxSkeleton(source: string): string {
   const ast = ts.createSourceFile(
@@ -323,6 +345,34 @@ for (const [index, [, sample]] of phase11cSamples.entries()) {
   const asset = verifiedAssetsPhase11c[index]!;
   assert(
     !preBotanicalSkeletons.has(botanicalSkeletons[index]!),
+    `${asset.id} repeats an earlier DOM skeleton`,
+  );
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
+  const ast = ts.createSourceFile(
+    `${asset.slug}.tsx`,
+    sample.code,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  for (const statement of ast.statements)
+    if (ts.isImportDeclaration(statement)) {
+      assert(
+        ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === "react",
+        `${asset.id} has an undeclared or project-local dependency`,
+      );
+    }
+}
+const observatorySkeletons = phase11dSamples.map(([, sample]) => jsxSkeleton(sample.code));
+assert(
+  new Set(observatorySkeletons).size === phase11dSamples.length,
+  "Phase 11d repeats a DOM skeleton internally",
+);
+const preObservatorySkeletons = new Set([...preBotanicalSkeletons, ...botanicalSkeletons]);
+for (const [index, [, sample]] of phase11dSamples.entries()) {
+  const asset = verifiedAssetsPhase11d[index]!;
+  assert(
+    !preObservatorySkeletons.has(observatorySkeletons[index]!),
     `${asset.id} repeats an earlier DOM skeleton`,
   );
   assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
