@@ -118,7 +118,8 @@ export type VerifiedCategorySlug =
   | "ocean-marine-research"
   | "public-library-operations"
   | "audio-production-operations"
-  | "botanical-garden-operations";
+  | "botanical-garden-operations"
+  | "astronomy-observatory-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
