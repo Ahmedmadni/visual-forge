@@ -329,10 +329,13 @@ try {
     const cardRect=card?.getBoundingClientRect();
     return {iconWidth:Math.round(iconRect?.width||0),iconHeight:Math.round(iconRect?.height||0),fieldWidth:Math.round(fieldRect?.width||0),fieldHeight:Math.round(fieldRect?.height||0),cardHeight:Math.round(cardRect?.height||0)};
   })()`);
-  assert(icons.iconWidth === 48 && icons.iconHeight === 48, "Icon glyphs must render at 48px");
+  assert(
+    icons.iconWidth === 48 && icons.iconHeight === 48,
+    `Icon glyphs must render at 48px: ${JSON.stringify(icons)}`,
+  );
   assert(
     icons.fieldWidth === 80 && icons.fieldHeight === 80,
-    "Icon preview fields must render at 80px",
+    `Icon preview fields must render at 80px: ${JSON.stringify(icons)}`,
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
