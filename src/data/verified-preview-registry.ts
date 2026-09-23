@@ -9,6 +9,7 @@ import { libraryBlueprints } from "./verified-assets-phase11";
 import { audioBlueprints } from "./verified-assets-phase11b";
 import { botanicalBlueprints } from "./verified-assets-phase11c";
 import { observatoryBlueprints } from "./verified-assets-phase11d";
+import { archaeologyBlueprints } from "./verified-assets-phase11e";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
 const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
@@ -429,6 +430,10 @@ export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries([
   ...observatoryBlueprints.map((item, variant) => [
     `verified:astronomy-observatory-operations:${item.slug}`,
     { category: "astronomy-observatory-operations" as VerifiedCategorySlug, variant },
+  ]),
+  ...archaeologyBlueprints.map((item, variant) => [
+    `verified:archaeology-field-operations:${item.slug}`,
+    { category: "archaeology-field-operations" as VerifiedCategorySlug, variant },
   ]),
 ]) as Record<VerifiedPreviewKey, VerifiedPreviewRegistryEntry>;
 

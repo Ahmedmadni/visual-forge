@@ -732,6 +732,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Night planning, telescope time, calibration, transient alerts and observing safety",
   },
   {
+    id: "cat-archaeology-field-operations",
+    slug: "archaeology-field-operations",
+    name: "Archaeology Field Operations",
+    icon: "Pickaxe",
+    blurb: "Contexts, stratigraphy, survey grids, finds custody and trench safety",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

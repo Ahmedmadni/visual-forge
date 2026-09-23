@@ -129,13 +129,13 @@ try {
       stateChanged:body.includes('Urgent slot held · safety advice displayed'),
       codeLoaded:body.includes('export function DentalAppointmentTriage'),
       copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
-      total:body.toLowerCase().includes('1040 verified')||body.toLowerCase().includes('1,040 verified')
+      total:body.toLowerCase().includes('1050 verified')||body.toLowerCase().includes('1,050 verified')
     };
   })()`);
   assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
   assert(phase10.codeLoaded, "Phase 10 implementation did not render");
   assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
-  assert(phase10.total, "The derived 1040 verified total is not visible");
+  assert(phase10.total, "The derived 1050 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,

@@ -46,6 +46,10 @@ import {
   observatoryBlueprints,
   verifiedAssetsPhase11d,
 } from "../src/data/verified-assets-phase11d";
+import {
+  archaeologyBlueprints,
+  verifiedAssetsPhase11e,
+} from "../src/data/verified-assets-phase11e";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
@@ -57,13 +61,15 @@ const EXPECTED_CATEGORY_COUNT =
   Number(libraryBlueprints.length > 0) +
   Number(audioBlueprints.length > 0) +
   Number(botanicalBlueprints.length > 0) +
-  Number(observatoryBlueprints.length > 0);
+  Number(observatoryBlueprints.length > 0) +
+  Number(archaeologyBlueprints.length > 0);
 const EXPECTED_VERIFIED_TOTAL =
   EXPECTED_CATEGORY_SIZE * 100 +
   libraryBlueprints.length +
   audioBlueprints.length +
   botanicalBlueprints.length +
-  observatoryBlueprints.length;
+  observatoryBlueprints.length +
+  archaeologyBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -130,6 +136,10 @@ assert(
   "Phase 11d observatory batch must contain ten complete designs",
 );
 assert(
+  archaeologyBlueprints.length === 10,
+  "Phase 11e archaeology batch must contain ten complete designs",
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
@@ -143,7 +153,8 @@ assert(
     libraryBlueprints.length +
     audioBlueprints.length +
     botanicalBlueprints.length +
-    observatoryBlueprints.length ===
+    observatoryBlueprints.length +
+    archaeologyBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -290,6 +301,10 @@ assert(
 assert(
   verifiedAssetsPhase11d.length === observatoryBlueprints.length,
   "Phase 11d dataset is incomplete",
+);
+assert(
+  verifiedAssetsPhase11e.length === archaeologyBlueprints.length,
+  "Phase 11e dataset is incomplete",
 );
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
@@ -449,6 +464,18 @@ unique(
 unique(
   observatoryBlueprints.map((item) => item.mobile),
   "Phase 11d responsive contracts",
+);
+unique(
+  archaeologyBlueprints.map((item) => item.job),
+  "Phase 11e archaeology jobs",
+);
+unique(
+  archaeologyBlueprints.map((item) => item.behavior),
+  "Phase 11e interaction behaviors",
+);
+unique(
+  archaeologyBlueprints.map((item) => item.mobile),
+  "Phase 11e responsive contracts",
 );
 
 const contentTokens = (value: string) =>

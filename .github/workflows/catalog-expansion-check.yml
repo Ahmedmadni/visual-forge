@@ -132,6 +132,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/microphone-pickup-planner > /tmp/fabrik-phase11b.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/seed-viability-assay > /tmp/fabrik-phase11c.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/remote-telescope-queue > /tmp/fabrik-phase11d.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/survey-grid-recorder > /tmp/fabrik-phase11e.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
@@ -145,7 +146,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1040"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1050"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -193,4 +194,7 @@ jobs:
           assert_dom /tmp/fabrik-phase11d.html 'data-verified-preview="verified:astronomy-observatory-operations:remote-telescope-queue"' "Registered Phase 11d preview did not hydrate"
           assert_dom /tmp/fabrik-phase11d.html 'data-code-loaded="verified:astronomy-observatory-operations:remote-telescope-queue"' "Lazy Phase 11d implementation did not load"
           assert_dom /tmp/fabrik-phase11d.html "Copy" "Phase 11d copy action is missing"
+          assert_dom /tmp/fabrik-phase11e.html 'data-verified-preview="verified:archaeology-field-operations:survey-grid-recorder"' "Registered Phase 11e preview did not hydrate"
+          assert_dom /tmp/fabrik-phase11e.html 'data-code-loaded="verified:archaeology-field-operations:survey-grid-recorder"' "Lazy Phase 11e implementation did not load"
+          assert_dom /tmp/fabrik-phase11e.html "Copy" "Phase 11e copy action is missing"
           assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"
