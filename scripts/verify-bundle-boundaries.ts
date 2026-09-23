@@ -55,6 +55,14 @@ assert(
   statSync(join(assetDirectory, observatoryManifest)).size < 80_000,
   "Phase 11d metadata chunk regressed",
 );
+const archaeologyManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11e-") && file.endsWith(".js"),
+);
+assert(archaeologyManifest, "Phase 11e metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, archaeologyManifest)).size < 80_000,
+  "Phase 11e metadata chunk regressed",
+);
 
 for (const phase of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   assert(
@@ -81,6 +89,12 @@ assert(
     (file) => file.startsWith("verified-implementations-phase11d-") && file.endsWith(".js"),
   ),
   "Phase 11d implementation samples are not isolated in a lazy chunk",
+);
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11e-") && file.endsWith(".js"),
+  ),
+  "Phase 11e implementation samples are not isolated in a lazy chunk",
 );
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
@@ -138,6 +152,10 @@ assert(
 assert(
   !entrySource.includes("export function ObservatoryNightPlanner"),
   "Phase 11d code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function ExcavationContextSheet"),
+  "Phase 11e code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;

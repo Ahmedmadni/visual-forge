@@ -129,13 +129,13 @@ try {
       stateChanged:body.includes('Urgent slot held · safety advice displayed'),
       codeLoaded:body.includes('export function DentalAppointmentTriage'),
       copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
-      total:body.toLowerCase().includes('1040 verified')||body.toLowerCase().includes('1,040 verified')
+      total:body.toLowerCase().includes('1050 verified')||body.toLowerCase().includes('1,050 verified')
     };
   })()`);
   assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
   assert(phase10.codeLoaded, "Phase 10 implementation did not render");
   assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
-  assert(phase10.total, "The derived 1040 verified total is not visible");
+  assert(phase10.total, "The derived 1050 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -329,10 +329,13 @@ try {
     const cardRect=card?.getBoundingClientRect();
     return {iconWidth:Math.round(iconRect?.width||0),iconHeight:Math.round(iconRect?.height||0),fieldWidth:Math.round(fieldRect?.width||0),fieldHeight:Math.round(fieldRect?.height||0),cardHeight:Math.round(cardRect?.height||0)};
   })()`);
-  assert(icons.iconWidth === 48 && icons.iconHeight === 48, "Icon glyphs must render at 48px");
+  assert(
+    icons.iconWidth === 48 && icons.iconHeight === 48,
+    `Icon glyphs must render at 48px: ${JSON.stringify(icons)}`,
+  );
   assert(
     icons.fieldWidth === 80 && icons.fieldHeight === 80,
-    "Icon preview fields must render at 80px",
+    `Icon preview fields must render at 80px: ${JSON.stringify(icons)}`,
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 

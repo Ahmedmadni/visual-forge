@@ -223,20 +223,67 @@ try {
   );
   if (observatoryMobile.scrollWidth > observatoryMobile.width || observatoryMobile.target < 44)
     throw new Error(`Observatory mobile layout failed: ${JSON.stringify(observatoryMobile)}`);
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", {
+    url: "http://127.0.0.1:4173/components/survey-grid-recorder",
+  });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:archaeology-field-operations:survey-grid-recorder"]'))`,
+    "archaeology preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:archaeology-field-operations:survey-grid-recorder"]'))`,
+    "archaeology exact source",
+  );
+  const archaeology = await evaluate(`(async()=>{
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:archaeology-field-operations:survey-grid-recorder"]');
+    const before=Number(preview.querySelector('[role="gridcell"][aria-selected="true"] span:last-child')?.textContent);
+    [...preview.querySelectorAll('button')].find(button=>button.textContent.includes('＋')).click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    const after=Number(preview.querySelector('[role="gridcell"][aria-selected="true"] span:last-child')?.textContent);
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      incremented:after===before+1,
+      codeLoaded:document.body.innerText.includes('export function SurveyGridRecorder'),
+      copied:clipboard.includes('export function SurveyGridRecorder')&&clipboard.includes('verified:archaeology-field-operations:survey-grid-recorder')
+    };
+  })()`);
+  if (
+    !archaeology.incremented ||
+    !archaeology.codeLoaded ||
+    !archaeology.copied ||
+    !archaeology.announcement?.includes("حُدّث A1 محليًا")
+  )
+    throw new Error(`Archaeology interaction or copy failed: ${JSON.stringify(archaeology)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const archaeologyMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,target:Math.round(document.querySelector('[data-fabrik-preview] button')?.getBoundingClientRect().height||0)}))()`,
+  );
+  if (archaeologyMobile.scrollWidth > archaeologyMobile.width || archaeologyMobile.target < 44)
+    throw new Error(`Archaeology mobile layout failed: ${JSON.stringify(archaeologyMobile)}`);
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
-      "observatory-night-planner",
-      "telescope-time-allocation",
-      "instrument-calibration-sequence",
-      "transient-alert-triage",
-      "spectral-reduction-pipeline",
-      "exoplanet-transit-monitor",
-      "solar-activity-watch",
-      "asteroid-ephemeris-followup",
-      "remote-telescope-queue",
-      "weather-closure-protocol",
-    ].map((slug) => ({ slug, category: "astronomy-observatory-operations" }));
+      "excavation-context-sheet",
+      "stratigraphy-matrix-builder",
+      "survey-grid-recorder",
+      "artifact-bag-register",
+      "conservation-triage-board",
+      "permit-zone-compliance",
+      "photo-scale-capture",
+      "sample-chain-ledger",
+      "finds-depot-intake",
+      "trench-safety-briefing",
+    ].map((slug) => ({ slug, category: "archaeology-field-operations" }));
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -259,7 +306,16 @@ try {
     }
   }
   console.log(
-    JSON.stringify({ result, mobile, botanical, botanicalMobile, observatory, observatoryMobile }),
+    JSON.stringify({
+      result,
+      mobile,
+      botanical,
+      botanicalMobile,
+      observatory,
+      observatoryMobile,
+      archaeology,
+      archaeologyMobile,
+    }),
   );
 } finally {
   try {

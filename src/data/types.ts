@@ -119,7 +119,8 @@ export type VerifiedCategorySlug =
   | "public-library-operations"
   | "audio-production-operations"
   | "botanical-garden-operations"
-  | "astronomy-observatory-operations";
+  | "astronomy-observatory-operations"
+  | "archaeology-field-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

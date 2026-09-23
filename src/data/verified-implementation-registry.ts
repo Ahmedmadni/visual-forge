@@ -180,6 +180,9 @@ export async function loadVerifiedImplementation(key: VerifiedPreviewKey): Promi
   } else if (category === "astronomy-observatory-operations") {
     const { getPhase11dImplementation } = await import("./verified-implementations-phase11d");
     sample = await getPhase11dImplementation(key);
+  } else if (category === "archaeology-field-operations") {
+    const { getPhase11eImplementation } = await import("./verified-implementations-phase11e");
+    sample = await getPhase11eImplementation(key);
   }
   if (!sample) throw new Error(`Missing lazy verified implementation: ${key}`);
   return [sample];
