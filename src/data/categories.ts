@@ -739,6 +739,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Contexts, stratigraphy, survey grids, finds custody and trench safety",
   },
   {
+    id: "cat-geology-field-operations",
+    slug: "geology-field-operations",
+    name: "Geology Field Operations",
+    icon: "Mountain",
+    blurb: "Stratigraphy, structural measurements, core logging, assays and map-unit correlation",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

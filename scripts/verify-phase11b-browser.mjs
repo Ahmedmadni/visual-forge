@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 
 const chromeBin = process.env.CHROME_BIN;
 if (!chromeBin) throw new Error("CHROME_BIN is required");
+const baseUrl = process.env.FABRIK_BASE_URL ?? "http://127.0.0.1:4173";
 const profile = await mkdtemp(join(tmpdir(), "fabrik-audio-"));
 const port = 9340;
 const chrome = spawn(
@@ -82,11 +83,11 @@ try {
   await send("Runtime.enable");
   await send("Page.bringToFront");
   await send("Browser.grantPermissions", {
-    origin: "http://127.0.0.1:4173",
+    origin: new URL(baseUrl).origin,
     permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"],
   });
   await send("Page.navigate", {
-    url: "http://127.0.0.1:4173/components/microphone-pickup-planner",
+    url: `${baseUrl}/components/microphone-pickup-planner`,
   });
   await waitFor(
     `Boolean(document.querySelector('[data-verified-preview="verified:audio-production-operations:microphone-pickup-planner"]'))`,
@@ -135,7 +136,7 @@ try {
     throw new Error(`Audio mobile layout failed: ${JSON.stringify(mobile)}`);
   await send("Emulation.clearDeviceMetricsOverride");
   await send("Page.navigate", {
-    url: "http://127.0.0.1:4173/components/seed-viability-assay",
+    url: `${baseUrl}/components/seed-viability-assay`,
   });
   await waitFor(
     `Boolean(document.querySelector('[data-verified-preview="verified:botanical-garden-operations:seed-viability-assay"]'))`,
@@ -180,7 +181,7 @@ try {
     throw new Error(`Botanical mobile layout failed: ${JSON.stringify(botanicalMobile)}`);
   await send("Emulation.clearDeviceMetricsOverride");
   await send("Page.navigate", {
-    url: "http://127.0.0.1:4173/components/remote-telescope-queue",
+    url: `${baseUrl}/components/remote-telescope-queue`,
   });
   await waitFor(
     `Boolean(document.querySelector('[data-verified-preview="verified:astronomy-observatory-operations:remote-telescope-queue"]'))`,
@@ -225,7 +226,7 @@ try {
     throw new Error(`Observatory mobile layout failed: ${JSON.stringify(observatoryMobile)}`);
   await send("Emulation.clearDeviceMetricsOverride");
   await send("Page.navigate", {
-    url: "http://127.0.0.1:4173/components/survey-grid-recorder",
+    url: `${baseUrl}/components/survey-grid-recorder`,
   });
   await waitFor(
     `Boolean(document.querySelector('[data-verified-preview="verified:archaeology-field-operations:survey-grid-recorder"]'))`,
@@ -270,20 +271,71 @@ try {
   );
   if (archaeologyMobile.scrollWidth > archaeologyMobile.width || archaeologyMobile.target < 44)
     throw new Error(`Archaeology mobile layout failed: ${JSON.stringify(archaeologyMobile)}`);
+
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", {
+    url: `${baseUrl}/components/stratigraphic-section-logger`,
+  });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:geology-field-operations:stratigraphic-section-logger"]'))`,
+    "geology preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:geology-field-operations:stratigraphic-section-logger"]'))`,
+    "geology exact source",
+  );
+  const geology = await evaluate(`(async()=>{
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const preview=document.querySelector('[data-fabrik-preview="verified:geology-field-operations:stratigraphic-section-logger"]');
+    [...preview.querySelectorAll('button')].find(button=>button.textContent.includes('إضافة سرير')).click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      total:preview.textContent.includes('السمك الكلي 240 سم'),
+      codeLoaded:document.body.innerText.includes('export function StratigraphicSectionLogger'),
+      copied:clipboard.includes('export function StratigraphicSectionLogger')&&clipboard.includes('verified:geology-field-operations:stratigraphic-section-logger')
+    };
+  })()`);
+  if (
+    !geology.total ||
+    !geology.codeLoaded ||
+    !geology.copied ||
+    !geology.announcement?.includes("أضيف السرير 3")
+  )
+    throw new Error(`Geology interaction or copy failed: ${JSON.stringify(geology)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const geologyMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    geologyMobile.scrollWidth > geologyMobile.width ||
+    !geologyMobile.targets.length ||
+    geologyMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Geology mobile layout failed: ${JSON.stringify(geologyMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
-      "excavation-context-sheet",
-      "stratigraphy-matrix-builder",
-      "survey-grid-recorder",
-      "artifact-bag-register",
-      "conservation-triage-board",
-      "permit-zone-compliance",
-      "photo-scale-capture",
-      "sample-chain-ledger",
-      "finds-depot-intake",
-      "trench-safety-briefing",
-    ].map((slug) => ({ slug, category: "archaeology-field-operations" }));
+      "stratigraphic-section-logger",
+      "rock-sample-custody",
+      "structural-measurement-plot",
+      "drill-core-interval-log",
+      "thin-section-request-batch",
+      "fossil-locality-permit-log",
+      "outcrop-hazard-observation",
+      "geochemical-assay-qc",
+      "field-traverse-notebook",
+      "map-unit-correlation-board",
+    ].map((slug) => ({ slug, category: "geology-field-operations" }));
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -292,7 +344,7 @@ try {
       mobile: false,
     });
     for (const { slug, category } of audits) {
-      await send("Page.navigate", { url: `http://127.0.0.1:4173/components/${slug}` });
+      await send("Page.navigate", { url: `${baseUrl}/components/${slug}` });
       await waitFor(
         `Boolean(document.querySelector('[data-verified-preview="verified:${category}:${slug}"]'))`,
         `${slug} preview`,
@@ -315,6 +367,8 @@ try {
       observatoryMobile,
       archaeology,
       archaeologyMobile,
+      geology,
+      geologyMobile,
     }),
   );
 } finally {
