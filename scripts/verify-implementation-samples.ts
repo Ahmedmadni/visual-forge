@@ -18,6 +18,7 @@ import { verifiedAssetsPhase11d } from "../src/data/verified-assets-phase11d";
 import { verifiedAssetsPhase11e } from "../src/data/verified-assets-phase11e";
 import { verifiedAssetsPhase11f } from "../src/data/verified-assets-phase11f";
 import { verifiedAssetsPhase11g } from "../src/data/verified-assets-phase11g";
+import { verifiedAssetsPhase11h } from "../src/data/verified-assets-phase11h";
 import { getPhase1Implementation } from "../src/data/verified-implementations-phase1";
 import { getPhase2Implementation } from "../src/data/verified-implementations-phase2";
 import { getPhase3Implementation } from "../src/data/verified-implementations-phase3";
@@ -112,6 +113,17 @@ const phase11gSamples = verifiedAssetsPhase11g.map((asset) => {
     { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
   ] as const;
 });
+const phase11hSamples = verifiedAssetsPhase11h.map((asset) => {
+  const file = asset.slug
+    .split("-")
+    .map((part) => part[0]!.toUpperCase() + part.slice(1))
+    .join("");
+  const code = readFileSync(`src/components/verified/phase11h/${file}.tsx`, "utf8");
+  return [
+    asset.preview,
+    { framework: "react" as const, label: "React + Tailwind", language: "tsx", code },
+  ] as const;
+});
 const implementations = new Map([
   ...verifiedAssets.map(
     (asset) => [asset.preview, getPhase1Implementation(asset.preview)] as const,
@@ -150,6 +162,7 @@ const implementations = new Map([
   ...phase11eSamples,
   ...phase11fSamples,
   ...phase11gSamples,
+  ...phase11hSamples,
 ]);
 
 for (const asset of verified) {
@@ -189,7 +202,8 @@ assert(
       verifiedAssetsPhase11d.length +
       verifiedAssetsPhase11e.length +
       verifiedAssetsPhase11f.length +
-      verifiedAssetsPhase11g.length,
+      verifiedAssetsPhase11g.length +
+      verifiedAssetsPhase11h.length,
   `Unexpected compiled verified sample count: ${verified.length}`,
 );
 assert(
@@ -260,6 +274,10 @@ assert(
   phase11gSamples.length === 10,
   "Phase 11g film-production batch must expose ten exact preview sources",
 );
+assert(
+  phase11hSamples.length === 10,
+  "Phase 11h live-event batch must expose ten exact preview sources",
+);
 for (const asset of [
   ...verifiedAssetsPhase4,
   ...verifiedAssetsPhase5,
@@ -318,7 +336,8 @@ const oldSamples = [...implementations.values()].slice(
     phase11dSamples.length -
     phase11eSamples.length -
     phase11fSamples.length -
-    phase11gSamples.length,
+    phase11gSamples.length -
+    phase11hSamples.length,
 );
 function jsxSkeleton(source: string): string {
   const ast = ts.createSourceFile(
@@ -518,6 +537,36 @@ for (const [index, [, sample]] of phase11gSamples.entries()) {
   const asset = verifiedAssetsPhase11g[index]!;
   assert(
     !preFilmSkeletons.has(filmSkeletons[index]!),
+    `${asset.id} repeats an earlier DOM skeleton`,
+  );
+  assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);
+  const ast = ts.createSourceFile(
+    `${asset.slug}.tsx`,
+    sample.code,
+    ts.ScriptTarget.ES2022,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  assert(ast.parseDiagnostics.length === 0, `${asset.id} failed independent TypeScript parsing`);
+  for (const statement of ast.statements)
+    if (ts.isImportDeclaration(statement)) {
+      assert(
+        ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === "react",
+        `${asset.id} has an undeclared or project-local dependency`,
+      );
+    }
+}
+
+const liveEventSkeletons = phase11hSamples.map(([, sample]) => jsxSkeleton(sample.code));
+assert(
+  new Set(liveEventSkeletons).size === phase11hSamples.length,
+  "Phase 11h repeats a DOM skeleton internally",
+);
+const preLiveEventSkeletons = new Set([...preFilmSkeletons, ...filmSkeletons]);
+for (const [index, [, sample]] of phase11hSamples.entries()) {
+  const asset = verifiedAssetsPhase11h[index]!;
+  assert(
+    !preLiveEventSkeletons.has(liveEventSkeletons[index]!),
     `${asset.id} repeats an earlier DOM skeleton`,
   );
   assert(!/\b(TODO|FIXME|PSEUDOCODE)\b/i.test(sample.code), `${asset.id} contains unfinished code`);

@@ -122,7 +122,8 @@ export type VerifiedCategorySlug =
   | "astronomy-observatory-operations"
   | "archaeology-field-operations"
   | "geology-field-operations"
-  | "film-production-operations";
+  | "film-production-operations"
+  | "live-event-production-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

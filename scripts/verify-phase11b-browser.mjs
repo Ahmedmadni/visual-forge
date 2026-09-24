@@ -392,6 +392,51 @@ try {
   )
     throw new Error(`Film mobile layout failed: ${JSON.stringify(filmMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/venue-load-in-slots` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:live-event-production-operations:venue-load-in-slots"]'))`,
+    "live-event load-in preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:live-event-production-operations:venue-load-in-slots"]'))`,
+    "live-event exact source",
+  );
+  const liveEvent = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:live-event-production-operations:venue-load-in-slots"]');
+    [...preview.querySelectorAll('button')].find(button=>button.textContent.includes('تقدّم الحالة')).click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function VenueLoadInSlots'),
+      copied:clipboard.includes('export function VenueLoadInSlots')&&clipboard.includes('verified:live-event-production-operations:venue-load-in-slots')
+    };
+  })()`);
+  if (
+    !liveEvent.codeLoaded ||
+    !liveEvent.copied ||
+    !liveEvent.announcement?.includes("حُدثت حالة LX-12")
+  )
+    throw new Error(`Live-event interaction or copy failed: ${JSON.stringify(liveEvent)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const liveEventMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    liveEventMobile.scrollWidth > liveEventMobile.width ||
+    !liveEventMobile.targets.length ||
+    liveEventMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Live-event mobile layout failed: ${JSON.stringify(liveEventMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
@@ -419,6 +464,20 @@ try {
         "dailies-review-session",
         "delivery-package-qc",
       ].map((slug) => ({ slug, category: "film-production-operations" })),
+    );
+    audits.push(
+      ...[
+        "venue-load-in-slots",
+        "stage-plot-patch-map",
+        "credential-zone-matrix",
+        "artist-rider-fulfillment",
+        "temporary-power-planner",
+        "radio-channel-assignment",
+        "backstage-changeover-clock",
+        "merchandise-settlement-sheet",
+        "sponsor-activation-inspection",
+        "strike-asset-return",
+      ].map((slug) => ({ slug, category: "live-event-production-operations" })),
     );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
@@ -455,6 +514,8 @@ try {
       geologyMobile,
       film,
       filmMobile,
+      liveEvent,
+      liveEventMobile,
     }),
   );
 } finally {

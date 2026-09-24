@@ -753,6 +753,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Scene breakdowns, call sheets, camera reports, continuity, dailies and delivery QC",
   },
   {
+    id: "cat-live-event-production-operations",
+    slug: "live-event-production-operations",
+    name: "Live Event Production Operations",
+    icon: "Play",
+    blurb: "Load-ins, stage plots, credentials, riders, power, comms, settlement and strike",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",
