@@ -458,7 +458,24 @@ try {
     }),
   );
 } finally {
-  chrome.kill();
-  await delay(500);
-  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  socket?.close();
+  if (chrome.exitCode === null) {
+    const exited = new Promise((resolve) => chrome.once("exit", resolve));
+    chrome.kill();
+    await Promise.race([exited, delay(3_000)]);
+  }
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    try {
+      await rm(profile, { recursive: true, force: true });
+      break;
+    } catch (error) {
+      const retryable = ["EBUSY", "ENOTEMPTY", "EPERM"].includes(error?.code);
+      if (!retryable) throw error;
+      if (attempt === 19) {
+        console.warn(`Chrome profile cleanup deferred: ${error.code}`);
+        break;
+      }
+      await delay(100);
+    }
+  }
 }

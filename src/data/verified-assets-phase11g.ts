@@ -119,7 +119,7 @@ export const verifiedAssetsPhase11g: VerifiedLibraryAsset[] = filmBlueprints.map
     origin: "fabrik-original",
     maturity: "verified",
     saves: 0,
-    addedAt: "2026-09-23",
+    addedAt: "2026-09-24",
     trendScore: 0,
     popularity: 0,
     metricsVerified: false,
