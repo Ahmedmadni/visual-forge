@@ -72,6 +72,14 @@ const filmManifest = files.find(
 const liveEventManifest = files.find(
   (file) => file.startsWith("verified-manifest-phase11h-") && file.endsWith(".js"),
 );
+const shelterManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11i-") && file.endsWith(".js"),
+);
+assert(shelterManifest, "Phase 11i metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, shelterManifest)).size < 80_000,
+  "Phase 11i metadata chunk regressed",
+);
 assert(liveEventManifest, "Phase 11h metadata has no dedicated cacheable chunk");
 assert(
   statSync(join(assetDirectory, liveEventManifest)).size < 80_000,
@@ -137,6 +145,12 @@ assert(
     (file) => file.startsWith("verified-implementations-phase11h-") && file.endsWith(".js"),
   ),
   "Phase 11h implementation samples are not isolated in a lazy chunk",
+);
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11i-") && file.endsWith(".js"),
+  ),
+  "Phase 11i implementation samples are not isolated in a lazy chunk",
 );
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
@@ -210,6 +224,10 @@ assert(
 assert(
   !entrySource.includes("export function VenueLoadInSlots"),
   "Phase 11h code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function IntakeTriageQueue"),
+  "Phase 11i code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;

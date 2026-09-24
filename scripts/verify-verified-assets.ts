@@ -53,6 +53,7 @@ import {
 import { geologyBlueprints, verifiedAssetsPhase11f } from "../src/data/verified-assets-phase11f";
 import { filmBlueprints, verifiedAssetsPhase11g } from "../src/data/verified-assets-phase11g";
 import { liveEventBlueprints, verifiedAssetsPhase11h } from "../src/data/verified-assets-phase11h";
+import { shelterBlueprints, verifiedAssetsPhase11i } from "../src/data/verified-assets-phase11i";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
@@ -68,7 +69,8 @@ const EXPECTED_CATEGORY_COUNT =
   Number(archaeologyBlueprints.length > 0) +
   Number(geologyBlueprints.length > 0) +
   Number(filmBlueprints.length > 0) +
-  Number(liveEventBlueprints.length > 0);
+  Number(liveEventBlueprints.length > 0) +
+  Number(shelterBlueprints.length > 0);
 const EXPECTED_VERIFIED_TOTAL =
   EXPECTED_CATEGORY_SIZE * 100 +
   libraryBlueprints.length +
@@ -78,7 +80,8 @@ const EXPECTED_VERIFIED_TOTAL =
   archaeologyBlueprints.length +
   geologyBlueprints.length +
   filmBlueprints.length +
-  liveEventBlueprints.length;
+  liveEventBlueprints.length +
+  shelterBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -161,6 +164,10 @@ assert(
   "Phase 11h live-event batch must contain ten complete designs",
 );
 assert(
+  shelterBlueprints.length === 10,
+  "Phase 11i emergency-shelter batch must contain ten complete designs",
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
@@ -178,7 +185,8 @@ assert(
     archaeologyBlueprints.length +
     geologyBlueprints.length +
     filmBlueprints.length +
-    liveEventBlueprints.length ===
+    liveEventBlueprints.length +
+    shelterBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -338,6 +346,10 @@ assert(verifiedAssetsPhase11g.length === filmBlueprints.length, "Phase 11g datas
 assert(
   verifiedAssetsPhase11h.length === liveEventBlueprints.length,
   "Phase 11h dataset is incomplete",
+);
+assert(
+  verifiedAssetsPhase11i.length === shelterBlueprints.length,
+  "Phase 11i dataset is incomplete",
 );
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
@@ -533,6 +545,14 @@ unique(
 unique(
   liveEventBlueprints.map((item) => item.behavior),
   "Phase 11h live-event behaviors",
+);
+unique(
+  shelterBlueprints.map((item) => item.job),
+  "Phase 11i emergency-shelter jobs",
+);
+unique(
+  shelterBlueprints.map((item) => item.behavior),
+  "Phase 11i emergency-shelter behaviors",
 );
 
 const contentTokens = (value: string) =>

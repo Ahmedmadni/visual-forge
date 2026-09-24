@@ -123,7 +123,8 @@ export type VerifiedCategorySlug =
   | "archaeology-field-operations"
   | "geology-field-operations"
   | "film-production-operations"
-  | "live-event-production-operations";
+  | "live-event-production-operations"
+  | "emergency-shelter-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 
