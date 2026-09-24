@@ -121,7 +121,8 @@ export type VerifiedCategorySlug =
   | "botanical-garden-operations"
   | "astronomy-observatory-operations"
   | "archaeology-field-operations"
-  | "geology-field-operations";
+  | "geology-field-operations"
+  | "film-production-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

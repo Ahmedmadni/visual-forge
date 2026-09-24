@@ -322,6 +322,51 @@ try {
   )
     throw new Error(`Geology mobile layout failed: ${JSON.stringify(geologyMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/slate-camera-report` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:film-production-operations:slate-camera-report"]'))`,
+    "film camera report preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:film-production-operations:slate-camera-report"]'))`,
+    "film camera report exact source",
+  );
+  const film = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:film-production-operations:slate-camera-report"]');
+    preview.querySelector('button[type="submit"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function SlateCameraReport'),
+      copied:clipboard.includes('export function SlateCameraReport')&&clipboard.includes('verified:film-production-operations:slate-camera-report')
+    };
+  })()`);
+  if (
+    !film.codeLoaded ||
+    !film.copied ||
+    !film.announcement?.includes("سُجلت 2 لقطات محليًا؛ الرقم التالي 2")
+  )
+    throw new Error(`Film interaction or copy failed: ${JSON.stringify(film)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const filmMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    filmMobile.scrollWidth > filmMobile.width ||
+    !filmMobile.targets.length ||
+    filmMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Film mobile layout failed: ${JSON.stringify(filmMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
@@ -336,6 +381,20 @@ try {
       "field-traverse-notebook",
       "map-unit-correlation-board",
     ].map((slug) => ({ slug, category: "geology-field-operations" }));
+    audits.push(
+      ...[
+        "scene-breakdown-board",
+        "call-sheet-assembler",
+        "shot-list-sequencer",
+        "continuity-take-log",
+        "slate-camera-report",
+        "location-readiness-check",
+        "talent-release-register",
+        "equipment-checkout-manifest",
+        "dailies-review-session",
+        "delivery-package-qc",
+      ].map((slug) => ({ slug, category: "film-production-operations" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -369,6 +428,8 @@ try {
       archaeologyMobile,
       geology,
       geologyMobile,
+      film,
+      filmMobile,
     }),
   );
 } finally {
