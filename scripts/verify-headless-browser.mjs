@@ -48,7 +48,22 @@ async function waitForDebugger() {
 function send(method, params = {}) {
   const id = ++nextId;
   socket.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error(`Chrome command timed out: ${method}`));
+    }, 10_000);
+    pending.set(id, {
+      resolve: (value) => {
+        clearTimeout(timeout);
+        resolve(value);
+      },
+      reject: (error) => {
+        clearTimeout(timeout);
+        reject(error);
+      },
+    });
+  });
 }
 
 async function evaluate(expression) {
@@ -86,10 +101,15 @@ try {
   );
   const target = await targetResponse.json();
   socket = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    socket.addEventListener("open", resolve, { once: true });
-    socket.addEventListener("error", reject, { once: true });
-  });
+  await Promise.race([
+    new Promise((resolve, reject) => {
+      socket.addEventListener("open", resolve, { once: true });
+      socket.addEventListener("error", reject, { once: true });
+    }),
+    delay(5_000).then(() => {
+      throw new Error("Chrome debugging WebSocket did not open");
+    }),
+  ]);
   socket.addEventListener("message", (event) => {
     const message = JSON.parse(String(event.data));
     if (!message.id) return;
@@ -129,13 +149,13 @@ try {
       stateChanged:body.includes('Urgent slot held · safety advice displayed'),
       codeLoaded:body.includes('export function DentalAppointmentTriage'),
       copied:clipboard.includes('export function DentalAppointmentTriage')&&clipboard.includes('verified:dental-practice-operations:dental-appointment-triage'),
-      total:body.toLowerCase().includes('1060 verified')||body.toLowerCase().includes('1,060 verified')
+      total:body.toLowerCase().includes('1070 verified')||body.toLowerCase().includes('1,070 verified')
     };
   })()`);
   assert(phase10.stateChanged, "Phase 10 interaction did not change its announced state");
   assert(phase10.codeLoaded, "Phase 10 implementation did not render");
   assert(phase10.copied, "Phase 10 copy control did not place its implementation on the clipboard");
-  assert(phase10.total, "The derived 1060 verified total is not visible");
+  assert(phase10.total, "The derived 1070 verified total is not visible");
 
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -343,11 +363,6 @@ try {
     JSON.stringify({ phase10, mobile, phase11, phase11Mobile, phase11b, phase11bMobile, icons }),
   );
 } finally {
-  try {
-    if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
-  } catch {
-    chrome.kill();
-  }
   if (chrome.exitCode === null) {
     const exited = new Promise((resolve) => chrome.once("exit", resolve));
     chrome.kill();

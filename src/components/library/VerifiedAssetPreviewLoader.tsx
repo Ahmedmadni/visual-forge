@@ -79,6 +79,11 @@ const Phase11fPreview = lazy(() =>
     default: module.Phase11fVerifiedAssetPreview,
   })),
 );
+const Phase11gPreview = lazy(() =>
+  import("./Phase11gVerifiedAssetPreview").then((module) => ({
+    default: module.Phase11gVerifiedAssetPreview,
+  })),
+);
 
 const phase2Categories = new Set<VerifiedCategorySlug>([
   "commerce-checkout",
@@ -217,6 +222,7 @@ export function VerifiedAssetPreviewLoader({
   const isPhase11d = category === "astronomy-observatory-operations";
   const isPhase11e = category === "archaeology-field-operations";
   const isPhase11f = category === "geology-field-operations";
+  const isPhase11g = category === "film-production-operations";
 
   return (
     <Suspense
@@ -228,7 +234,9 @@ export function VerifiedAssetPreviewLoader({
         />
       }
     >
-      {isPhase11f ? (
+      {isPhase11g ? (
+        <Phase11gPreview asset={asset} scale={scale} />
+      ) : isPhase11f ? (
         <Phase11fPreview asset={asset} scale={scale} />
       ) : isPhase11e ? (
         <Phase11ePreview asset={asset} scale={scale} />

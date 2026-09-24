@@ -746,6 +746,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Stratigraphy, structural measurements, core logging, assays and map-unit correlation",
   },
   {
+    id: "cat-film-production-operations",
+    slug: "film-production-operations",
+    name: "Film Production Operations",
+    icon: "Play",
+    blurb: "Scene breakdowns, call sheets, camera reports, continuity, dailies and delivery QC",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",
