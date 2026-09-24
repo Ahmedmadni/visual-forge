@@ -760,6 +760,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Load-ins, stage plots, credentials, riders, power, comms, settlement and strike",
   },
   {
+    id: "cat-emergency-shelter-operations",
+    slug: "emergency-shelter-operations",
+    name: "Emergency Shelter Operations",
+    icon: "HeartHandshake",
+    blurb: "Intake, accessible lodging, meals, medication custody, reunification and safe exits",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

@@ -437,6 +437,57 @@ try {
   )
     throw new Error(`Live-event mobile layout failed: ${JSON.stringify(liveEventMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/intake-triage-queue` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:emergency-shelter-operations:intake-triage-queue"]'))`,
+    "emergency-shelter intake preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:emergency-shelter-operations:intake-triage-queue"]'))`,
+    "emergency-shelter rendered component",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:emergency-shelter-operations:intake-triage-queue"]'))`,
+    "emergency-shelter exact source",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:emergency-shelter-operations:intake-triage-queue"]')&&document.querySelector('[data-code-loaded="verified:emergency-shelter-operations:intake-triage-queue"]'))`,
+    "stable emergency-shelter preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const shelter = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:emergency-shelter-operations:intake-triage-queue"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    preview.querySelector('button').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function IntakeTriageQueue'),
+      copied:clipboard.includes('export function IntakeTriageQueue')&&clipboard.includes('verified:emergency-shelter-operations:intake-triage-queue')
+    };
+  })()`);
+  if (!shelter.codeLoaded || !shelter.copied || !shelter.announcement?.includes("قُدمت أسرة النور"))
+    throw new Error(`Emergency-shelter interaction or copy failed: ${JSON.stringify(shelter)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const shelterMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    shelterMobile.scrollWidth > shelterMobile.width ||
+    !shelterMobile.targets.length ||
+    shelterMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Emergency-shelter mobile layout failed: ${JSON.stringify(shelterMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
@@ -479,6 +530,20 @@ try {
         "strike-asset-return",
       ].map((slug) => ({ slug, category: "live-event-production-operations" })),
     );
+    audits.push(
+      ...[
+        "intake-triage-queue",
+        "household-bed-assignment",
+        "accessible-accommodation-match",
+        "dormitory-quiet-hours-zoning",
+        "meal-service-allergen-board",
+        "medication-refrigeration-log",
+        "reunification-message-desk",
+        "pet-co-sheltering-roster",
+        "volunteer-shift-handoff",
+        "demobilization-exit-checklist",
+      ].map((slug) => ({ slug, category: "emergency-shelter-operations" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -516,6 +581,8 @@ try {
       filmMobile,
       liveEvent,
       liveEventMobile,
+      shelter,
+      shelterMobile,
     }),
   );
 } finally {
