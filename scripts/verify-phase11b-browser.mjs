@@ -7,7 +7,7 @@ const chromeBin = process.env.CHROME_BIN;
 if (!chromeBin) throw new Error("CHROME_BIN is required");
 const baseUrl = process.env.FABRIK_BASE_URL ?? "http://127.0.0.1:4173";
 const profile = await mkdtemp(join(tmpdir(), "fabrik-audio-"));
-const port = 9340;
+const port = Number(process.env.FABRIK_CDP_PORT ?? 9340);
 const chrome = spawn(
   chromeBin,
   [
@@ -27,7 +27,22 @@ const pending = new Map();
 function send(method, params = {}) {
   const id = ++serial;
   socket.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error(`Chrome command timed out: ${method}`));
+    }, 10_000);
+    pending.set(id, {
+      resolve: (value) => {
+        clearTimeout(timeout);
+        resolve(value);
+      },
+      reject: (error) => {
+        clearTimeout(timeout);
+        reject(error);
+      },
+    });
+  });
 }
 async function evaluate(expression) {
   const response = await send("Runtime.evaluate", {
@@ -67,10 +82,15 @@ try {
     await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })
   ).json();
   socket = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    socket.addEventListener("open", resolve, { once: true });
-    socket.addEventListener("error", reject, { once: true });
-  });
+  await Promise.race([
+    new Promise((resolve, reject) => {
+      socket.addEventListener("open", resolve, { once: true });
+      socket.addEventListener("error", reject, { once: true });
+    }),
+    delay(5_000).then(() => {
+      throw new Error("Chrome debugging WebSocket did not open");
+    }),
+  ]);
   socket.addEventListener("message", (event) => {
     const message = JSON.parse(String(event.data));
     const waiter = pending.get(message.id);
@@ -332,6 +352,11 @@ try {
     `Boolean(document.querySelector('[data-code-loaded="verified:film-production-operations:slate-camera-report"]'))`,
     "film camera report exact source",
   );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:film-production-operations:slate-camera-report"] button[type="submit"]'))`,
+    "interactive film camera report",
+  );
+  await delay(250);
   const film = await evaluate(`(async()=>{
     const preview=document.querySelector('[data-fabrik-preview="verified:film-production-operations:slate-camera-report"]');
     preview.querySelector('button[type="submit"]').click();
@@ -433,11 +458,6 @@ try {
     }),
   );
 } finally {
-  try {
-    if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
-  } catch {
-    chrome.kill();
-  }
   chrome.kill();
   await delay(500);
   await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
