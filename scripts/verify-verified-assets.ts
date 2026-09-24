@@ -64,6 +64,7 @@ import {
 } from "../src/data/verified-assets-phase11k";
 import { garmentBlueprints, verifiedAssetsPhase11l } from "../src/data/verified-assets-phase11l";
 import { publishingBlueprints, verifiedAssetsPhase11m } from "../src/data/verified-assets-phase11m";
+import { theatreBlueprints, verifiedAssetsPhase11o } from "../src/data/verified-assets-phase11o";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
@@ -84,7 +85,8 @@ const EXPECTED_CATEGORY_COUNT =
   Number(museumLogisticsBlueprints.length > 0) +
   Number(localizationBlueprints.length > 0) +
   Number(garmentBlueprints.length > 0) +
-  Number(publishingBlueprints.length > 0);
+  Number(publishingBlueprints.length > 0) +
+  Number(theatreBlueprints.length > 0);
 const EXPECTED_VERIFIED_TOTAL =
   EXPECTED_CATEGORY_SIZE * 100 +
   libraryBlueprints.length +
@@ -99,7 +101,8 @@ const EXPECTED_VERIFIED_TOTAL =
   museumLogisticsBlueprints.length +
   localizationBlueprints.length +
   garmentBlueprints.length +
-  publishingBlueprints.length;
+  publishingBlueprints.length +
+  theatreBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -202,6 +205,10 @@ assert(
   "Phase 11m publishing batch must contain ten complete designs",
 );
 assert(
+  theatreBlueprints.length === 10,
+  "Phase 11o live-theatre batch must contain ten complete designs",
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
@@ -224,7 +231,8 @@ assert(
     museumLogisticsBlueprints.length +
     localizationBlueprints.length +
     garmentBlueprints.length +
-    publishingBlueprints.length ===
+    publishingBlueprints.length +
+    theatreBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -404,6 +412,10 @@ assert(
 assert(
   verifiedAssetsPhase11m.length === publishingBlueprints.length,
   "Phase 11m dataset is incomplete",
+);
+assert(
+  verifiedAssetsPhase11o.length === theatreBlueprints.length,
+  "Phase 11o dataset is incomplete",
 );
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
@@ -639,6 +651,14 @@ unique(
 unique(
   publishingBlueprints.map((item) => item.behavior),
   "Phase 11m publishing behaviors",
+);
+unique(
+  theatreBlueprints.map((item) => item.job),
+  "Phase 11o live-theatre jobs",
+);
+unique(
+  theatreBlueprints.map((item) => item.behavior),
+  "Phase 11o live-theatre behaviors",
 );
 
 const contentTokens = (value: string) =>

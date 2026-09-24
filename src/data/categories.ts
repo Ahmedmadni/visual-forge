@@ -795,6 +795,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Manuscripts, pagination, prepress, press proofs, bindery and edition release",
   },
   {
+    id: "cat-live-theatre-operations",
+    slug: "live-theatre-operations",
+    name: "Live Theatre Operations",
+    icon: "Megaphone",
+    blurb: "Rehearsals, cues, scripts, props, costumes, flying, orchestras and front-of-house",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

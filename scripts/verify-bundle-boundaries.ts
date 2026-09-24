@@ -102,6 +102,14 @@ assert(
   statSync(join(assetDirectory, publishingManifest)).size < 80_000,
   "Phase 11m metadata chunk regressed",
 );
+const theatreManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11o-") && file.endsWith(".js"),
+);
+assert(theatreManifest, "Phase 11o metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, theatreManifest)).size < 80_000,
+  "Phase 11o metadata chunk regressed",
+);
 assert(localizationManifest, "Phase 11k metadata has no dedicated cacheable chunk");
 assert(
   statSync(join(assetDirectory, localizationManifest)).size < 80_000,
@@ -207,6 +215,12 @@ assert(
     (file) => file.startsWith("verified-implementations-phase11m-") && file.endsWith(".js"),
   ),
   "Phase 11m implementation samples are not isolated in a lazy chunk",
+);
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11o-") && file.endsWith(".js"),
+  ),
+  "Phase 11o implementation samples are not isolated in a lazy chunk",
 );
 const entrySource = readFileSync(entryPath, "utf8");
 assert(

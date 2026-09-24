@@ -128,7 +128,8 @@ export type VerifiedCategorySlug =
   | "museum-exhibition-logistics"
   | "translation-localization-operations"
   | "fashion-garment-production"
-  | "publishing-print-production";
+  | "publishing-print-production"
+  | "live-theatre-operations";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

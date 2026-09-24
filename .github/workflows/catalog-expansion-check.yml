@@ -30,6 +30,7 @@ on:
       - "docs/verified-assets-phase-11i.md"
       - "docs/verified-assets-phase-11j.md"
       - "docs/verified-assets-phase-11k.md"
+      - "docs/verified-assets-phase-11o.md"
       - "docs/verified-library-performance.md"
       - ".github/workflows/catalog-expansion-check.yml"
   workflow_dispatch:
@@ -148,6 +149,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/terminology-decision-ledger > /tmp/fabrik-phase11k.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/tech-pack-measurement-review > /tmp/fabrik-phase11l.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/manuscript-copyedit-query-board > /tmp/fabrik-phase11m.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/cue-stack-run-sheet > /tmp/fabrik-phase11o.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
@@ -161,7 +163,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1130"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1140"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -236,4 +238,7 @@ jobs:
           assert_dom /tmp/fabrik-phase11m.html 'data-verified-preview="verified:publishing-print-production:manuscript-copyedit-query-board"' "Registered Phase 11m preview did not hydrate"
           assert_dom /tmp/fabrik-phase11m.html 'data-code-loaded="verified:publishing-print-production:manuscript-copyedit-query-board"' "Lazy Phase 11m implementation did not load"
           assert_dom /tmp/fabrik-phase11m.html "Copy" "Phase 11m copy action is missing"
+          assert_dom /tmp/fabrik-phase11o.html 'data-verified-preview="verified:live-theatre-operations:cue-stack-run-sheet"' "Registered Phase 11o preview did not hydrate"
+          assert_dom /tmp/fabrik-phase11o.html 'data-code-loaded="verified:live-theatre-operations:cue-stack-run-sheet"' "Lazy Phase 11o implementation did not load"
+          assert_dom /tmp/fabrik-phase11o.html "Copy" "Phase 11o copy action is missing"
           assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"

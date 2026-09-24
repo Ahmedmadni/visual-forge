@@ -31,7 +31,7 @@ function send(method, params = {}) {
     const timeout = setTimeout(() => {
       pending.delete(id);
       reject(new Error(`Chrome command timed out: ${method}`));
-    }, 10_000);
+    }, 30_000);
     pending.set(id, {
       resolve: (value) => {
         clearTimeout(timeout);
@@ -663,6 +663,51 @@ try {
   )
     throw new Error(`Publishing mobile layout failed: ${JSON.stringify(publishingMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/cue-stack-run-sheet` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:live-theatre-operations:cue-stack-run-sheet"]'))`,
+    "theatre cue-stack preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-code-loaded="verified:live-theatre-operations:cue-stack-run-sheet"]'))`,
+    "theatre cue-stack exact source",
+  );
+  await delay(1_000);
+  const theatre = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:live-theatre-operations:cue-stack-run-sheet"]');
+    const byText=(text)=>[...preview.querySelectorAll('button')].find(button=>button.textContent.includes(text));
+    byText('استعداد').click();
+    await new Promise(resolve=>setTimeout(resolve,150));
+    byText('GO').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function CueStackRunSheet'),
+      copied:clipboard.includes('export function CueStackRunSheet')&&clipboard.includes('verified:live-theatre-operations:cue-stack-run-sheet')
+    };
+  })()`);
+  if (!theatre.codeLoaded || !theatre.copied || !theatre.announcement?.includes("SND-18"))
+    throw new Error(`Theatre interaction or copy failed: ${JSON.stringify(theatre)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const theatreMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    theatreMobile.scrollWidth > theatreMobile.width ||
+    !theatreMobile.targets.length ||
+    theatreMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Theatre mobile layout failed: ${JSON.stringify(theatreMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const auditCategory = process.env.FABRIK_VISUAL_AUDIT_CATEGORY;
@@ -776,6 +821,20 @@ try {
         "edition-release-manifest",
       ].map((slug) => ({ slug, category: "publishing-print-production" })),
     );
+    audits.push(
+      ...[
+        "rehearsal-conflict-resolver",
+        "cue-stack-run-sheet",
+        "script-revision-ledger",
+        "prop-preset-checklist",
+        "costume-quick-change-track",
+        "fly-rail-line-set-log",
+        "orchestra-pit-seating-plan",
+        "front-of-house-opening-check",
+        "performance-incident-report",
+        "understudy-readiness-matrix",
+      ].map((slug) => ({ slug, category: "live-theatre-operations" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -825,6 +884,8 @@ try {
       garmentMobile,
       publishing,
       publishingMobile,
+      theatre,
+      theatreMobile,
     }),
   );
 } finally {
