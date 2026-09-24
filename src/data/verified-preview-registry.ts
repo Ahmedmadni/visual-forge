@@ -12,6 +12,7 @@ import { observatoryBlueprints } from "./verified-assets-phase11d";
 import { archaeologyBlueprints } from "./verified-assets-phase11e";
 import { geologyBlueprints } from "./verified-assets-phase11f";
 import { filmBlueprints } from "./verified-assets-phase11g";
+import { liveEventBlueprints } from "./verified-assets-phase11h";
 import type { VerifiedCategorySlug, VerifiedPreviewKey } from "./types";
 
 const previewSlugsByCategory: Partial<Record<VerifiedCategorySlug, readonly string[]>> = {
@@ -444,6 +445,10 @@ export const VERIFIED_PREVIEW_REGISTRY = Object.fromEntries([
   ...filmBlueprints.map((item, variant) => [
     `verified:film-production-operations:${item.slug}`,
     { category: "film-production-operations" as VerifiedCategorySlug, variant },
+  ]),
+  ...liveEventBlueprints.map((item, variant) => [
+    `verified:live-event-production-operations:${item.slug}`,
+    { category: "live-event-production-operations" as VerifiedCategorySlug, variant },
   ]),
 ]) as Record<VerifiedPreviewKey, VerifiedPreviewRegistryEntry>;
 
