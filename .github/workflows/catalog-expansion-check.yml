@@ -146,6 +146,7 @@ jobs:
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/intake-triage-queue > /tmp/fabrik-phase11i.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/incoming-crate-acclimation > /tmp/fabrik-phase11j.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/terminology-decision-ledger > /tmp/fabrik-phase11k.html
+          "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/components/tech-pack-measurement-review > /tmp/fabrik-phase11l.html
           "$chrome_bin" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4173/icons > /tmp/fabrik-icons.html
 
           assert_dom() {
@@ -159,7 +160,7 @@ jobs:
             fi
           }
 
-          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1110"' "Derived verified total is missing from the home page"
+          assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="verified" data-catalog-count="1120"' "Derived verified total is missing from the home page"
           assert_dom /tmp/fabrik-home.html 'data-catalog-count-kind="concept" data-catalog-count="3000"' "Concept total is missing from the home page"
           assert_dom /tmp/fabrik-phase1.html 'data-code-loaded="verified:actions-buttons:async-submit-button"' "Lazy Phase 1 implementation did not load"
           assert_dom /tmp/fabrik-phase2.html 'data-code-loaded="verified:commerce-checkout:cart-item-manager"' "Lazy Phase 2 implementation did not load"
@@ -228,4 +229,7 @@ jobs:
           assert_dom /tmp/fabrik-phase11k.html 'data-verified-preview="verified:translation-localization-operations:terminology-decision-ledger"' "Registered Phase 11k preview did not hydrate"
           assert_dom /tmp/fabrik-phase11k.html 'data-code-loaded="verified:translation-localization-operations:terminology-decision-ledger"' "Lazy Phase 11k implementation did not load"
           assert_dom /tmp/fabrik-phase11k.html "Copy" "Phase 11k copy action is missing"
+          assert_dom /tmp/fabrik-phase11l.html 'data-verified-preview="verified:fashion-garment-production:tech-pack-measurement-review"' "Registered Phase 11l preview did not hydrate"
+          assert_dom /tmp/fabrik-phase11l.html 'data-code-loaded="verified:fashion-garment-production:tech-pack-measurement-review"' "Lazy Phase 11l implementation did not load"
+          assert_dom /tmp/fabrik-phase11l.html "Copy" "Phase 11l copy action is missing"
           assert_dom /tmp/fabrik-icons.html "size-12" "Expanded icon previews are missing"

@@ -781,6 +781,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Terminology, bilingual QA, subtitles, RTL review, transcreation and locale releases",
   },
   {
+    id: "cat-fashion-garment-production",
+    slug: "fashion-garment-production",
+    name: "Fashion & Garment Production",
+    icon: "Factory",
+    blurb: "Tech packs, fabric, cutting, sewing, fit, quality and shipment release",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

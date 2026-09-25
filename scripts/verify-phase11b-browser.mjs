@@ -590,6 +590,46 @@ try {
   )
     throw new Error(`Localization mobile layout failed: ${JSON.stringify(localizationMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/tech-pack-measurement-review` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:fashion-garment-production:tech-pack-measurement-review"]')&&document.querySelector('[data-code-loaded="verified:fashion-garment-production:tech-pack-measurement-review"]'))`,
+    "stable garment preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const garment = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:fashion-garment-production:tech-pack-measurement-review"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    const target=[...preview.querySelectorAll('button')].find(button=>button.textContent.includes('فتحة الكم'));
+    target?.click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    if(!preview.querySelector('output')?.textContent.includes('فتحة الكم')){
+      target?.click();
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {announcement:preview.querySelector('output')?.textContent,codeLoaded:document.body.innerText.includes('export function TechPackMeasurementReview'),copied:clipboard.includes('export function TechPackMeasurementReview')&&clipboard.includes('verified:fashion-garment-production:tech-pack-measurement-review')};
+  })()`);
+  if (!garment.codeLoaded || !garment.copied || !garment.announcement?.includes("فتحة الكم"))
+    throw new Error(`Garment interaction or copy failed: ${JSON.stringify(garment)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const garmentMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    garmentMobile.scrollWidth > garmentMobile.width ||
+    !garmentMobile.targets.length ||
+    garmentMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Garment mobile layout failed: ${JSON.stringify(garmentMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const auditCategory = process.env.FABRIK_VISUAL_AUDIT_CATEGORY;
@@ -675,6 +715,20 @@ try {
         "linguistic-signoff-dashboard",
       ].map((slug) => ({ slug, category: "translation-localization-operations" })),
     );
+    audits.push(
+      ...[
+        "tech-pack-measurement-review",
+        "fabric-roll-inspection-map",
+        "marker-nesting-yield-planner",
+        "cutting-bundle-tracker",
+        "sewing-line-balance-board",
+        "inline-quality-defect-map",
+        "trim-color-approval-desk",
+        "fit-session-comment-sheet",
+        "wash-test-shrinkage-log",
+        "shipment-aql-release",
+      ].map((slug) => ({ slug, category: "fashion-garment-production" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -720,6 +774,8 @@ try {
       museumMobile,
       localization,
       localizationMobile,
+      garment,
+      garmentMobile,
     }),
   );
 } finally {
