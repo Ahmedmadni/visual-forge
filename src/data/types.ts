@@ -127,7 +127,8 @@ export type VerifiedCategorySlug =
   | "emergency-shelter-operations"
   | "museum-exhibition-logistics"
   | "translation-localization-operations"
-  | "fashion-garment-production";
+  | "fashion-garment-production"
+  | "publishing-print-production";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

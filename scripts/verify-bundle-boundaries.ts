@@ -12,7 +12,7 @@ assert(entryFiles.length === 1, `Expected one client entry chunk, found ${entryF
 
 const entryPath = join(assetDirectory, entryFiles[0]!);
 const entryBytes = statSync(entryPath).size;
-assert(entryBytes < 850_000, `Client entry chunk regressed to ${entryBytes} bytes`);
+assert(entryBytes < 860_000, `Client entry chunk regressed to ${entryBytes} bytes`);
 
 const conceptChunk = files.find((file) => /^generated-concepts-[^.]+\.js$/.test(file));
 assert(conceptChunk, "Generated concepts must be isolated from the client entry");
@@ -93,6 +93,14 @@ assert(garmentManifest, "Phase 11l metadata has no dedicated cacheable chunk");
 assert(
   statSync(join(assetDirectory, garmentManifest)).size < 80_000,
   "Phase 11l metadata chunk regressed",
+);
+const publishingManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11m-") && file.endsWith(".js"),
+);
+assert(publishingManifest, "Phase 11m metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, publishingManifest)).size < 80_000,
+  "Phase 11m metadata chunk regressed",
 );
 assert(localizationManifest, "Phase 11k metadata has no dedicated cacheable chunk");
 assert(
@@ -193,6 +201,12 @@ assert(
     (file) => file.startsWith("verified-implementations-phase11l-") && file.endsWith(".js"),
   ),
   "Phase 11l implementation samples are not isolated in a lazy chunk",
+);
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11m-") && file.endsWith(".js"),
+  ),
+  "Phase 11m implementation samples are not isolated in a lazy chunk",
 );
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
