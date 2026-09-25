@@ -25,7 +25,7 @@ export function PaperStockPressSheet() {
             type="button"
             aria-pressed={selected === index}
             onClick={() => setSelected(index)}
-            className={`min-h-28 rounded-2xl border-2 p-4 text-right focus-visible:ring-4 focus-visible:ring-orange-400 ${selected === index ? "border-orange-900 bg-white shadow-lg" : "border-orange-200"}`}
+            className={`min-h-32 rounded-2xl border-2 p-4 text-right focus-visible:ring-4 focus-visible:ring-orange-400 ${selected === index ? "border-orange-900 bg-white shadow-lg" : "border-orange-200"}`}
           >
             <b>{item.name}</b>
             <span className="mt-2 block">
