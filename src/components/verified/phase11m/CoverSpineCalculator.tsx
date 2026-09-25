@@ -31,7 +31,7 @@ export function CoverSpineCalculator() {
           step="16"
           value={pages}
           onChange={(event) => setPages(Number(event.target.value))}
-          className="mt-3 h-11 w-full accent-black focus-visible:ring-4 focus-visible:ring-fuchsia-500"
+          className="mt-3 min-h-11 w-full accent-black focus-visible:ring-4 focus-visible:ring-fuchsia-500"
         />
       </label>
       <div className="mt-5 grid grid-cols-[1fr_auto_1fr] border-4 border-black bg-white text-center font-bold">
