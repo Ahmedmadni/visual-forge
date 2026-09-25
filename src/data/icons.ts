@@ -1160,7 +1160,7 @@ export const iconAssets: IconAsset[] = [
     animated: false,
     motion: "none",
     tags: ["utility"],
-  }
+  },
 ];
 
 export const iconFilters = [
