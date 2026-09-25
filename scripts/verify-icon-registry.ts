@@ -30,11 +30,11 @@ assert(registered.size > 0, "The static icon registry could not be read");
 const required = new Set(["Circle", "Component"]);
 for (const file of sourceFiles("src")) {
   const source = readFileSync(file, "utf8");
-  for (const match of source.matchAll(/\bicon:\s*"([A-Z][A-Za-z0-9]*)"/g)) required.add(match[1]!);
+  for (const match of source.matchAll(/\bicon:\s*"([A-Z][A-Za-z0-9]*)"/g)) if (match[1]) required.add(match[1]);
   for (const match of source.matchAll(/<Icon[\s\S]{0,240}?\bname="([A-Z][A-Za-z0-9]*)"/g))
-    required.add(match[1]!);
+    if (match[1]) required.add(match[1]);
   for (const expression of source.matchAll(/<Icon[\s\S]{0,240}?\bname=\{([^}]+)\}/g)) {
-    for (const match of expression[1]!.matchAll(/"([A-Z][A-Za-z0-9]*)"/g)) required.add(match[1]!);
+    for (const match of (expression[1] ?? "").matchAll(/"([A-Z][A-Za-z0-9]*)"/g)) if (match[1]) required.add(match[1]);
   }
 }
 
