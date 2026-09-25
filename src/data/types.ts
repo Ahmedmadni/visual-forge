@@ -124,7 +124,8 @@ export type VerifiedCategorySlug =
   | "geology-field-operations"
   | "film-production-operations"
   | "live-event-production-operations"
-  | "emergency-shelter-operations";
+  | "emergency-shelter-operations"
+  | "museum-exhibition-logistics";
 
 export type VerifiedPreviewKey = `verified:${VerifiedCategorySlug}:${string}`;
 

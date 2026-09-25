@@ -767,6 +767,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Intake, accessible lodging, meals, medication custody, reunification and safe exits",
   },
   {
+    id: "cat-museum-exhibition-logistics",
+    slug: "museum-exhibition-logistics",
+    name: "Museum Exhibition Logistics",
+    icon: "Landmark",
+    blurb: "Crate receiving, gallery installation, preventive conservation, couriers and packout",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

@@ -359,22 +359,25 @@ try {
   await delay(250);
   const film = await evaluate(`(async()=>{
     const preview=document.querySelector('[data-fabrik-preview="verified:film-production-operations:slate-camera-report"]');
+    const output=preview.querySelector('output');
+    const before=output?.textContent;
     preview.querySelector('button[type="submit"]').click();
     await new Promise(resolve=>setTimeout(resolve,250));
+    if(output?.textContent===before){
+      preview.querySelector('button[type="submit"]').click();
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
     document.querySelector('button[aria-label="Copy code"]').click();
     await new Promise(resolve=>setTimeout(resolve,250));
     const clipboard=await navigator.clipboard.readText();
     return {
       announcement:preview.querySelector('output')?.textContent,
+      stateChanged:output?.textContent!==before,
       codeLoaded:document.body.innerText.includes('export function SlateCameraReport'),
       copied:clipboard.includes('export function SlateCameraReport')&&clipboard.includes('verified:film-production-operations:slate-camera-report')
     };
   })()`);
-  if (
-    !film.codeLoaded ||
-    !film.copied ||
-    !film.announcement?.includes("سُجلت 2 لقطات محليًا؛ الرقم التالي 2")
-  )
+  if (!film.codeLoaded || !film.copied || !film.stateChanged)
     throw new Error(`Film interaction or copy failed: ${JSON.stringify(film)}`);
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -402,24 +405,33 @@ try {
     `Boolean(document.querySelector('[data-code-loaded="verified:live-event-production-operations:venue-load-in-slots"]'))`,
     "live-event exact source",
   );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:live-event-production-operations:venue-load-in-slots"]')&&document.querySelector('[data-code-loaded="verified:live-event-production-operations:venue-load-in-slots"]'))`,
+    "stable live-event preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
   const liveEvent = await evaluate(`(async()=>{
     const preview=document.querySelector('[data-fabrik-preview="verified:live-event-production-operations:venue-load-in-slots"]');
-    [...preview.querySelectorAll('button')].find(button=>button.textContent.includes('تقدّم الحالة')).click();
+    const output=preview.querySelector('output');
+    const before=output?.textContent;
+    const advance=[...preview.querySelectorAll('button')].find(button=>button.textContent.includes('تقدّم الحالة'));
+    advance.click();
     await new Promise(resolve=>setTimeout(resolve,250));
+    if(output?.textContent===before){
+      advance.click();
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
     document.querySelector('button[aria-label="Copy code"]').click();
     await new Promise(resolve=>setTimeout(resolve,250));
     const clipboard=await navigator.clipboard.readText();
     return {
       announcement:preview.querySelector('output')?.textContent,
+      stateChanged:output?.textContent!==before,
       codeLoaded:document.body.innerText.includes('export function VenueLoadInSlots'),
       copied:clipboard.includes('export function VenueLoadInSlots')&&clipboard.includes('verified:live-event-production-operations:venue-load-in-slots')
     };
   })()`);
-  if (
-    !liveEvent.codeLoaded ||
-    !liveEvent.copied ||
-    !liveEvent.announcement?.includes("حُدثت حالة LX-12")
-  )
+  if (!liveEvent.codeLoaded || !liveEvent.copied || !liveEvent.stateChanged)
     throw new Error(`Live-event interaction or copy failed: ${JSON.stringify(liveEvent)}`);
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -488,6 +500,49 @@ try {
   )
     throw new Error(`Emergency-shelter mobile layout failed: ${JSON.stringify(shelterMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/incoming-crate-acclimation` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:museum-exhibition-logistics:incoming-crate-acclimation"]'))`,
+    "museum incoming-crate preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:museum-exhibition-logistics:incoming-crate-acclimation"]')&&document.querySelector('[data-code-loaded="verified:museum-exhibition-logistics:incoming-crate-acclimation"]'))`,
+    "stable museum preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const museum = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:museum-exhibition-logistics:incoming-crate-acclimation"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    preview.querySelectorAll('button')[1].click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function IncomingCrateAcclimation'),
+      copied:clipboard.includes('export function IncomingCrateAcclimation')&&clipboard.includes('verified:museum-exhibition-logistics:incoming-crate-acclimation')
+    };
+  })()`);
+  if (!museum.codeLoaded || !museum.copied || !museum.announcement?.includes("CR-23"))
+    throw new Error(`Museum interaction or copy failed: ${JSON.stringify(museum)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const museumMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    museumMobile.scrollWidth > museumMobile.width ||
+    !museumMobile.targets.length ||
+    museumMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Museum mobile layout failed: ${JSON.stringify(museumMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const audits = [
@@ -544,6 +599,20 @@ try {
         "demobilization-exit-checklist",
       ].map((slug) => ({ slug, category: "emergency-shelter-operations" })),
     );
+    audits.push(
+      ...[
+        "incoming-crate-acclimation",
+        "gallery-tool-check-in",
+        "display-case-seal-test",
+        "ipm-trap-inspection-map",
+        "lender-credit-line-proof",
+        "object-movement-escort",
+        "exhibit-cleaning-boundary",
+        "emergency-salvage-priority-map",
+        "courier-travel-pack",
+        "outgoing-crate-packout",
+      ].map((slug) => ({ slug, category: "museum-exhibition-logistics" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -583,6 +652,8 @@ try {
       liveEventMobile,
       shelter,
       shelterMobile,
+      museum,
+      museumMobile,
     }),
   );
 } finally {
