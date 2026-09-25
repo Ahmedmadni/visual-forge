@@ -788,6 +788,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Tech packs, fabric, cutting, sewing, fit, quality and shipment release",
   },
   {
+    id: "cat-publishing-print-production",
+    slug: "publishing-print-production",
+    name: "Publishing & Print Production",
+    icon: "FileText",
+    blurb: "Manuscripts, pagination, prepress, press proofs, bindery and edition release",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

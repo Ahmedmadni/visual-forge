@@ -630,6 +630,39 @@ try {
   )
     throw new Error(`Garment mobile layout failed: ${JSON.stringify(garmentMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/manuscript-copyedit-query-board` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:publishing-print-production:manuscript-copyedit-query-board"]')&&document.querySelector('[data-code-loaded="verified:publishing-print-production:manuscript-copyedit-query-board"]'))`,
+    "stable publishing preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const publishing = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:publishing-print-production:manuscript-copyedit-query-board"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    const target=preview.querySelector('button');target?.click();await new Promise(resolve=>setTimeout(resolve,250));
+    if(!preview.querySelector('output')?.textContent.includes('1 من 3')){target?.click();await new Promise(resolve=>setTimeout(resolve,250));}
+    document.querySelector('button[aria-label="Copy code"]').click();await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();return {announcement:preview.querySelector('output')?.textContent,codeLoaded:document.body.innerText.includes('export function ManuscriptCopyeditQueryBoard'),copied:clipboard.includes('export function ManuscriptCopyeditQueryBoard')&&clipboard.includes('verified:publishing-print-production:manuscript-copyedit-query-board')};
+  })()`);
+  if (!publishing.codeLoaded || !publishing.copied || !publishing.announcement?.includes("1 من 3"))
+    throw new Error(`Publishing interaction or copy failed: ${JSON.stringify(publishing)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const publishingMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(control=>Math.round(control.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    publishingMobile.scrollWidth > publishingMobile.width ||
+    !publishingMobile.targets.length ||
+    publishingMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Publishing mobile layout failed: ${JSON.stringify(publishingMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const auditCategory = process.env.FABRIK_VISUAL_AUDIT_CATEGORY;
@@ -729,6 +762,20 @@ try {
         "shipment-aql-release",
       ].map((slug) => ({ slug, category: "fashion-garment-production" })),
     );
+    audits.push(
+      ...[
+        "manuscript-copyedit-query-board",
+        "book-pagination-proof",
+        "cover-spine-calculator",
+        "image-rights-caption-ledger",
+        "prepress-color-separation-check",
+        "print-signature-imposition-map",
+        "paper-stock-press-sheet",
+        "press-proof-approval",
+        "bindery-finishing-route",
+        "edition-release-manifest",
+      ].map((slug) => ({ slug, category: "publishing-print-production" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -776,6 +823,8 @@ try {
       localizationMobile,
       garment,
       garmentMobile,
+      publishing,
+      publishingMobile,
     }),
   );
 } finally {
