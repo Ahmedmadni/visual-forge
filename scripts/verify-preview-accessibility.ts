@@ -53,7 +53,8 @@ assert(
       verifiedAssetsPhase11h.length +
       verifiedAssetsPhase11i.length +
       verifiedAssetsPhase11j.length +
-      verifiedAssetsPhase11k.length,
+      verifiedAssetsPhase11k.length +
+      verifiedAssetsPhase11l.length,
   `Unexpected verified asset total: ${verified.length}`,
 );
 assert(verifiedAssets.length === 100, "Phase 1 must remain exactly 100 assets");
@@ -80,6 +81,7 @@ assert(
   verifiedAssetsPhase11k.length === 10,
   "Phase 11k localization batch must contain ten assets",
 );
+assert(verifiedAssetsPhase11l.length === 10, "Phase 11l garment batch must contain ten assets");
 
 const phaseChecks = [
   { assets: verifiedAssets, implementation: getPhase1Implementation, evidence: "phase-1-smoke" },
