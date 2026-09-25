@@ -258,7 +258,8 @@ assert(
       verifiedAssetsPhase11h.length +
       verifiedAssetsPhase11i.length +
       verifiedAssetsPhase11j.length +
-      verifiedAssetsPhase11k.length,
+      verifiedAssetsPhase11k.length +
+      verifiedAssetsPhase11l.length,
   `Unexpected compiled verified sample count: ${verified.length}`,
 );
 assert(
