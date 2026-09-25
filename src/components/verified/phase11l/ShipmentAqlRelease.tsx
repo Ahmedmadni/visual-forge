@@ -36,7 +36,7 @@ export function ShipmentAqlRelease() {
               type="checkbox"
               checked={passed[index]}
               onChange={() => toggle(index)}
-              className="size-6 accent-emerald-700"
+              className="size-6 accent-emerald-700 focus-visible:ring-4 focus-visible:ring-emerald-400"
             />
             {check}
           </label>
