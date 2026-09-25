@@ -375,7 +375,6 @@ const iconRegistry: Record<string, LucideIcon> = {
   Clock,
   MapPin,
   Anchor,
-
 };
 
 /** Renders only icons included in FABRIK's audited static registry. */
