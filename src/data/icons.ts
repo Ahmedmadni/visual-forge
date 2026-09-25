@@ -160,7 +160,7 @@ export const iconAssets: IconAsset[] = [
     animated: false,
     motion: "none",
     tags: ["system"],
-  },,
+  },
   {
     id: "ico-arrow-left",
     slug: "arrow-left",
