@@ -54,6 +54,10 @@ import { geologyBlueprints, verifiedAssetsPhase11f } from "../src/data/verified-
 import { filmBlueprints, verifiedAssetsPhase11g } from "../src/data/verified-assets-phase11g";
 import { liveEventBlueprints, verifiedAssetsPhase11h } from "../src/data/verified-assets-phase11h";
 import { shelterBlueprints, verifiedAssetsPhase11i } from "../src/data/verified-assets-phase11i";
+import {
+  museumLogisticsBlueprints,
+  verifiedAssetsPhase11j,
+} from "../src/data/verified-assets-phase11j";
 import { hasLazyVerifiedImplementation } from "../src/data/verified-implementation-registry";
 import { VERIFIED_PREVIEW_REGISTRY } from "../src/data/verified-preview-registry";
 import { isConceptAsset, isVerifiedAsset } from "../src/domain/catalog/verified";
@@ -70,7 +74,8 @@ const EXPECTED_CATEGORY_COUNT =
   Number(geologyBlueprints.length > 0) +
   Number(filmBlueprints.length > 0) +
   Number(liveEventBlueprints.length > 0) +
-  Number(shelterBlueprints.length > 0);
+  Number(shelterBlueprints.length > 0) +
+  Number(museumLogisticsBlueprints.length > 0);
 const EXPECTED_VERIFIED_TOTAL =
   EXPECTED_CATEGORY_SIZE * 100 +
   libraryBlueprints.length +
@@ -81,7 +86,8 @@ const EXPECTED_VERIFIED_TOTAL =
   geologyBlueprints.length +
   filmBlueprints.length +
   liveEventBlueprints.length +
-  shelterBlueprints.length;
+  shelterBlueprints.length +
+  museumLogisticsBlueprints.length;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -168,6 +174,10 @@ assert(
   "Phase 11i emergency-shelter batch must contain ten complete designs",
 );
 assert(
+  museumLogisticsBlueprints.length === 10,
+  "Phase 11j museum-logistics batch must contain ten complete designs",
+);
+assert(
   verifiedAssetBlueprints.length +
     verifiedAssetBlueprintsPhase2.length +
     verifiedAssetBlueprintsPhase3.length +
@@ -186,7 +196,8 @@ assert(
     geologyBlueprints.length +
     filmBlueprints.length +
     liveEventBlueprints.length +
-    shelterBlueprints.length ===
+    shelterBlueprints.length +
+    museumLogisticsBlueprints.length ===
     EXPECTED_VERIFIED_TOTAL,
   "The deterministic intake manifests and loaded verified dataset must have the same size",
 );
@@ -350,6 +361,10 @@ assert(
 assert(
   verifiedAssetsPhase11i.length === shelterBlueprints.length,
   "Phase 11i dataset is incomplete",
+);
+assert(
+  verifiedAssetsPhase11j.length === museumLogisticsBlueprints.length,
+  "Phase 11j dataset is incomplete",
 );
 assert(
   verifiedAssetsPhase4.every((asset) => asset.origin === "fabrik-original"),
@@ -553,6 +568,14 @@ unique(
 unique(
   shelterBlueprints.map((item) => item.behavior),
   "Phase 11i emergency-shelter behaviors",
+);
+unique(
+  museumLogisticsBlueprints.map((item) => item.job),
+  "Phase 11j museum-logistics jobs",
+);
+unique(
+  museumLogisticsBlueprints.map((item) => item.behavior),
+  "Phase 11j museum-logistics behaviors",
 );
 
 const contentTokens = (value: string) =>
