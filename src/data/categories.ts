@@ -774,6 +774,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Crate receiving, gallery installation, preventive conservation, couriers and packout",
   },
   {
+    id: "cat-translation-localization-operations",
+    slug: "translation-localization-operations",
+    name: "Translation & Localization Operations",
+    icon: "Languages",
+    blurb: "Terminology, bilingual QA, subtitles, RTL review, transcreation and locale releases",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

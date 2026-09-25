@@ -83,6 +83,14 @@ assert(
   statSync(join(assetDirectory, museumManifest)).size < 80_000,
   "Phase 11j metadata chunk regressed",
 );
+const localizationManifest = files.find(
+  (file) => file.startsWith("verified-manifest-phase11k-") && file.endsWith(".js"),
+);
+assert(localizationManifest, "Phase 11k metadata has no dedicated cacheable chunk");
+assert(
+  statSync(join(assetDirectory, localizationManifest)).size < 80_000,
+  "Phase 11k metadata chunk regressed",
+);
 assert(shelterManifest, "Phase 11i metadata has no dedicated cacheable chunk");
 assert(
   statSync(join(assetDirectory, shelterManifest)).size < 80_000,
@@ -166,6 +174,12 @@ assert(
   ),
   "Phase 11j implementation samples are not isolated in a lazy chunk",
 );
+assert(
+  files.some(
+    (file) => file.startsWith("verified-implementations-phase11k-") && file.endsWith(".js"),
+  ),
+  "Phase 11k implementation samples are not isolated in a lazy chunk",
+);
 const entrySource = readFileSync(entryPath, "utf8");
 assert(
   !entrySource.includes("export function AsyncSubmitButton"),
@@ -246,6 +260,10 @@ assert(
 assert(
   !entrySource.includes("export function IncomingCrateAcclimation"),
   "Phase 11j code leaked into the client entry chunk",
+);
+assert(
+  !entrySource.includes("export function TerminologyDecisionLedger"),
+  "Phase 11k code leaked into the client entry chunk",
 );
 
 const phase3Baseline = 1_331_440;

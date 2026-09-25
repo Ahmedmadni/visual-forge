@@ -543,8 +543,56 @@ try {
   )
     throw new Error(`Museum mobile layout failed: ${JSON.stringify(museumMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/terminology-decision-ledger` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-verified-preview="verified:translation-localization-operations:terminology-decision-ledger"]'))`,
+    "localization terminology preview",
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:translation-localization-operations:terminology-decision-ledger"]')&&document.querySelector('[data-code-loaded="verified:translation-localization-operations:terminology-decision-ledger"]'))`,
+    "stable localization preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const localization = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:translation-localization-operations:terminology-decision-ledger"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    preview.querySelectorAll('button')[1].click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();
+    await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();
+    return {
+      announcement:preview.querySelector('output')?.textContent,
+      codeLoaded:document.body.innerText.includes('export function TerminologyDecisionLedger'),
+      copied:clipboard.includes('export function TerminologyDecisionLedger')&&clipboard.includes('verified:translation-localization-operations:terminology-decision-ledger')
+    };
+  })()`);
+  if (
+    !localization.codeLoaded ||
+    !localization.copied ||
+    !localization.announcement?.includes("حيّز العمل")
+  )
+    throw new Error(`Localization interaction or copy failed: ${JSON.stringify(localization)}`);
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const localizationMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(button=>Math.round(button.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    localizationMobile.scrollWidth > localizationMobile.width ||
+    !localizationMobile.targets.length ||
+    localizationMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(`Localization mobile layout failed: ${JSON.stringify(localizationMobile)}`);
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
+    const auditCategory = process.env.FABRIK_VISUAL_AUDIT_CATEGORY;
     const audits = [
       "stratigraphic-section-logger",
       "rock-sample-custody",
@@ -613,6 +661,20 @@ try {
         "outgoing-crate-packout",
       ].map((slug) => ({ slug, category: "museum-exhibition-logistics" })),
     );
+    audits.push(
+      ...[
+        "terminology-decision-ledger",
+        "bilingual-segment-qa",
+        "subtitle-spotting-sheet",
+        "rtl-layout-review",
+        "voiceover-casting-grid",
+        "transcreation-approval-room",
+        "website-locale-release",
+        "certified-translation-packet",
+        "localization-bug-triage",
+        "linguistic-signoff-dashboard",
+      ].map((slug) => ({ slug, category: "translation-localization-operations" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -620,7 +682,9 @@ try {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    for (const { slug, category } of audits) {
+    for (const { slug, category } of audits.filter(
+      (audit) => !auditCategory || audit.category === auditCategory,
+    )) {
       await send("Page.navigate", { url: `${baseUrl}/components/${slug}` });
       await waitFor(
         `Boolean(document.querySelector('[data-verified-preview="verified:${category}:${slug}"]'))`,
@@ -654,6 +718,8 @@ try {
       shelterMobile,
       museum,
       museumMobile,
+      localization,
+      localizationMobile,
     }),
   );
 } finally {
