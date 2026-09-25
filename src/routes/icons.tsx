@@ -24,6 +24,8 @@ export const Route = createFileRoute("/icons")({
         property: "og:description",
         content: "Static and animated icon records with copyable JSX names.",
       },
+       { property: "og:type", content: "website" },
+       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Icons,
