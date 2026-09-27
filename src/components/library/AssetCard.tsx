@@ -97,9 +97,18 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
             {isConcept ? t("asset.concept") : isVerified ? t("asset.verified") : t("asset.curated")}
           </span>
 
-          <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              void copyPrompt();
+            }}
+            title={t("asset.copyPrompt")}
+            className="focus-ring rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+          >
             {hasVerifiedCode ? t("asset.codeAvailable") : t("asset.promptOnly")}
-          </span>
+          </button>
 
           {asset.animated && (
             <span className="ms-auto flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
