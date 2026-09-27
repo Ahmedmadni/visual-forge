@@ -286,7 +286,31 @@ export interface AnimationAsset {
     | "shimmer-sweep"
     | "floating-motion"
     | "scroll-reveal"
-    | "text-gradient-flow";
+    | "text-gradient-flow"
+    | "tilt-card"
+    | "glow-border"
+    | "lift-shadow"
+    | "press-scale"
+    | "shake-feedback"
+    | "burst-confetti"
+    | "scale-in"
+    | "slide-in-side"
+    | "flip-in"
+    | "parallax-drift"
+    | "stagger-grid"
+    | "progress-bar"
+    | "dot-pulse"
+    | "spinner-dash"
+    | "wave-bars"
+    | "typewriter"
+    | "letter-cascade"
+    | "word-slide"
+    | "gradient-pan"
+    | "pulse-glow"
+    | "grid-drift"
+    | "wipe-slide"
+    | "fade-zoom"
+    | "curtain-reveal";
   frameworks: Framework[];
 }
 
