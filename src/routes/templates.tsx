@@ -142,15 +142,36 @@ function Templates() {
               key={template.id}
               className="flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-all hover:border-border-strong hover:shadow-lift"
             >
-              <div className="border-b border-border">
-                <TemplatePreview templateId={template.id} />
-              </div>
+              {parts[0] ? (
+                <Link
+                  to="/components/$slug"
+                  params={{ slug: parts[0]!.slug }}
+                  className="focus-ring block border-b border-border"
+                  aria-label={template.name}
+                >
+                  <TemplatePreview templateId={template.id} />
+                </Link>
+              ) : (
+                <div className="border-b border-border">
+                  <TemplatePreview templateId={template.id} />
+                </div>
+              )}
 
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-display text-[16px] font-semibold tracking-tight">
-                    {template.name}
-                  </h2>
+                  {parts[0] ? (
+                    <Link
+                      to="/components/$slug"
+                      params={{ slug: parts[0]!.slug }}
+                      className="font-display text-[16px] font-semibold tracking-tight hover:text-primary"
+                    >
+                      {template.name}
+                    </Link>
+                  ) : (
+                    <h2 className="font-display text-[16px] font-semibold tracking-tight">
+                      {template.name}
+                    </h2>
+                  )}
                   <span className="label-mono">{template.tone}</span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-muted-foreground">
