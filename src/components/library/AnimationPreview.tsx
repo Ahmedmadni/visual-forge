@@ -20,6 +20,30 @@ export function AnimationPreview({
       {kind === "floating-motion" && <FloatingMotion />}
       {kind === "scroll-reveal" && <ScrollReveal />}
       {kind === "text-gradient-flow" && <TextGradientFlow />}
+      {kind === "tilt-card" && <TiltCard />}
+      {kind === "glow-border" && <GlowBorder />}
+      {kind === "lift-shadow" && <LiftShadow />}
+      {kind === "press-scale" && <PressScale />}
+      {kind === "shake-feedback" && <ShakeFeedback />}
+      {kind === "burst-confetti" && <BurstConfetti />}
+      {kind === "scale-in" && <ScaleIn />}
+      {kind === "slide-in-side" && <SlideInSide />}
+      {kind === "flip-in" && <FlipIn />}
+      {kind === "parallax-drift" && <ParallaxDrift />}
+      {kind === "stagger-grid" && <StaggerGrid />}
+      {kind === "progress-bar" && <ProgressBar />}
+      {kind === "dot-pulse" && <DotPulse />}
+      {kind === "spinner-dash" && <SpinnerDash />}
+      {kind === "wave-bars" && <WaveBars />}
+      {kind === "typewriter" && <Typewriter />}
+      {kind === "letter-cascade" && <LetterCascade />}
+      {kind === "word-slide" && <WordSlide />}
+      {kind === "gradient-pan" && <GradientPan />}
+      {kind === "pulse-glow" && <PulseGlow />}
+      {kind === "grid-drift" && <GridDrift />}
+      {kind === "wipe-slide" && <WipeSlide />}
+      {kind === "fade-zoom" && <FadeZoom />}
+      {kind === "curtain-reveal" && <CurtainReveal />}
     </div>
   );
 }
