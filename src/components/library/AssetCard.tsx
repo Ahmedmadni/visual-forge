@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import type { CuratedPreviewKind, LibraryAsset } from "@/data/types";
 import { PreviewRenderer } from "./PreviewRenderer";
 import { GeneratedCatalogPreview, isGeneratedCatalogAsset } from "./GeneratedCatalogPreview";
@@ -15,6 +16,23 @@ export function AssetCard({ asset, className }: { asset: LibraryAsset; className
   const isVerified = isVerifiedAsset(asset);
   const hasVerifiedCode =
     isVerified || (asset.code?.some((sample) => sample.framework !== "prompt") ?? false);
+
+  const copyPrompt = async () => {
+    const promptSample = asset.code?.find((sample) => sample.framework === "prompt");
+    const text =
+      promptSample?.code ??
+      `Build a production-ready ${asset.name} (${asset.type}) component.\n\nDescription: ${asset.description}\n\nRequirements: accessible, themeable with design tokens, responsive, and matching the FABRIK visual language.`;
+    if (typeof navigator === "undefined" || !navigator.clipboard) {
+      toast.error(t("asset.copyUnavailable"));
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(t("asset.promptCopied"));
+    } catch {
+      toast.error(t("asset.copyFailed"));
+    }
+  };
 
   return (
     <article
