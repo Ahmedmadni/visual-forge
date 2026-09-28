@@ -266,7 +266,7 @@ export interface VerifiedLibraryAsset extends LibraryAsset {
 }
 
 export type AnimationCategory =
-  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition" | "login";
+  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition" | "login" | "effect";
 
 export interface AnimationAsset {
   id: string;
@@ -318,7 +318,19 @@ export interface AnimationAsset {
     | "login-robot-peek"
     | "login-door-open"
     | "login-spotlight-stage"
-    | "login-paper-plane";
+    | "login-paper-plane"
+    | "cursor-spotlight"
+    | "liquid-sheen"
+    | "elastic-toggle"
+    | "success-ring"
+    | "mask-reveal"
+    | "split-reveal"
+    | "scroll-depth"
+    | "neon-trace"
+    | "glass-refraction"
+    | "particle-orbit"
+    | "aurora-orbit"
+    | "noise-pulse";
   frameworks: Framework[];
 }
 
