@@ -267,7 +267,15 @@ export interface VerifiedLibraryAsset extends LibraryAsset {
 }
 
 export type AnimationCategory =
-  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition" | "login";
+  | "hover"
+  | "click"
+  | "entrance"
+  | "scroll"
+  | "loading"
+  | "text"
+  | "background"
+  | "page-transition"
+  | "login";
 
 export interface AnimationAsset {
   id: string;
