@@ -52,6 +52,18 @@ export function AnimationPreview({
       {kind === "login-door-open" && <LoginDoorOpen />}
       {kind === "login-spotlight-stage" && <LoginSpotlightStage />}
       {kind === "login-paper-plane" && <LoginPaperPlane />}
+      {kind === "cursor-spotlight" && <CursorSpotlight />}
+      {kind === "liquid-sheen" && <LiquidSheen />}
+      {kind === "elastic-toggle" && <ElasticToggle />}
+      {kind === "success-ring" && <SuccessRing />}
+      {kind === "mask-reveal" && <MaskReveal />}
+      {kind === "split-reveal" && <SplitReveal />}
+      {kind === "scroll-depth" && <ScrollDepth />}
+      {kind === "neon-trace" && <NeonTrace />}
+      {kind === "glass-refraction" && <GlassRefraction />}
+      {kind === "particle-orbit" && <ParticleOrbit />}
+      {kind === "aurora-orbit" && <AuroraOrbit />}
+      {kind === "noise-pulse" && <NoisePulse />}
     </div>
   );
 }
@@ -734,6 +746,245 @@ function LoginPaperPlane() {
       <div className="absolute left-0 top-1/3" style={{ animation: "login-plane-loop 3800ms ease-in-out infinite" }}>
         <div className="h-0 w-0 border-y-4 border-l-8 border-y-transparent border-l-foreground/70" />
       </div>
+    </div>
+  );
+}
+
+
+function CursorSpotlight() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [point, setPoint] = useState({ x: 104, y: 48 });
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(event) => {
+        const rect = ref.current?.getBoundingClientRect();
+        if (!rect) return;
+        setPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+      }}
+      onPointerLeave={() => setPoint({ x: 104, y: 48 })}
+      className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-foreground text-background"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 transition-[background] duration-150"
+        style={{
+          background: `radial-gradient(72px circle at ${point.x}px ${point.y}px, color-mix(in oklch, var(--primary) 52%, transparent), transparent 72%)`,
+        }}
+      />
+      <div className="relative z-10 flex h-full items-end justify-between p-3">
+        <div>
+          <div className="font-display text-sm font-semibold">Spotlight</div>
+          <div className="font-mono text-[8px] opacity-60">MOVE POINTER</div>
+        </div>
+        <span className="size-2 rounded-full bg-primary" />
+      </div>
+    </div>
+  );
+}
+
+function LiquidSheen() {
+  return (
+    <button
+      type="button"
+      className="focus-ring relative overflow-hidden rounded-full bg-primary px-6 py-3 text-[13px] font-semibold text-primary-foreground shadow-sm"
+      style={{ animation: "effect-liquid-lift 1800ms cubic-bezier(.32,.72,0,1) infinite" }}
+    >
+      <span className="relative z-10">Launch project</span>
+      <span
+        className="pointer-events-none absolute -inset-y-4 -left-10 w-8 rotate-12 bg-white/50 blur-sm"
+        style={{ animation: "effect-sheen-pass 1800ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+    </button>
+  );
+}
+
+function ElasticToggle() {
+  const [enabled, setEnabled] = useState(true);
+  return (
+    <button
+      type="button"
+      aria-pressed={enabled}
+      onClick={() => setEnabled((value) => !value)}
+      className={cn(
+        "focus-ring relative h-9 w-16 rounded-full border transition-colors duration-300",
+        enabled ? "border-primary bg-primary/20" : "border-border bg-surface-muted",
+      )}
+    >
+      <span
+        className={cn(
+          "absolute top-1 size-7 rounded-full bg-primary shadow-sm transition-[left,transform] duration-500",
+          enabled ? "left-8" : "left-1",
+        )}
+        style={{ animation: "effect-elastic-thumb 1200ms cubic-bezier(.2,.9,.3,1.35) infinite" }}
+      />
+    </button>
+  );
+}
+
+function SuccessRing() {
+  return (
+    <div className="relative grid size-16 place-items-center">
+      <span
+        className="absolute inset-1 rounded-full border-2 border-primary"
+        style={{ animation: "effect-success-ring 1500ms ease-out infinite" }}
+      />
+      <span
+        className="grid size-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+        style={{ animation: "effect-success-pop 1500ms cubic-bezier(.2,.9,.3,1.2) infinite" }}
+      >
+        ✓
+      </span>
+    </div>
+  );
+}
+
+function MaskReveal() {
+  return (
+    <div className="relative h-24 w-44 overflow-hidden rounded-xl border border-border bg-surface-muted">
+      <div
+        className="grid h-full place-items-center bg-primary font-display text-sm font-semibold text-primary-foreground"
+        style={{ animation: "effect-mask-reveal 1800ms cubic-bezier(.32,.72,0,1) infinite alternate" }}
+      >
+        Reveal
+      </div>
+    </div>
+  );
+}
+
+function SplitReveal() {
+  return (
+    <div className="relative grid h-24 w-44 place-items-center overflow-hidden rounded-xl border border-border bg-primary/10">
+      <span className="font-display text-sm font-semibold text-primary">FABRIK Motion</span>
+      <span
+        className="absolute inset-y-0 left-0 w-1/2 bg-foreground"
+        style={{ animation: "effect-split-left 2200ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+      <span
+        className="absolute inset-y-0 right-0 w-1/2 bg-foreground"
+        style={{ animation: "effect-split-right 2200ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+    </div>
+  );
+}
+
+function ScrollDepth() {
+  const layers = [
+    { top: 8, left: 14, opacity: 0.2, delay: 0 },
+    { top: 24, left: 34, opacity: 0.45, delay: 160 },
+    { top: 42, left: 54, opacity: 0.8, delay: 320 },
+  ];
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-surface-muted">
+      {layers.map((layer, index) => (
+        <span
+          key={index}
+          className="absolute h-10 w-28 rounded-lg border border-primary/30 bg-primary shadow-sm"
+          style={{
+            top: layer.top,
+            left: layer.left,
+            opacity: layer.opacity,
+            animation: `effect-depth-drift 3200ms ease-in-out ${layer.delay}ms infinite alternate`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function NeonTrace() {
+  return (
+    <div className="relative h-24 w-44 overflow-hidden rounded-xl bg-foreground">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 176 96" aria-hidden="true">
+        <rect
+          x="3"
+          y="3"
+          width="170"
+          height="90"
+          rx="12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          pathLength="100"
+          className="text-primary"
+          strokeDasharray="22 78"
+          style={{ animation: "effect-neon-trace 2400ms linear infinite" }}
+        />
+      </svg>
+      <div className="grid h-full place-items-center font-mono text-[10px] text-background/70">NEON TRACE</div>
+    </div>
+  );
+}
+
+function GlassRefraction() {
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-surface-muted">
+      <div className="absolute left-5 top-4 h-3 w-24 rounded-full bg-primary/25" />
+      <div className="absolute left-9 top-10 h-3 w-32 rounded-full bg-foreground/15" />
+      <div className="absolute left-14 top-16 h-3 w-20 rounded-full bg-accent/35" />
+      <span
+        className="absolute -inset-y-3 left-8 w-20 rotate-6 rounded-xl border border-white/30 bg-white/15 shadow-lg backdrop-blur-[3px]"
+        style={{ animation: "effect-glass-slide 3600ms ease-in-out infinite alternate" }}
+      />
+    </div>
+  );
+}
+
+function ParticleOrbit() {
+  return (
+    <div className="relative grid size-24 place-items-center">
+      <span className="absolute size-9 rounded-full bg-primary/20 blur-md" />
+      <span className="relative size-6 rounded-full bg-primary shadow-sm" />
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="absolute size-2 rounded-full bg-foreground"
+          style={{
+            ["--orbit-radius" as string]: `${28 + i * 7}px`,
+            animation: `effect-particle-orbit ${2600 + i * 550}ms linear ${i * -500}ms infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function AuroraOrbit() {
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-foreground">
+      <span
+        className="absolute left-3 top-2 size-20 rounded-full bg-primary/50 blur-2xl"
+        style={{ animation: "effect-aurora-a 6200ms ease-in-out infinite alternate" }}
+      />
+      <span
+        className="absolute right-2 top-0 size-20 rounded-full bg-accent/45 blur-2xl"
+        style={{ animation: "effect-aurora-b 7200ms ease-in-out infinite alternate" }}
+      />
+      <span className="relative z-10 grid h-full place-items-center font-display text-sm font-semibold text-background">
+        Aurora
+      </span>
+    </div>
+  );
+}
+
+function NoisePulse() {
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-foreground">
+      <div className="grid h-full place-items-center font-mono text-[10px] tracking-[0.18em] text-background/70">
+        SIGNAL / 08
+      </div>
+      <span
+        className="pointer-events-none absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent 0 4px, color-mix(in oklch, var(--background) 24%, transparent) 4px 5px)",
+          animation: "effect-noise-pulse 2200ms steps(8) infinite",
+        }}
+      />
+      <span
+        className="pointer-events-none absolute inset-x-0 h-px bg-primary"
+        style={{ animation: "effect-scanline 2200ms linear infinite" }}
+      />
     </div>
   );
 }
