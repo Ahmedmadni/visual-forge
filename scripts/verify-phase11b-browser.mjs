@@ -663,6 +663,46 @@ try {
   )
     throw new Error(`Publishing mobile layout failed: ${JSON.stringify(publishingMobile)}`);
 
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Page.navigate", { url: `${baseUrl}/components/variety-trial-fieldbook` });
+  await waitFor(
+    `Boolean(document.querySelector('[data-fabrik-preview="verified:seed-breeding-production:variety-trial-fieldbook"]')&&document.querySelector('[data-code-loaded="verified:seed-breeding-production:variety-trial-fieldbook"]'))`,
+    "stable seed-production preview and source",
+  );
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  const seedProduction = await evaluate(`(async()=>{
+    const preview=document.querySelector('[data-fabrik-preview="verified:seed-breeding-production:variety-trial-fieldbook"]');
+    if(!preview)return {announcement:null,codeLoaded:false,copied:false};
+    preview.querySelectorAll('button')[1]?.click();await new Promise(resolve=>setTimeout(resolve,250));
+    document.querySelector('button[aria-label="Copy code"]').click();await new Promise(resolve=>setTimeout(resolve,250));
+    const clipboard=await navigator.clipboard.readText();return {announcement:preview.querySelector('output')?.textContent,codeLoaded:document.body.innerText.includes('export function VarietyTrialFieldbook'),copied:clipboard.includes('export function VarietyTrialFieldbook')&&clipboard.includes('verified:seed-breeding-production:variety-trial-fieldbook')};
+  })()`);
+  if (
+    !seedProduction.codeLoaded ||
+    !seedProduction.copied ||
+    !seedProduction.announcement?.includes("A2")
+  )
+    throw new Error(
+      `Seed-production interaction or copy failed: ${JSON.stringify(seedProduction)}`,
+    );
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const seedProductionMobile = await evaluate(
+    `(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('[data-fabrik-preview] button')].map(control=>Math.round(control.getBoundingClientRect().height))}))()`,
+  );
+  if (
+    seedProductionMobile.scrollWidth > seedProductionMobile.width ||
+    !seedProductionMobile.targets.length ||
+    seedProductionMobile.targets.some((height) => height < 44)
+  )
+    throw new Error(
+      `Seed-production mobile layout failed: ${JSON.stringify(seedProductionMobile)}`,
+    );
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const auditCategory = process.env.FABRIK_VISUAL_AUDIT_CATEGORY;
@@ -776,6 +816,20 @@ try {
         "edition-release-manifest",
       ].map((slug) => ({ slug, category: "publishing-print-production" })),
     );
+    audits.push(
+      ...[
+        "variety-trial-fieldbook",
+        "isolation-pollination-plan",
+        "germination-test-tray",
+        "seed-purity-workbench",
+        "breeder-generation-advance",
+        "seed-treatment-batch",
+        "conditioning-line-balance",
+        "certification-field-inspection",
+        "bag-label-reconciliation",
+        "genebank-accession-release",
+      ].map((slug) => ({ slug, category: "seed-breeding-production" })),
+    );
     await mkdir(auditDirectory, { recursive: true });
     await send("Emulation.setDeviceMetricsOverride", {
       width: 1280,
@@ -825,6 +879,8 @@ try {
       garmentMobile,
       publishing,
       publishingMobile,
+      seedProduction,
+      seedProductionMobile,
     }),
   );
 } finally {
