@@ -44,6 +44,14 @@ export function AnimationPreview({
       {kind === "wipe-slide" && <WipeSlide />}
       {kind === "fade-zoom" && <FadeZoom />}
       {kind === "curtain-reveal" && <CurtainReveal />}
+      {kind === "login-astronaut-pull" && <LoginAstronautPull />}
+      {kind === "login-moto-delivery" && <LoginMotoDelivery />}
+      {kind === "login-car-arrival" && <LoginCarArrival />}
+      {kind === "login-plane-banner" && <LoginPlaneBanner />}
+      {kind === "login-robot-peek" && <LoginRobotPeek />}
+      {kind === "login-door-open" && <LoginDoorOpen />}
+      {kind === "login-spotlight-stage" && <LoginSpotlightStage />}
+      {kind === "login-paper-plane" && <LoginPaperPlane />}
     </div>
   );
 }
