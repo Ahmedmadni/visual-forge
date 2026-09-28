@@ -795,6 +795,13 @@ const categoryDefinitions: Omit<Category, "count">[] = [
     blurb: "Manuscripts, pagination, prepress, press proofs, bindery and edition release",
   },
   {
+    id: "cat-seed-breeding-production",
+    slug: "seed-breeding-production",
+    name: "Seed Breeding & Production",
+    icon: "PackageCheck",
+    blurb: "Breeding trials, seed tests, certification, conditioning and accession release",
+  },
+  {
     id: "cat-buttons",
     slug: "buttons",
     name: "Buttons",

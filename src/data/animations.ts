@@ -402,7 +402,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-astronaut-pull",
     name: "Astronaut Field Pull",
     category: "login",
-    description: "A tiny astronaut drags the email field across the stage on a tether — cinematic login intro.",
+    description:
+      "A tiny astronaut drags the email field across the stage on a tether — cinematic login intro.",
     duration: "3600ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "character", "story"],
@@ -414,7 +415,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-moto-delivery",
     name: "Moto Field Delivery",
     category: "login",
-    description: "A motorcycle rides in carrying the password field, brakes, and parks it in place.",
+    description:
+      "A motorcycle rides in carrying the password field, brakes, and parks it in place.",
     duration: "3200ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "vehicle", "story"],
@@ -426,7 +428,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-car-arrival",
     name: "Car Card Arrival",
     category: "login",
-    description: "A car drives on stage with the login card riding on its roof, then settles with a bounce.",
+    description:
+      "A car drives on stage with the login card riding on its roof, then settles with a bounce.",
     duration: "3400ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "vehicle", "card"],
@@ -450,7 +453,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-robot-peek",
     name: "Robot Password Peek",
     category: "login",
-    description: "A small robot peeks over the password field and ducks away — playful privacy cue.",
+    description:
+      "A small robot peeks over the password field and ducks away — playful privacy cue.",
     duration: "3000ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "character", "password"],
