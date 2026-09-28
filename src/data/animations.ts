@@ -9,6 +9,7 @@ export const animationCategories: { value: AnimationCategory; label: string }[] 
   { value: "text", label: "Text" },
   { value: "background", label: "Background" },
   { value: "page-transition", label: "Page Transition" },
+  { value: "login", label: "Login Scenes" },
 ];
 
 export const animationAssets: AnimationAsset[] = [

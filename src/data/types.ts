@@ -266,7 +266,7 @@ export interface VerifiedLibraryAsset extends LibraryAsset {
 }
 
 export type AnimationCategory =
-  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition";
+  "hover" | "click" | "entrance" | "scroll" | "loading" | "text" | "background" | "page-transition" | "login";
 
 export interface AnimationAsset {
   id: string;
@@ -310,7 +310,15 @@ export interface AnimationAsset {
     | "grid-drift"
     | "wipe-slide"
     | "fade-zoom"
-    | "curtain-reveal";
+    | "curtain-reveal"
+    | "login-astronaut-pull"
+    | "login-moto-delivery"
+    | "login-car-arrival"
+    | "login-plane-banner"
+    | "login-robot-peek"
+    | "login-door-open"
+    | "login-spotlight-stage"
+    | "login-paper-plane";
   frameworks: Framework[];
 }
 
