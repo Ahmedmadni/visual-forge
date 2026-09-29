@@ -581,21 +581,30 @@ function CurtainReveal() {
   );
 }
 
-const loginField = "h-6 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[8px] leading-6 text-muted-foreground";
+const loginField = "h-6 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[8px] leading-6 text-muted-foreground shadow-sm";
 
 function LoginAstronautPull() {
   return (
-    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
+    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted">
+      <span className="absolute left-5 top-4 size-1 rounded-full bg-primary/70" />
+      <span className="absolute right-8 top-7 size-1 rounded-full bg-foreground/30" />
+      <span className="absolute right-16 top-3 size-0.5 rounded-full bg-foreground/40" />
+      <div className="absolute bottom-3 left-0 right-0 h-px bg-border-strong" />
       <div className="absolute bottom-3" style={{ animation: "login-field-drag 3600ms cubic-bezier(.32,.72,0,1) infinite" }}>
         <div className={loginField}>email</div>
       </div>
       <div className="absolute bottom-3" style={{ animation: "login-walk 3600ms cubic-bezier(.32,.72,0,1) infinite" }}>
-        <div style={{ animation: "login-bob 600ms ease-in-out infinite" }}>
-          <div className="ml-auto h-3 w-3 rounded-full border border-border bg-surface" />
-          <div className="h-4 w-4 rounded-md bg-primary" />
+        <div className="relative h-9 w-7 text-foreground" style={{ animation: "login-bob 600ms ease-in-out infinite" }}>
+          <svg viewBox="0 0 28 36" aria-hidden="true" className="h-full w-full overflow-visible">
+            <circle cx="14" cy="8" r="7" className="fill-surface stroke-current" strokeWidth="1.5" />
+            <path d="M9 7.5c2-2.5 8-2.5 10 0v3H9z" className="fill-primary/35 stroke-primary" strokeWidth="1" />
+            <rect x="8" y="15" width="12" height="12" rx="4" className="fill-primary stroke-primary" />
+            <rect x="10.5" y="17" width="7" height="4" rx="1" className="fill-primary-foreground/80" />
+            <path d="M8 18 3 23M20 18l5 5M11 27l-2 7M17 27l2 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <rect x="0.5" y="21" width="4" height="4" rx="1" className="fill-surface stroke-current" />
+          </svg>
         </div>
-        <div className="absolute -left-8 top-2 h-px w-8 origin-right rotate-6 bg-foreground/40" />
+        <div className="absolute -left-9 top-4 h-px w-10 origin-right rotate-6 bg-foreground/60" />
       </div>
     </div>
   );
@@ -603,20 +612,24 @@ function LoginAstronautPull() {
 
 function LoginMotoDelivery() {
   return (
-    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
+    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted">
+      <div className="absolute bottom-3 left-0 right-0 h-px bg-border-strong" />
       <div className="absolute bottom-3" style={{ animation: "login-moto-ride 3200ms cubic-bezier(.32,.72,0,1) infinite" }}>
-        <div className={cn(loginField, "absolute -top-7 left-4")}>password</div>
-        <div className="h-2 w-10 rounded-full bg-foreground/70" />
-        <div className="mt-0.5 flex justify-between px-0.5">
-          {[0, 1].map((i) => (
-            <span
-              key={i}
-              className="block h-3.5 w-3.5 rounded-full border-2 border-foreground/70 bg-surface"
-              style={{ animation: "login-wheel-spin 500ms linear infinite" }}
-            />
-          ))}
-        </div>
+        <div className={cn(loginField, "absolute -top-8 left-1 w-20")}>password</div>
+        <svg viewBox="0 0 72 36" aria-hidden="true" className="h-9 w-[72px] overflow-visible text-foreground">
+          <g style={{ transformOrigin: "17px 28px", animation: "login-wheel-spin 500ms linear infinite" }}>
+            <circle cx="17" cy="28" r="7" className="fill-surface stroke-current" strokeWidth="2.5" />
+            <path d="M17 22v12M11 28h12" stroke="currentColor" strokeWidth="1" />
+          </g>
+          <g style={{ transformOrigin: "56px 28px", animation: "login-wheel-spin 500ms linear infinite" }}>
+            <circle cx="56" cy="28" r="7" className="fill-surface stroke-current" strokeWidth="2.5" />
+            <path d="M56 22v12M50 28h12" stroke="currentColor" strokeWidth="1" />
+          </g>
+          <path d="M17 27h15l8-12h11l5 12M32 27l-8-13h13" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M43 14h11M52 12l5 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="34" cy="8" r="4" className="fill-primary stroke-current" strokeWidth="1" />
+          <path d="M33 12l7 8-9 1-7-7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </div>
     </div>
   );
@@ -624,24 +637,24 @@ function LoginMotoDelivery() {
 
 function LoginCarArrival() {
   return (
-    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
+    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted">
+      <div className="absolute bottom-3 left-0 right-0 h-px bg-border-strong" />
       <div className="absolute bottom-3" style={{ animation: "login-car-drive 3400ms cubic-bezier(.32,.72,0,1) infinite" }}>
-        <div className="absolute -top-9 left-1 rounded-md border border-border bg-surface p-1 shadow-sm">
+        <div className="absolute -top-11 left-3 rounded-md border border-border bg-surface p-1 shadow-sm">
           <div className="mb-1 h-1.5 w-10 rounded-full bg-foreground/15" />
           <div className="h-1.5 w-10 rounded-full bg-primary/40" />
         </div>
-        <div className="h-3 w-12 rounded-t-md bg-primary" />
-        <div className="h-2.5 w-16 rounded-md bg-primary/80" />
-        <div className="mt-0.5 flex justify-between px-1">
-          {[0, 1].map((i) => (
-            <span
-              key={i}
-              className="block h-3 w-3 rounded-full bg-foreground/70"
-              style={{ animation: "login-wheel-spin 600ms linear infinite" }}
-            />
+        <svg viewBox="0 0 76 31" aria-hidden="true" className="h-[31px] w-[76px] overflow-visible text-foreground">
+          <path d="M5 21l4-9c1-2 3-3 5-3h13l9-7h17c3 0 5 2 7 4l7 8 5 2v8H5z" className="fill-primary stroke-primary" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M33 9l6-5h12c2 0 4 1 5 3l2 2z" className="fill-surface-muted stroke-current" strokeWidth="1" />
+          <path d="M29 9h3M8 17h8M66 17h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          {[19, 58].map((x) => (
+            <g key={x} style={{ transformOrigin: `${x}px 24px`, animation: "login-wheel-spin 600ms linear infinite" }}>
+              <circle cx={x} cy="24" r="6" className="fill-foreground stroke-surface" strokeWidth="2" />
+              <path d={`M${x} 20v8M${x - 4} 24h8`} className="stroke-surface" strokeWidth="1" />
+            </g>
           ))}
-        </div>
+        </svg>
       </div>
     </div>
   );
@@ -649,14 +662,18 @@ function LoginCarArrival() {
 
 function LoginPlaneBanner() {
   return (
-    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted">
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-md border border-border bg-surface p-1.5">
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-1.5 w-14 rounded-full bg-foreground/15" />
       </div>
       <div className="absolute top-3" style={{ animation: "login-plane-fly 4200ms ease-in-out infinite" }}>
-        <div className="h-2 w-6 rounded-full bg-foreground/70" />
-        <div className="absolute -right-16 top-0 h-4 w-14 border border-primary/40 bg-primary/15 font-mono text-[6px] leading-4 text-primary" style={{ animation: "login-banner-wave 900ms ease-in-out infinite" }}>
+        <svg viewBox="0 0 43 21" aria-hidden="true" className="h-5 w-10 text-foreground">
+          <path d="M2 12 17 9 25 1l4 1-4 8 13 2c3 1 3 3 0 4l-13 1 4 3-4 1-8-4-15-1z" className="fill-primary stroke-current" strokeWidth="1" strokeLinejoin="round" />
+          <circle cx="20" cy="13" r="1" className="fill-primary-foreground" />
+        </svg>
+        <span className="absolute left-8 top-3 h-px w-4 bg-foreground/50" />
+        <div className="absolute left-12 top-1 h-4 w-16 border border-primary/40 bg-surface px-1 font-mono text-[6px] leading-4 text-primary shadow-sm" style={{ animation: "login-banner-wave 900ms ease-in-out infinite" }}>
           Welcome back
         </div>
       </div>
@@ -666,16 +683,18 @@ function LoginPlaneBanner() {
 
 function LoginRobotPeek() {
   return (
-    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface-muted">
       <div className={cn(loginField, "relative z-10 w-28")}>••••••••</div>
       <div className="absolute bottom-2 z-0" style={{ animation: "login-robot-peek 3000ms cubic-bezier(.32,.72,0,1) infinite" }}>
-        <div className="mx-auto h-4 w-6 rounded-t-md border border-border bg-foreground/10">
-          <div className="mt-1 flex justify-center gap-1.5">
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            <span className="h-1 w-1 rounded-full bg-primary" />
-          </div>
-        </div>
-        <div className="mx-auto h-1 w-8 rounded-full bg-foreground/20" />
+        <svg viewBox="0 0 48 42" aria-hidden="true" className="h-11 w-12 overflow-visible text-foreground">
+          <path d="M24 7V2M20 2h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <rect x="7" y="7" width="34" height="25" rx="7" className="fill-surface stroke-current" strokeWidth="2" />
+          <path d="M7 17H3v10h4M41 17h4v10h-4" className="fill-primary stroke-current" strokeWidth="2" />
+          <circle cx="17" cy="18" r="3" className="fill-primary" />
+          <circle cx="31" cy="18" r="3" className="fill-primary" />
+          <path d="M17 26c4 3 10 3 14 0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M14 32v7M34 32v7M9 39h10M29 39h10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
       </div>
     </div>
   );
@@ -683,17 +702,20 @@ function LoginRobotPeek() {
 
 function LoginDoorOpen() {
   return (
-    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface" style={{ perspective: "400px" }}>
+    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface-muted" style={{ perspective: "400px" }}>
       <div className="rounded-md border border-border bg-surface p-1.5 shadow-sm">
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-2 w-14 rounded-full bg-primary/50" />
       </div>
       <div
-        className="absolute inset-y-2 left-1/2 w-16 origin-left rounded-sm border border-foreground/20 bg-foreground/80"
+        className="absolute inset-y-2 left-1/2 w-16 origin-left border-2 border-foreground/30 bg-foreground/90 shadow-lg"
         style={{ animation: "login-door-open 2800ms cubic-bezier(.32,.72,0,1) infinite" }}
       >
-        <span className="absolute right-1 top-1/2 h-1.5 w-1.5 rounded-full bg-primary" />
+        <span className="absolute inset-2 border border-background/20" />
+        <span className="absolute inset-x-3 top-3 h-5 border border-background/20" />
+        <span className="absolute inset-x-3 bottom-3 h-7 border border-background/20" />
+        <span className="absolute right-1.5 top-1/2 size-1.5 rounded-full bg-primary" />
       </div>
     </div>
   );
@@ -702,6 +724,8 @@ function LoginDoorOpen() {
 function LoginSpotlightStage() {
   return (
     <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-foreground/90">
+      <span className="absolute left-2 top-1 z-10 size-2 rounded-full border border-background/50 bg-primary" />
+      <span className="absolute right-2 top-1 z-10 size-2 rounded-full border border-background/50 bg-primary" />
       {[-1, 1].map((side) => (
         <span
           key={side}
@@ -715,7 +739,8 @@ function LoginSpotlightStage() {
           }}
         />
       ))}
-      <div className="rounded-md border border-border bg-surface p-1.5 shadow-lg">
+      <div className="relative rounded-md border border-border bg-surface p-1.5 shadow-lg">
+        <div className="mx-auto mb-1.5 size-2 rounded-full bg-primary" />
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-2 w-14 rounded-full bg-primary/50" />
       </div>
@@ -725,14 +750,17 @@ function LoginSpotlightStage() {
 
 function LoginPaperPlane() {
   return (
-    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface-muted">
       <div className="rounded-md border border-border bg-surface p-1.5 shadow-sm" style={{ animation: "login-form-drop 3800ms ease-in-out infinite" }}>
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-2 w-14 rounded-full bg-primary/50" />
       </div>
       <div className="absolute left-0 top-1/3" style={{ animation: "login-plane-loop 3800ms ease-in-out infinite" }}>
-        <div className="h-0 w-0 border-y-4 border-l-8 border-y-transparent border-l-foreground/70" />
+        <svg viewBox="0 0 38 28" aria-hidden="true" className="h-7 w-10 text-foreground drop-shadow-sm">
+          <path d="M2 13 35 2 23 25l-7-8z" className="fill-surface stroke-current" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="m16 17 19-15-13 11 1 12" fill="none" className="stroke-primary" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
       </div>
     </div>
   );
