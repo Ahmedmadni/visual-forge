@@ -403,7 +403,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-astronaut-pull",
     name: "Astronaut Field Pull",
     category: "login",
-    description: "A tiny astronaut drags the email field across the stage on a tether — cinematic login intro.",
+    description:
+      "A tiny astronaut drags the email field across the stage on a tether — cinematic login intro.",
     duration: "3600ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "character", "story"],
@@ -415,7 +416,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-moto-delivery",
     name: "Moto Field Delivery",
     category: "login",
-    description: "A motorcycle rides in carrying the password field, brakes, and parks it in place.",
+    description:
+      "A motorcycle rides in carrying the password field, brakes, and parks it in place.",
     duration: "3200ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "vehicle", "story"],
@@ -427,7 +429,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-car-arrival",
     name: "Car Card Arrival",
     category: "login",
-    description: "A car drives on stage with the login card riding on its roof, then settles with a bounce.",
+    description:
+      "A car drives on stage with the login card riding on its roof, then settles with a bounce.",
     duration: "3400ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "vehicle", "card"],
@@ -451,7 +454,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "login-robot-peek",
     name: "Robot Password Peek",
     category: "login",
-    description: "A small robot peeks over the password field and ducks away — playful privacy cue.",
+    description:
+      "A small robot peeks over the password field and ducks away — playful privacy cue.",
     duration: "3000ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["login", "character", "password"],
@@ -499,7 +503,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "cursor-spotlight",
     name: "Cursor Spotlight",
     category: "hover",
-    description: "A soft radial light follows pointer movement across a dark card for premium interactive depth.",
+    description:
+      "A soft radial light follows pointer movement across a dark card for premium interactive depth.",
     duration: "interactive",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["hover", "cursor", "spotlight", "interactive"],
@@ -511,7 +516,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "liquid-sheen",
     name: "Liquid Sheen",
     category: "hover",
-    description: "A glossy liquid highlight travels across a button surface with a soft dimensional lift.",
+    description:
+      "A glossy liquid highlight travels across a button surface with a soft dimensional lift.",
     duration: "1800ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["hover", "sheen", "button", "premium"],
@@ -523,7 +529,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "elastic-toggle",
     name: "Elastic Toggle",
     category: "click",
-    description: "A springy toggle thumb overshoots and settles to make state changes feel tactile.",
+    description:
+      "A springy toggle thumb overshoots and settles to make state changes feel tactile.",
     duration: "1200ms",
     easing: "cubic-bezier(.2,.9,.3,1.35)",
     tags: ["click", "toggle", "spring", "micro-interaction"],
@@ -535,7 +542,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "success-ring",
     name: "Success Ring",
     category: "click",
-    description: "A confirmation check appears while a circular success ring expands and fades outward.",
+    description:
+      "A confirmation check appears while a circular success ring expands and fades outward.",
     duration: "1500ms",
     easing: "ease-out",
     tags: ["click", "success", "feedback", "ring"],
@@ -547,7 +555,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "mask-reveal",
     name: "Mask Reveal",
     category: "entrance",
-    description: "Content is revealed through an animated clipping mask that opens from a precise focal point.",
+    description:
+      "Content is revealed through an animated clipping mask that opens from a precise focal point.",
     duration: "1800ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["entrance", "mask", "reveal", "cinematic"],
@@ -559,7 +568,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "split-reveal",
     name: "Split Reveal",
     category: "entrance",
-    description: "Two opposing panels pull apart to reveal content underneath like a cinematic title sequence.",
+    description:
+      "Two opposing panels pull apart to reveal content underneath like a cinematic title sequence.",
     duration: "2200ms",
     easing: "cubic-bezier(.32,.72,0,1)",
     tags: ["entrance", "split", "cinematic", "reveal"],
@@ -571,7 +581,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "scroll-depth",
     name: "Scroll Depth Stack",
     category: "scroll",
-    description: "Layered cards drift at different speeds to simulate depth and camera-like parallax.",
+    description:
+      "Layered cards drift at different speeds to simulate depth and camera-like parallax.",
     duration: "3200ms",
     easing: "ease-in-out",
     tags: ["scroll", "parallax", "depth", "layers"],
@@ -583,7 +594,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "neon-trace",
     name: "Neon Trace",
     category: "effect",
-    description: "A bright tracing line races around a card perimeter and leaves a soft luminous tail.",
+    description:
+      "A bright tracing line races around a card perimeter and leaves a soft luminous tail.",
     duration: "2400ms",
     easing: "linear",
     tags: ["effect", "neon", "border", "trace"],
@@ -595,7 +607,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "glass-refraction",
     name: "Glass Refraction",
     category: "effect",
-    description: "A translucent glass slab shifts over layered content to create an animated refraction illusion.",
+    description:
+      "A translucent glass slab shifts over layered content to create an animated refraction illusion.",
     duration: "3600ms",
     easing: "ease-in-out",
     tags: ["effect", "glass", "refraction", "premium"],
@@ -607,7 +620,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "particle-orbit",
     name: "Particle Orbit",
     category: "effect",
-    description: "Small particles orbit a focal core on staggered elliptical paths for energetic ambience.",
+    description:
+      "Small particles orbit a focal core on staggered elliptical paths for energetic ambience.",
     duration: "3600ms",
     easing: "linear",
     tags: ["effect", "particles", "orbit", "ambient"],
@@ -619,7 +633,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "aurora-orbit",
     name: "Aurora Orbit",
     category: "background",
-    description: "Blurred luminous blobs orbit slowly to form a restrained aurora-style ambient background.",
+    description:
+      "Blurred luminous blobs orbit slowly to form a restrained aurora-style ambient background.",
     duration: "6200ms",
     easing: "ease-in-out",
     tags: ["background", "aurora", "ambient", "gradient"],
@@ -631,7 +646,8 @@ export const animationAssets: AnimationAsset[] = [
     slug: "noise-pulse",
     name: "Noise Pulse",
     category: "effect",
-    description: "A subtle animated scanline and grain pulse gives technical surfaces a living digital texture.",
+    description:
+      "A subtle animated scanline and grain pulse gives technical surfaces a living digital texture.",
     duration: "2200ms",
     easing: "steps(8)",
     tags: ["effect", "noise", "scanline", "digital"],
