@@ -339,7 +339,15 @@ export interface AnimationAsset {
     | "glass-refraction"
     | "particle-orbit"
     | "aurora-orbit"
-    | "noise-pulse";
+    | "noise-pulse"
+    | "card-3d-orbit"
+    | "blob-morph"
+    | "text-scan-reveal"
+    | "glitch-slice"
+    | "page-depth-push"
+    | "portal-loader"
+    | "cursor-trail"
+    | "kinetic-lines";
   frameworks: Framework[];
 }
 
