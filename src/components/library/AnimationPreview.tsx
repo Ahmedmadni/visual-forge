@@ -342,7 +342,9 @@ function SlideInSide() {
         <div
           key={i}
           className="flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2"
-          style={{ animation: `slide-in-side 1600ms cubic-bezier(.32,.72,0,1) ${i * 180}ms infinite alternate` }}
+          style={{
+            animation: `slide-in-side 1600ms cubic-bezier(.32,.72,0,1) ${i * 180}ms infinite alternate`,
+          }}
         >
           <span className="size-2 rounded-full bg-primary" />
           <span className={cn(bar, "flex-1")} />
@@ -368,15 +370,24 @@ function ParallaxDrift() {
     <div className="relative h-24 w-40 overflow-hidden rounded-lg border border-border bg-surface-muted">
       <span
         className="absolute inset-x-6 top-8 h-10 rounded-full bg-primary/15"
-        style={{ ["--py" as string]: "-6px", animation: "parallax-layers 3000ms ease-in-out infinite" }}
+        style={{
+          ["--py" as string]: "-6px",
+          animation: "parallax-layers 3000ms ease-in-out infinite",
+        }}
       />
       <span
         className="absolute inset-x-12 top-12 h-8 rounded-full bg-primary/35"
-        style={{ ["--py" as string]: "-14px", animation: "parallax-layers 3000ms ease-in-out infinite" }}
+        style={{
+          ["--py" as string]: "-14px",
+          animation: "parallax-layers 3000ms ease-in-out infinite",
+        }}
       />
       <span
         className="absolute inset-x-20 top-16 h-6 rounded-full bg-primary"
-        style={{ ["--py" as string]: "-24px", animation: "parallax-layers 3000ms ease-in-out infinite" }}
+        style={{
+          ["--py" as string]: "-24px",
+          animation: "parallax-layers 3000ms ease-in-out infinite",
+        }}
       />
     </div>
   );
@@ -389,7 +400,9 @@ function StaggerGrid() {
         <span
           key={i}
           className="aspect-square rounded bg-primary/70"
-          style={{ animation: `scale-in 2000ms cubic-bezier(.32,.72,0,1) ${i * 110}ms infinite alternate` }}
+          style={{
+            animation: `scale-in 2000ms cubic-bezier(.32,.72,0,1) ${i * 110}ms infinite alternate`,
+          }}
         />
       ))}
     </div>
@@ -483,7 +496,9 @@ function LetterCascade() {
         <span
           key={i}
           className="inline-block"
-          style={{ animation: `letter-cascade 1800ms cubic-bezier(.32,.72,0,1) ${i * 70}ms infinite alternate` }}
+          style={{
+            animation: `letter-cascade 1800ms cubic-bezier(.32,.72,0,1) ${i * 70}ms infinite alternate`,
+          }}
         >
           {ch}
         </span>
@@ -517,8 +532,7 @@ function GradientPan() {
     <div
       className="h-20 w-44 rounded-lg"
       style={{
-        backgroundImage:
-          "linear-gradient(120deg, var(--primary), var(--accent), var(--primary))",
+        backgroundImage: "linear-gradient(120deg, var(--primary), var(--accent), var(--primary))",
         backgroundSize: "220% 220%",
         animation: "gradient-pan 4200ms ease-in-out infinite",
       }}
@@ -593,16 +607,23 @@ function CurtainReveal() {
   );
 }
 
-const loginField = "h-6 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[8px] leading-6 text-muted-foreground";
+const loginField =
+  "h-6 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[8px] leading-6 text-muted-foreground";
 
 function LoginAstronautPull() {
   return (
     <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
       <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
-      <div className="absolute bottom-3" style={{ animation: "login-field-drag 3600ms cubic-bezier(.32,.72,0,1) infinite" }}>
+      <div
+        className="absolute bottom-3"
+        style={{ animation: "login-field-drag 3600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
         <div className={loginField}>email</div>
       </div>
-      <div className="absolute bottom-3" style={{ animation: "login-walk 3600ms cubic-bezier(.32,.72,0,1) infinite" }}>
+      <div
+        className="absolute bottom-3"
+        style={{ animation: "login-walk 3600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
         <div style={{ animation: "login-bob 600ms ease-in-out infinite" }}>
           <div className="ml-auto h-3 w-3 rounded-full border border-border bg-surface" />
           <div className="h-4 w-4 rounded-md bg-primary" />
@@ -617,7 +638,10 @@ function LoginMotoDelivery() {
   return (
     <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
       <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
-      <div className="absolute bottom-3" style={{ animation: "login-moto-ride 3200ms cubic-bezier(.32,.72,0,1) infinite" }}>
+      <div
+        className="absolute bottom-3"
+        style={{ animation: "login-moto-ride 3200ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
         <div className={cn(loginField, "absolute -top-7 left-4")}>password</div>
         <div className="h-2 w-10 rounded-full bg-foreground/70" />
         <div className="mt-0.5 flex justify-between px-0.5">
@@ -638,7 +662,10 @@ function LoginCarArrival() {
   return (
     <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
       <div className="absolute bottom-3 left-0 right-0 h-px bg-border" />
-      <div className="absolute bottom-3" style={{ animation: "login-car-drive 3400ms cubic-bezier(.32,.72,0,1) infinite" }}>
+      <div
+        className="absolute bottom-3"
+        style={{ animation: "login-car-drive 3400ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
         <div className="absolute -top-9 left-1 rounded-md border border-border bg-surface p-1 shadow-sm">
           <div className="mb-1 h-1.5 w-10 rounded-full bg-foreground/15" />
           <div className="h-1.5 w-10 rounded-full bg-primary/40" />
@@ -666,9 +693,15 @@ function LoginPlaneBanner() {
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-1.5 w-14 rounded-full bg-foreground/15" />
       </div>
-      <div className="absolute top-3" style={{ animation: "login-plane-fly 4200ms ease-in-out infinite" }}>
+      <div
+        className="absolute top-3"
+        style={{ animation: "login-plane-fly 4200ms ease-in-out infinite" }}
+      >
         <div className="h-2 w-6 rounded-full bg-foreground/70" />
-        <div className="absolute -right-16 top-0 h-4 w-14 border border-primary/40 bg-primary/15 font-mono text-[6px] leading-4 text-primary" style={{ animation: "login-banner-wave 900ms ease-in-out infinite" }}>
+        <div
+          className="absolute -right-16 top-0 h-4 w-14 border border-primary/40 bg-primary/15 font-mono text-[6px] leading-4 text-primary"
+          style={{ animation: "login-banner-wave 900ms ease-in-out infinite" }}
+        >
           Welcome back
         </div>
       </div>
@@ -680,7 +713,10 @@ function LoginRobotPeek() {
   return (
     <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface">
       <div className={cn(loginField, "relative z-10 w-28")}>••••••••</div>
-      <div className="absolute bottom-2 z-0" style={{ animation: "login-robot-peek 3000ms cubic-bezier(.32,.72,0,1) infinite" }}>
+      <div
+        className="absolute bottom-2 z-0"
+        style={{ animation: "login-robot-peek 3000ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
         <div className="mx-auto h-4 w-6 rounded-t-md border border-border bg-foreground/10">
           <div className="mt-1 flex justify-center gap-1.5">
             <span className="h-1 w-1 rounded-full bg-primary" />
@@ -695,7 +731,10 @@ function LoginRobotPeek() {
 
 function LoginDoorOpen() {
   return (
-    <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface" style={{ perspective: "400px" }}>
+    <div
+      className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface"
+      style={{ perspective: "400px" }}
+    >
       <div className="rounded-md border border-border bg-surface p-1.5 shadow-sm">
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
@@ -738,18 +777,23 @@ function LoginSpotlightStage() {
 function LoginPaperPlane() {
   return (
     <div className="relative grid h-24 w-52 place-items-center overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="rounded-md border border-border bg-surface p-1.5 shadow-sm" style={{ animation: "login-form-drop 3800ms ease-in-out infinite" }}>
+      <div
+        className="rounded-md border border-border bg-surface p-1.5 shadow-sm"
+        style={{ animation: "login-form-drop 3800ms ease-in-out infinite" }}
+      >
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="mb-1 h-1.5 w-14 rounded-full bg-foreground/15" />
         <div className="h-2 w-14 rounded-full bg-primary/50" />
       </div>
-      <div className="absolute left-0 top-1/3" style={{ animation: "login-plane-loop 3800ms ease-in-out infinite" }}>
+      <div
+        className="absolute left-0 top-1/3"
+        style={{ animation: "login-plane-loop 3800ms ease-in-out infinite" }}
+      >
         <div className="h-0 w-0 border-y-4 border-l-8 border-y-transparent border-l-foreground/70" />
       </div>
     </div>
   );
 }
-
 
 function CursorSpotlight() {
   const ref = useRef<HTMLDivElement>(null);
@@ -844,7 +888,9 @@ function MaskReveal() {
     <div className="relative h-24 w-44 overflow-hidden rounded-xl border border-border bg-surface-muted">
       <div
         className="grid h-full place-items-center bg-primary font-display text-sm font-semibold text-primary-foreground"
-        style={{ animation: "effect-mask-reveal 1800ms cubic-bezier(.32,.72,0,1) infinite alternate" }}
+        style={{
+          animation: "effect-mask-reveal 1800ms cubic-bezier(.32,.72,0,1) infinite alternate",
+        }}
       >
         Reveal
       </div>
@@ -911,7 +957,9 @@ function NeonTrace() {
           style={{ animation: "effect-neon-trace 2400ms linear infinite" }}
         />
       </svg>
-      <div className="grid h-full place-items-center font-mono text-[10px] text-background/70">NEON TRACE</div>
+      <div className="grid h-full place-items-center font-mono text-[10px] text-background/70">
+        NEON TRACE
+      </div>
     </div>
   );
 }
