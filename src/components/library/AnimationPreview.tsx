@@ -64,6 +64,14 @@ export function AnimationPreview({
       {kind === "particle-orbit" && <ParticleOrbit />}
       {kind === "aurora-orbit" && <AuroraOrbit />}
       {kind === "noise-pulse" && <NoisePulse />}
+      {kind === "card-3d-orbit" && <Card3DOrbit />}
+      {kind === "blob-morph" && <BlobMorph />}
+      {kind === "text-scan-reveal" && <TextScanReveal />}
+      {kind === "glitch-slice" && <GlitchSlice />}
+      {kind === "page-depth-push" && <PageDepthPush />}
+      {kind === "portal-loader" && <PortalLoader />}
+      {kind === "cursor-trail" && <CursorTrail />}
+      {kind === "kinetic-lines" && <KineticLines />}
     </div>
   );
 }
@@ -1033,6 +1041,170 @@ function NoisePulse() {
         className="pointer-events-none absolute inset-x-0 h-px bg-primary"
         style={{ animation: "effect-scanline 2200ms linear infinite" }}
       />
+    </div>
+  );
+}
+
+
+function Card3DOrbit() {
+  return (
+    <div className="grid h-28 w-52 place-items-center [perspective:500px]">
+      <div
+        className="relative h-20 w-32 rounded-xl border border-primary/30 bg-surface shadow-lg [transform-style:preserve-3d]"
+        style={{ animation: "effect-card-orbit 4200ms ease-in-out infinite" }}
+      >
+        <span className="absolute inset-3 rounded-lg bg-primary/15 [transform:translateZ(18px)]" />
+        <span className="absolute bottom-3 left-3 h-2 w-14 rounded-full bg-primary [transform:translateZ(28px)]" />
+      </div>
+    </div>
+  );
+}
+
+function BlobMorph() {
+  return (
+    <div className="relative grid size-24 place-items-center">
+      <span
+        className="absolute size-20 bg-primary/30 blur-md"
+        style={{ animation: "effect-blob-morph 5200ms ease-in-out infinite" }}
+      />
+      <span
+        className="relative size-16 bg-primary"
+        style={{ animation: "effect-blob-morph 5200ms ease-in-out infinite reverse" }}
+      />
+    </div>
+  );
+}
+
+function TextScanReveal() {
+  return (
+    <div className="relative overflow-hidden px-3 py-2">
+      <span
+        className="font-display text-xl font-semibold tracking-tight"
+        style={{ animation: "effect-text-focus 2400ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
+        Precision motion
+      </span>
+      <span
+        className="absolute inset-y-0 w-px bg-primary shadow-[0_0_12px_var(--primary)]"
+        style={{ animation: "effect-text-scan 2400ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+    </div>
+  );
+}
+
+function GlitchSlice() {
+  return (
+    <div className="relative grid h-20 w-48 place-items-center overflow-hidden">
+      <span className="font-display text-xl font-bold tracking-tight">FABRIK</span>
+      <span
+        className="absolute font-display text-xl font-bold tracking-tight text-primary"
+        style={{ animation: "effect-glitch-a 1800ms steps(8) infinite" }}
+      >
+        FABRIK
+      </span>
+      <span
+        className="absolute font-display text-xl font-bold tracking-tight text-accent"
+        style={{ animation: "effect-glitch-b 1800ms steps(8) infinite" }}
+      >
+        FABRIK
+      </span>
+    </div>
+  );
+}
+
+function PageDepthPush() {
+  return (
+    <div className="relative h-24 w-48 overflow-hidden rounded-xl border border-border bg-foreground [perspective:500px]">
+      <span
+        className="absolute inset-2 grid place-items-center rounded-lg bg-surface font-mono text-[9px] text-muted-foreground"
+        style={{ animation: "effect-page-out 2600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
+        VIEW A
+      </span>
+      <span
+        className="absolute inset-2 grid place-items-center rounded-lg bg-primary font-mono text-[9px] text-primary-foreground"
+        style={{ animation: "effect-page-in 2600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
+        VIEW B
+      </span>
+    </div>
+  );
+}
+
+function PortalLoader() {
+  return (
+    <div className="relative grid size-20 place-items-center">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="absolute rounded-full border border-primary"
+          style={{
+            width: \`\${30 + i * 18}px\`,
+            height: \`\${30 + i * 18}px\`,
+            opacity: 1 - i * 0.24,
+            animation: \`effect-portal-spin \${1400 + i * 500}ms linear \${i * -250}ms infinite\`,
+          }}
+        />
+      ))}
+      <span className="size-2 rounded-full bg-primary" />
+    </div>
+  );
+}
+
+function CursorTrail() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [points, setPoints] = useState<{ id: number; x: number; y: number }[]>([]);
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(event) => {
+        const rect = ref.current?.getBoundingClientRect();
+        if (!rect) return;
+        const next = {
+          id: Date.now() + Math.round(event.clientX + event.clientY),
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+        };
+        setPoints((current) => [...current.slice(-7), next]);
+      }}
+      onPointerLeave={() => setPoints([])}
+      className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-surface-muted"
+    >
+      {points.map((point, index) => (
+        <span
+          key={point.id}
+          className="pointer-events-none absolute size-2 rounded-full bg-primary"
+          style={{
+            left: point.x - 4,
+            top: point.y - 4,
+            opacity: (index + 1) / Math.max(points.length, 1),
+            transform: \`scale(\${0.45 + index * 0.08})\`,
+          }}
+        />
+      ))}
+      <span className="absolute bottom-2 left-3 font-mono text-[8px] text-muted-foreground">
+        MOVE POINTER
+      </span>
+    </div>
+  );
+}
+
+function KineticLines() {
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-border bg-foreground">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span
+          key={i}
+          className="absolute h-[1px] w-40 bg-primary/70"
+          style={{
+            top: \`\${12 + i * 14}px\`,
+            left: "-40px",
+            transform: "rotate(-12deg)",
+            animation: \`effect-kinetic-line \${2600 + i * 260}ms linear \${i * -280}ms infinite\`,
+          }}
+        />
+      ))}
     </div>
   );
 }
