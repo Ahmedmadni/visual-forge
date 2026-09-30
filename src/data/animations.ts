@@ -493,4 +493,84 @@ export const animationAssets: AnimationAsset[] = [
     preview: "login-paper-plane",
     frameworks: ["react", "html"],
   },
+  {
+    id: "anm-border-trace", slug: "border-trace", name: "Border Trace", category: "hover",
+    description: "A luminous line travels around the control perimeter to signal focus.",
+    duration: "1800ms", easing: "linear", tags: ["hover", "border", "focus"], preview: "border-trace", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-icon-orbit", slug: "icon-orbit", name: "Icon Orbit", category: "hover",
+    description: "A satellite icon circles its action target before settling at rest.",
+    duration: "2200ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["hover", "icon", "orbit"], preview: "icon-orbit", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-toggle-morph", slug: "toggle-morph", name: "Toggle Morph", category: "click",
+    description: "A compact switch morphs from a neutral dash into a confirmed check.",
+    duration: "1600ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["click", "toggle", "morph"], preview: "toggle-morph", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-radial-menu", slug: "radial-menu", name: "Radial Menu Burst", category: "click",
+    description: "Action nodes bloom around a central trigger and fold neatly back in.",
+    duration: "2000ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["click", "menu", "radial"], preview: "radial-menu", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-mask-reveal", slug: "mask-reveal", name: "Mask Reveal", category: "entrance",
+    description: "Content is unveiled by a crisp directional clipping mask.",
+    duration: "1400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["entrance", "mask", "reveal"], preview: "mask-reveal", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-elastic-stack", slug: "elastic-stack", name: "Elastic Stack", category: "entrance",
+    description: "Layered cards spring into a precise stacked arrangement with overshoot.",
+    duration: "1900ms", easing: "cubic-bezier(.18,.89,.32,1.28)", tags: ["entrance", "stack", "spring"], preview: "elastic-stack", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-horizontal-scrub", slug: "horizontal-scrub", name: "Horizontal Scrub", category: "scroll",
+    description: "A horizontal story strip advances through panels as the page scrolls.",
+    duration: "3000ms", easing: "ease-in-out", tags: ["scroll", "horizontal", "story"], preview: "horizontal-scrub", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-sticky-counter", slug: "sticky-counter", name: "Sticky Counter", category: "scroll",
+    description: "A fixed numeric marker rolls upward while nearby content advances.",
+    duration: "2400ms", easing: "steps(4)", tags: ["scroll", "counter", "steps"], preview: "sticky-counter", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-orbital-loader", slug: "orbital-loader", name: "Orbital Loader", category: "loading",
+    description: "Three satellites rotate on independent tracks around a stable core.",
+    duration: "1800ms", easing: "linear", tags: ["loading", "orbit", "spinner"], preview: "orbital-loader", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-liquid-meter", slug: "liquid-meter", name: "Liquid Meter", category: "loading",
+    description: "A fluid surface rises inside a meter while its crest gently oscillates.",
+    duration: "2600ms", easing: "ease-in-out", tags: ["loading", "progress", "liquid"], preview: "liquid-meter", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-text-split", slug: "text-split", name: "Text Split", category: "text",
+    description: "The upper and lower halves of a word separate, then lock together.",
+    duration: "1800ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "split", "headline"], preview: "text-split", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-kinetic-underline", slug: "kinetic-underline", name: "Kinetic Underline", category: "text",
+    description: "A hand-drawn underline sweeps beneath a phrase and snaps into place.",
+    duration: "2100ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "underline", "emphasis"], preview: "kinetic-underline", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-aurora-ribbons", slug: "aurora-ribbons", name: "Aurora Ribbons", category: "background",
+    description: "Layered translucent ribbons cross the surface at independent speeds.",
+    duration: "4800ms", easing: "ease-in-out", tags: ["background", "ribbons", "ambient"], preview: "aurora-ribbons", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-contour-wave", slug: "contour-wave", name: "Contour Wave", category: "background",
+    description: "Topographic contour lines breathe outward in a precise rhythmic loop.",
+    duration: "3200ms", easing: "ease-in-out", tags: ["background", "contour", "technical"], preview: "contour-wave", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-panel-stack", slug: "panel-stack", name: "Panel Stack", category: "page-transition",
+    description: "Sequential panels slide away at offset timings to expose the next view.",
+    duration: "2400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["page-transition", "panels", "stack"], preview: "panel-stack", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-pixel-dissolve", slug: "pixel-dissolve", name: "Pixel Dissolve", category: "page-transition",
+    description: "A tiled scene dissolves cell by cell before rebuilding the incoming page.",
+    duration: "2600ms", easing: "steps(6)", tags: ["page-transition", "pixels", "dissolve"], preview: "pixel-dissolve", frameworks: ["react", "html", "tailwind"],
+  },
 ];
