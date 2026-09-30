@@ -44,6 +44,22 @@ export function AnimationPreview({
       {kind === "wipe-slide" && <WipeSlide />}
       {kind === "fade-zoom" && <FadeZoom />}
       {kind === "curtain-reveal" && <CurtainReveal />}
+       {kind === "border-trace" && <BorderTrace />}
+       {kind === "icon-orbit" && <IconOrbit />}
+       {kind === "toggle-morph" && <ToggleMorph />}
+       {kind === "radial-menu" && <RadialMenu />}
+       {kind === "mask-reveal" && <MaskReveal />}
+       {kind === "elastic-stack" && <ElasticStack />}
+       {kind === "horizontal-scrub" && <HorizontalScrub />}
+       {kind === "sticky-counter" && <StickyCounter />}
+       {kind === "orbital-loader" && <OrbitalLoader />}
+       {kind === "liquid-meter" && <LiquidMeter />}
+       {kind === "text-split" && <TextSplit />}
+       {kind === "kinetic-underline" && <KineticUnderline />}
+       {kind === "aurora-ribbons" && <AuroraRibbons />}
+       {kind === "contour-wave" && <ContourWave />}
+       {kind === "panel-stack" && <PanelStack />}
+       {kind === "pixel-dissolve" && <PixelDissolve />}
       {kind === "login-astronaut-pull" && <LoginAstronautPull />}
       {kind === "login-moto-delivery" && <LoginMotoDelivery />}
       {kind === "login-car-arrival" && <LoginCarArrival />}
@@ -579,6 +595,109 @@ function CurtainReveal() {
       />
     </div>
   );
+}
+
+function BorderTrace() {
+  return (
+    <div className="relative grid h-14 w-36 place-items-center overflow-hidden rounded-lg border border-border bg-surface font-mono text-[10px]">
+      Trace focus
+      <span className="absolute left-0 top-0 h-0.5 w-10 bg-primary" style={{ animation: "border-trace 1800ms linear infinite" }} />
+    </div>
+  );
+}
+
+function IconOrbit() {
+  return (
+    <div className="relative grid size-20 place-items-center rounded-full border border-border bg-surface">
+      <span className="font-display text-xl font-semibold">+</span>
+      <span className="absolute left-1/2 top-1/2 size-3 rounded-sm bg-primary" style={{ animation: "icon-orbit 2200ms cubic-bezier(.32,.72,0,1) infinite" }} />
+    </div>
+  );
+}
+
+function ToggleMorph() {
+  return (
+    <div className="relative h-8 w-16 rounded-full border border-border bg-surface">
+      <span className="absolute left-1 top-1 grid size-6 place-items-center rounded-full bg-primary text-[12px] text-primary-foreground" style={{ animation: "toggle-morph 1600ms cubic-bezier(.32,.72,0,1) infinite" }}>
+        ✓
+      </span>
+    </div>
+  );
+}
+
+function RadialMenu() {
+  const points = [[0, -42], [40, -8], [25, 35], [-25, 35], [-40, -8]];
+  return (
+    <div className="relative grid size-28 place-items-center">
+      {points.map(([x, y], i) => <span key={i} className="absolute size-5 rounded-full border border-primary/40 bg-surface" style={{ ["--rx" as string]: `${x}px`, ["--ry" as string]: `${y}px`, animation: `radial-menu 2000ms cubic-bezier(.32,.72,0,1) ${i * 60}ms infinite` }} />)}
+      <span className="relative grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">+</span>
+    </div>
+  );
+}
+
+function MaskReveal() {
+  return <div className="grid h-20 w-40 place-items-center rounded-lg bg-primary font-display text-base font-semibold text-primary-foreground" style={{ animation: "mask-reveal 1400ms cubic-bezier(.32,.72,0,1) infinite alternate" }}>Unveiled</div>;
+}
+
+function ElasticStack() {
+  return (
+    <div className="relative h-24 w-40">
+      {[0, 1, 2].map((i) => <span key={i} className="absolute left-5 top-3 h-16 w-28 rounded-lg border border-border bg-surface shadow-sm" style={{ ["--stack-x" as string]: `${i * 12}px`, ["--stack-y" as string]: `${i * 7}px`, animation: `elastic-stack 1900ms cubic-bezier(.18,.89,.32,1.28) ${i * 120}ms infinite alternate` }} />)}
+    </div>
+  );
+}
+
+function HorizontalScrub() {
+  return (
+    <div className="w-48 overflow-hidden rounded-lg border border-border bg-surface p-2">
+      <div className="flex w-max gap-2" style={{ animation: "horizontal-scrub 3000ms ease-in-out infinite alternate" }}>
+        {["01", "02", "03", "04"].map((n) => <span key={n} className="grid h-14 w-20 place-items-center rounded-md bg-surface-muted font-mono text-[10px] text-primary">{n}</span>)}
+      </div>
+    </div>
+  );
+}
+
+function StickyCounter() {
+  return (
+    <div className="flex items-center gap-3 overflow-hidden rounded-lg border border-border bg-surface px-4 py-3">
+      <div className="h-7 overflow-hidden font-mono text-xl font-semibold text-primary"><span className="flex flex-col" style={{ animation: "sticky-counter 2400ms steps(4) infinite" }}>{[1,2,3,4,1].map((n,i) => <span key={i} className="h-7">0{n}</span>)}</span></div>
+      <div className="space-y-1"><span className="block h-2 w-20 rounded-full bg-foreground/15"/><span className="block h-2 w-14 rounded-full bg-foreground/10"/></div>
+    </div>
+  );
+}
+
+function OrbitalLoader() {
+  return (
+    <div className="relative grid size-20 place-items-center"><span className="size-4 rounded-full bg-primary"/>{[0,1,2].map((i) => <span key={i} className="absolute inset-1 rounded-full border border-border" style={{ transform: `scale(${0.55 + i * 0.22})`, animation: `orbital-loader ${1200 + i * 350}ms linear infinite` }}><i className="absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full bg-accent"/></span>)}</div>
+  );
+}
+
+function LiquidMeter() {
+  return <div className="relative h-20 w-14 overflow-hidden rounded-b-xl border border-border bg-surface"><span className="absolute inset-x-0 bottom-0 bg-primary/75" style={{ animation: "liquid-meter 2600ms ease-in-out infinite" }}><i className="absolute -top-2 left-0 h-4 w-24 rounded-[50%] bg-primary/40" style={{ animation: "liquid-wave 1300ms ease-in-out infinite alternate" }}/></span><span className="absolute inset-0 grid place-items-center font-mono text-[9px]">72%</span></div>;
+}
+
+function TextSplit() {
+  return <div className="relative h-9 w-32 font-display text-2xl font-semibold"><span className="absolute inset-0 overflow-hidden [clip-path:inset(0_0_50%_0)]" style={{ animation: "text-split-top 1800ms cubic-bezier(.32,.72,0,1) infinite" }}>MOTION</span><span className="absolute inset-0 overflow-hidden [clip-path:inset(50%_0_0_0)]" style={{ animation: "text-split-bottom 1800ms cubic-bezier(.32,.72,0,1) infinite" }}>MOTION</span></div>;
+}
+
+function KineticUnderline() {
+  return <div className="relative font-display text-xl font-semibold">Make it clear<svg className="absolute -bottom-2 left-0 h-2 w-full text-primary" viewBox="0 0 120 8" aria-hidden="true"><path d="M2 5c28-5 65 3 116-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" pathLength="1" style={{ animation: "kinetic-underline 2100ms cubic-bezier(.32,.72,0,1) infinite" }}/></svg></div>;
+}
+
+function AuroraRibbons() {
+  return <div className="relative h-20 w-44 overflow-hidden rounded-lg border border-border bg-surface">{[0,1,2].map((i) => <span key={i} className={cn("absolute -left-12 h-7 w-64 rounded-[50%] border-4", i === 1 ? "border-accent/40" : "border-primary/35")} style={{ top: `${14 + i * 18}px`, animation: `aurora-ribbon ${3600 + i * 600}ms ease-in-out ${i * 180}ms infinite alternate` }}/>)}</div>;
+}
+
+function ContourWave() {
+  return <div className="relative grid h-20 w-44 place-items-center overflow-hidden rounded-lg border border-border bg-surface">{[0,1,2,3].map((i) => <span key={i} className="absolute rounded-[45%] border border-primary/45" style={{ width: `${32 + i * 28}px`, height: `${20 + i * 16}px`, animation: `contour-wave 3200ms ease-in-out ${i * 180}ms infinite` }}/>)}</div>;
+}
+
+function PanelStack() {
+  return <div className="relative h-20 w-44 overflow-hidden rounded-lg border border-border bg-surface">{[0,1,2].map((i) => <span key={i} className={cn("absolute inset-0 grid place-items-center font-mono text-[10px]", i === 0 ? "bg-primary text-primary-foreground" : i === 1 ? "bg-accent text-accent-foreground" : "bg-surface-muted text-foreground")} style={{ animation: `panel-stack 2400ms cubic-bezier(.32,.72,0,1) ${i * 180}ms infinite` }}>{String(i + 1).padStart(2,"0")}</span>)}</div>;
+}
+
+function PixelDissolve() {
+  return <div className="grid h-20 w-44 grid-cols-6 overflow-hidden rounded-lg border border-border">{Array.from({ length: 24 }, (_, i) => <span key={i} className={i % 3 === 0 ? "bg-primary" : i % 3 === 1 ? "bg-accent" : "bg-surface-muted"} style={{ animation: `pixel-dissolve 2600ms steps(2) ${(i % 6) * 70 + Math.floor(i / 6) * 110}ms infinite` }}/>)}</div>;
 }
 
 const loginField = "h-6 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[8px] leading-6 text-muted-foreground shadow-sm";
