@@ -4,6 +4,7 @@ import { TemplatePreview } from "@/components/library/TemplatePreview";
 import { componentAssets } from "@/data/components";
 import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
+import type { LibraryAsset } from "@/data/types";
 
 export const Route = createFileRoute("/templates")({
   head: () => ({
@@ -19,6 +20,8 @@ export const Route = createFileRoute("/templates")({
         property: "og:description",
         content: "Template concepts assembled from existing FABRIK records.",
       },
+       { property: "og:type", content: "website" },
+       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Templates,
@@ -118,7 +121,67 @@ const templates = [
     parts: ["employee-directory-sidebar", "compensation-change-review", "approval-request-card"],
     tone: "HR",
   },
+  {
+    id: "tpl-film",
+    name: "Film Production",
+    blurb: "Production workspace for scene breakdowns, shot sequencing and continuity tracking.",
+    parts: ["scene-breakdown-board", "shot-list-sequencer", "continuity-take-log"],
+    tone: "Production",
+  },
+  {
+    id: "tpl-live-event",
+    name: "Live Event Control",
+    blurb: "Live operations center for venue arrivals, stage patching and backstage changeovers.",
+    parts: ["venue-load-in-slots", "stage-plot-patch-map", "backstage-changeover-clock"],
+    tone: "Events",
+  },
+  {
+    id: "tpl-shelter",
+    name: "Shelter Operations",
+    blurb: "Emergency shelter workspace combining intake triage, bed assignment and shift handoff.",
+    parts: ["intake-triage-queue", "household-bed-assignment", "volunteer-shift-handoff"],
+    tone: "Response",
+  },
+  {
+    id: "tpl-museum",
+    name: "Museum Exhibition",
+    blurb: "Exhibition logistics concept for crate acclimation, object movement and case inspection.",
+    parts: ["incoming-crate-acclimation", "object-movement-escort", "display-case-seal-test"],
+    tone: "Museum",
+  },
+  {
+    id: "tpl-geology",
+    name: "Geology Fieldwork",
+    blurb: "Field research kit for stratigraphic logging, sample custody and traverse notes.",
+    parts: ["stratigraphic-section-logger", "rock-sample-custody", "field-traverse-notebook"],
+    tone: "Research",
+  },
+  {
+    id: "tpl-localization",
+    name: "Localization Studio",
+    blurb: "Bilingual production workspace for terminology, segment QA and RTL layout review.",
+    parts: ["terminology-decision-ledger", "bilingual-segment-qa", "rtl-layout-review"],
+    tone: "Language",
+  },
+  {
+    id: "tpl-garment",
+    name: "Garment Production",
+    blurb: "Apparel operations concept spanning measurement review, line balancing and quality control.",
+    parts: ["tech-pack-measurement-review", "sewing-line-balance-board", "inline-quality-defect-map"],
+    tone: "Manufacturing",
+  },
+  {
+    id: "tpl-publishing",
+    name: "Publishing Workflow",
+    blurb: "Editorial and print workflow for copyediting, pagination proofing and edition release.",
+    parts: ["manuscript-copyedit-query-board", "book-pagination-proof", "edition-release-manifest"],
+    tone: "Publishing",
+  },
 ] as const;
+
+function isLibraryAsset(asset: LibraryAsset | undefined): asset is LibraryAsset {
+  return asset !== undefined;
+}
 
 function Templates() {
   const { t } = useLocale();
@@ -135,7 +198,7 @@ function Templates() {
         {templates.map((template) => {
           const parts = template.parts
             .map((slug) => componentAssets.find((asset) => asset.slug === slug))
-            .filter(Boolean);
+            .filter(isLibraryAsset);
 
           return (
             <article
@@ -145,7 +208,7 @@ function Templates() {
               {parts[0] ? (
                 <Link
                   to="/components/$slug"
-                  params={{ slug: parts[0]!.slug }}
+                   params={{ slug: parts[0].slug }}
                   className="focus-ring block border-b border-border"
                   aria-label={template.name}
                 >
@@ -162,7 +225,7 @@ function Templates() {
                   {parts[0] ? (
                     <Link
                       to="/components/$slug"
-                      params={{ slug: parts[0]!.slug }}
+                       params={{ slug: parts[0].slug }}
                       className="font-display text-[16px] font-semibold tracking-tight hover:text-primary"
                     >
                       {template.name}
@@ -182,12 +245,12 @@ function Templates() {
                   <div className="ms-auto flex flex-wrap gap-1.5">
                     {parts.map((part) => (
                       <Link
-                        key={part!.id}
+                         key={part.id}
                         to="/components/$slug"
-                        params={{ slug: part!.slug }}
+                         params={{ slug: part.slug }}
                         className="focus-ring flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[12px] text-muted-foreground hover:border-border-strong hover:text-foreground"
                       >
-                        {part!.name}
+                         {part.name}
                         <Icon name="ArrowUpRight" className="size-3" />
                       </Link>
                     ))}

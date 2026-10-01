@@ -429,6 +429,89 @@ function PeoplePreview() {
   );
 }
 
+function FilmPreview() {
+  return (
+    <div className="grid h-full grid-cols-[0.7fr_1.3fr] bg-foreground p-4 text-background">
+      <div className="border-e border-background/15 pe-3 font-mono text-[8px]">
+        <span className="text-primary">SCENE 18B</span>
+        <b className="mt-2 block font-display text-base">Night exterior</b>
+        <div className="mt-4 space-y-2 text-background/60"><span className="block">CAST · 03</span><span className="block">PROPS · 07</span><span className="block">VFX · 02</span></div>
+      </div>
+      <div className="ps-3 font-mono text-[8px]">
+        <div className="mb-3 flex justify-between"><b>SHOT LIST</b><span className="text-primary">6 / 9 READY</span></div>
+        {["A · Wide master", "B · Track left", "C · Insert detail"].map((shot, i) => <div key={shot} className="mb-2 grid grid-cols-[16px_1fr_auto] items-center gap-2 rounded border border-background/15 p-2"><span className="grid size-4 place-items-center rounded bg-primary text-primary-foreground">{i + 1}</span><span>{shot}</span><span className="text-background/45">{["35mm", "50mm", "85mm"][i]}</span></div>)}
+      </div>
+    </div>
+  );
+}
+
+function LiveEventPreview() {
+  return (
+    <div className="relative h-full overflow-hidden bg-foreground p-4 text-background">
+      <div className="flex items-center justify-between font-mono text-[8px]"><b>STAGE A · LIVE</b><span className="text-primary">T− 00:18:42</span></div>
+      <div className="mt-4 grid grid-cols-5 gap-1">
+        {[38, 64, 88, 52, 74].map((level, i) => <div key={i} className="flex h-20 flex-col justify-end rounded border border-background/15 p-1"><span className="rounded-sm bg-primary" style={{ height: `${level}%` }} /><small className="mt-1 text-center font-mono text-[6px]">CH {i + 1}</small></div>)}
+      </div>
+      <div className="absolute inset-x-4 bottom-3 flex gap-1 font-mono text-[7px]">{["DOCK 2", "LINE CHECK", "DOORS"].map((item, i) => <span key={item} className={cn("flex-1 rounded px-2 py-1 text-center", i === 1 ? "bg-primary text-primary-foreground" : "bg-background/10")}>{item}</span>)}</div>
+    </div>
+  );
+}
+
+function ShelterPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1fr_1.2fr] gap-3 p-4 font-mono text-[8px]">
+      <div><span className="label-mono">ARRIVALS</span>{[["A12", "Priority"], ["B07", "Family"], ["C03", "Access"]].map(([id, state], i) => <div key={id} className={cn("mt-2 rounded border p-2", i === 0 ? "border-primary bg-primary/10" : "border-border bg-surface")}><b>{id}</b><span className="float-end text-muted-foreground">{state}</span></div>)}</div>
+      <div className="rounded border border-border bg-surface p-3"><div className="flex justify-between"><b>BED MAP</b><span className="text-primary">18 OPEN</span></div><div className="mt-3 grid grid-cols-4 gap-1.5">{Array.from({ length: 16 }, (_, i) => <span key={i} className={cn("h-5 rounded-sm", [2, 5, 6, 11].includes(i) ? "bg-primary" : "bg-surface-muted")} />)}</div><span className="mt-3 block rounded bg-foreground py-1.5 text-center text-background">Assign household</span></div>
+    </div>
+  );
+}
+
+function MuseumPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1.25fr_0.75fr] gap-3 p-4">
+      <div className="relative rounded border border-border bg-surface"><span className="absolute inset-x-4 top-4 h-px bg-border"/><span className="absolute bottom-4 left-1/2 h-20 w-16 -translate-x-1/2 rounded-t-full border border-primary/40 bg-primary/10"/><span className="absolute bottom-5 left-1/2 h-12 w-7 -translate-x-1/2 bg-foreground"/><span className="absolute bottom-2 left-2 font-mono text-[7px] text-muted-foreground">CASE 04 · SEALED</span></div>
+      <div className="font-mono text-[8px]"><span className="label-mono">OBJECT MOVE</span>{["Condition", "Escort", "Route", "Climate"].map((item, i) => <div key={item} className="mt-2 flex items-center gap-2"><span className={cn("grid size-4 place-items-center rounded-full", i < 3 ? "bg-primary text-primary-foreground" : "border border-border")}>{i < 3 ? "✓" : ""}</span>{item}</div>)}</div>
+    </div>
+  );
+}
+
+function GeologyPreview() {
+  const beds = [18, 9, 22, 13, 28];
+  return (
+    <div className="grid h-full grid-cols-[0.75fr_1.25fr] gap-3 p-4">
+      <div className="flex flex-col-reverse rounded border border-border bg-surface p-2">{beds.map((h, i) => <span key={i} className={cn("border-t border-foreground/20", i % 2 ? "bg-primary/20" : "bg-accent/20")} style={{ height: h }} />)}</div>
+      <div><span className="label-mono">SECTION K−04</span><b className="mt-2 block font-display text-lg">14.8 m logged</b><div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[8px]">{[["Samples", "07"], ["Contacts", "05"], ["Strike", "064°"], ["Dip", "18°"]].map(([label, value]) => <span key={label} className="rounded bg-surface-muted p-2"><small className="text-muted-foreground">{label}</small><b className="mt-1 block text-primary">{value}</b></span>)}</div></div>
+    </div>
+  );
+}
+
+function LocalizationPreview() {
+  return (
+    <div className="h-full p-4 font-mono text-[8px]">
+      <div className="mb-3 flex justify-between"><b>SEGMENT QA</b><span className="text-primary">AR · 94%</span></div>
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-border bg-border"><div className="bg-surface p-3"><span className="text-muted-foreground">SOURCE</span><p className="mt-2 font-sans text-[10px] leading-relaxed">Build products your customers will love.</p></div><div className="bg-surface p-3 text-end" dir="rtl"><span className="text-muted-foreground">الترجمة</span><p className="mt-2 font-sans text-[10px] leading-relaxed">ابنِ منتجات يحبها عملاؤك.</p></div></div>
+      <div className="mt-3 flex gap-2">{["Terminology", "Numbers", "RTL"].map((item, i) => <span key={item} className={cn("rounded px-2 py-1", i === 2 ? "bg-primary text-primary-foreground" : "bg-surface-muted")}>{item} ✓</span>)}</div>
+    </div>
+  );
+}
+
+function GarmentPreview() {
+  return (
+    <div className="grid h-full grid-cols-[0.8fr_1.2fr] gap-3 p-4">
+      <div className="relative rounded bg-surface-muted"><span className="absolute left-1/2 top-3 h-24 w-16 -translate-x-1/2 [clip-path:polygon(22%_0,40%_12%,60%_12%,78%_0,100%_20%,82%_34%,77%_100%,23%_100%,18%_34%,0_20%)] bg-foreground"/><span className="absolute left-3 top-10 h-px w-16 rotate-6 bg-primary"/><span className="absolute bottom-3 left-3 font-mono text-[7px] text-muted-foreground">STYLE 2048</span></div>
+      <div className="font-mono text-[8px]"><div className="flex justify-between"><b>MEASUREMENTS</b><span className="text-primary">SAMPLE 03</span></div>{[["Chest", "98.2", "+0.2"], ["Length", "71.0", "0.0"], ["Sleeve", "64.8", "−0.2"]].map(([name, value, delta]) => <div key={name} className="mt-2 grid grid-cols-[1fr_auto_auto] gap-2 border-b border-border pb-2"><span>{name}</span><b>{value}</b><span className="text-primary">{delta}</span></div>)}</div>
+    </div>
+  );
+}
+
+function PublishingPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1fr_1fr] gap-2 p-4">
+      {["CHAPTER 04", "CHAPTER 05"].map((chapter, i) => <div key={chapter} className="relative rounded-sm border border-border bg-surface p-3 shadow-sm"><span className="font-mono text-[6px] text-muted-foreground">{chapter}</span><h3 className="mt-2 font-display text-sm font-semibold">The shape of an idea</h3><div className="mt-3 space-y-1">{[100, 92, 96, 70, 88].map((w, j) => <span key={j} className="block h-1 bg-foreground/15" style={{ width: `${w}%` }}/>)}</div>{i === 0 && <span className="absolute end-2 top-14 size-2 rounded-full bg-primary"/>}<small className="absolute bottom-2 end-2 font-mono text-[6px]">{48 + i}</small></div>)}
+    </div>
+  );
+}
+
 const previews: Record<string, () => React.ReactElement> = {
   "tpl-saas": SaaSPreview,
   "tpl-console": ConsolePreview,
@@ -442,6 +525,14 @@ const previews: Record<string, () => React.ReactElement> = {
   "tpl-care": CarePreview,
   "tpl-learning": LearningPreview,
   "tpl-people": PeoplePreview,
+  "tpl-film": FilmPreview,
+  "tpl-live-event": LiveEventPreview,
+  "tpl-shelter": ShelterPreview,
+  "tpl-museum": MuseumPreview,
+  "tpl-geology": GeologyPreview,
+  "tpl-localization": LocalizationPreview,
+  "tpl-garment": GarmentPreview,
+  "tpl-publishing": PublishingPreview,
 };
 
 export function TemplatePreview({ templateId }: TemplatePreviewProps) {
