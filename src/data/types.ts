@@ -161,7 +161,15 @@ export type CuratedPreviewKind =
   | "loader-card"
   | "stat-table"
   | "modal-stack"
-  | "segmented-tabs";
+  | "segmented-tabs"
+  | "split-arrow-button"
+  | "hold-confirm-button"
+  | "neon-pulse-button"
+  | "liquid-fill-button"
+  | "pixel-corner-button"
+  | "orbit-icon-button"
+  | "loading-progress-button"
+  | "stacked-depth-button";
 
 export type PreviewKind = CuratedPreviewKind | VerifiedPreviewKey;
 
