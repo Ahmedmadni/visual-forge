@@ -11,3 +11,4 @@
 
 - Animation previews use one explicit allowlisted React component per preview key, because every catalog item must remain visually distinct.
 - Template cards use one explicit preview component per template ID, because renamed duplicates are not acceptable in the curated library.
+- Curated button assets use one explicit interactive preview component per preview key, so no button is a renamed visual duplicate.
