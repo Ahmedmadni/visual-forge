@@ -4,6 +4,7 @@ import { TemplatePreview } from "@/components/library/TemplatePreview";
 import { componentAssets } from "@/data/components";
 import { useLocale } from "@/lib/locale";
 import { Icon } from "@/lib/icon";
+import type { LibraryAsset } from "@/data/types";
 
 export const Route = createFileRoute("/templates")({
   head: () => ({
@@ -178,6 +179,10 @@ const templates = [
   },
 ] as const;
 
+function isLibraryAsset(asset: LibraryAsset | undefined): asset is LibraryAsset {
+  return asset !== undefined;
+}
+
 function Templates() {
   const { t } = useLocale();
 
@@ -193,7 +198,7 @@ function Templates() {
         {templates.map((template) => {
           const parts = template.parts
             .map((slug) => componentAssets.find((asset) => asset.slug === slug))
-            .filter(Boolean);
+            .filter(isLibraryAsset);
 
           return (
             <article
