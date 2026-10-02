@@ -21,6 +21,8 @@ export const Route = createFileRoute("/typography")({
         property: "og:description",
         content: "Stored font pairings, a working type scale and generated tokens.",
       },
+       { property: "og:type", content: "website" },
+       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Typography,
