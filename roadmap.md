@@ -2,3 +2,5 @@
 
 - [x] Add eight distinct Arabic typography pairings with real RTL-capable fonts and specimens.
 - [x] Verify the expanded typography gallery on desktop and mobile.
+- [x] Add eight more specialized Arabic pairings without reusing the same display font.
+- [ ] Verify the second Arabic typography expansion on desktop and mobile.
