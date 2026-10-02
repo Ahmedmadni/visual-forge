@@ -29,7 +29,8 @@ export const Route = createFileRoute("/typography")({
 function Typography() {
   const [activeSlug, setActiveSlug] = useState(fontPairings[0]!.slug);
   const active = fontPairings.find((pairing) => pairing.slug === activeSlug) ?? fontPairings[0]!;
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const isArabicPairing = active.direction === "rtl";
 
   const cssTokens = `:root {\n  --font-display: ${active.displayStack};\n  --font-body: ${active.bodyStack};\n${typeScale
     .map((step) => `  --text-${step.token}: ${step.size};`)
@@ -50,14 +51,15 @@ function Typography() {
         description={t("typography.description")}
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {fontPairings.map((pairing) => (
           <button
             key={pairing.id}
             type="button"
             onClick={() => setActiveSlug(pairing.slug)}
+            dir={pairing.direction}
             className={cn(
-              "focus-ring rounded-md border px-3 py-2 text-start transition-colors",
+              "focus-ring min-h-20 rounded-md border px-3 py-2 text-start transition-colors",
               pairing.slug === active.slug
                 ? "border-foreground/40 bg-surface-muted"
                 : "border-border hover:bg-surface-muted",
@@ -76,19 +78,30 @@ function Typography() {
           <p className="label-mono">{t("typography.specimen", { name: active.name })}</p>
           <SaveButton assetId={active.id} />
         </div>
+        <div dir={active.direction ?? (locale === "ar" ? "rtl" : "ltr")}>
         <h2
-          className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-[44px]"
+          className="mt-4 text-[34px] font-semibold leading-[1.35] sm:text-[44px]"
           style={{ fontFamily: active.displayStack }}
         >
           {active.sample}
         </h2>
         <p
-          className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground"
+          className="mt-4 max-w-2xl text-[15px] leading-[1.9] text-muted-foreground"
           style={{ fontFamily: active.bodyStack }}
         >
-          {active.mood} Body copy sets at 15px with a 1.65 line height so dense documentation stays
-          readable across long scrolls — the quick brown fox jumps over the lazy dog, 0123456789.
+          {active.bodySample ?? `${active.mood} Body copy sets at 15px with a 1.65 line height so dense documentation stays readable across long scrolls — the quick brown fox jumps over the lazy dog, 0123456789.`}
         </p>
+        {isArabicPairing && (
+          <div className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+            {["أبجد هوز حطي كلمن", "١٢٣٤٥٦٧٨٩٠", "واجهة عربية واضحة"].map((sample, index) => (
+              <div key={sample} className="rounded-md border border-border bg-surface-muted p-4">
+                <span className="label-mono block">{index === 0 ? "الحروف" : index === 1 ? "الأرقام" : "واجهة"}</span>
+                <span className="mt-3 block text-lg" style={{ fontFamily: index === 0 ? active.displayStack : active.bodyStack }}>{sample}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        </div>
       </section>
 
       <section className="overflow-hidden rounded-lg border border-border bg-surface">
@@ -107,10 +120,10 @@ function Typography() {
                   fontFamily: step.token === "mono" ? "var(--font-mono)" : active.displayStack,
                   fontSize: step.size,
                   lineHeight: step.lineHeight,
-                  letterSpacing: step.tracking,
+                   letterSpacing: isArabicPairing ? "0" : step.tracking,
                 }}
               >
-                Precision parts
+                 {isArabicPairing ? "نظام بصري متوازن" : "Precision parts"}
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
                 {step.size} / {step.lineHeight} / {step.tracking}
