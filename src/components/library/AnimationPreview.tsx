@@ -1123,10 +1123,10 @@ function PortalLoader() {
           key={i}
           className="absolute rounded-full border border-primary"
           style={{
-            width: \`\${30 + i * 18}px\`,
-            height: \`\${30 + i * 18}px\`,
+            width: `${30 + i * 18}px`,
+            height: `${30 + i * 18}px`,
             opacity: 1 - i * 0.24,
-            animation: \`effect-portal-spin \${1400 + i * 500}ms linear \${i * -250}ms infinite\`,
+            animation: `effect-portal-spin ${1400 + i * 500}ms linear ${i * -250}ms infinite`,
           }}
         />
       ))}
@@ -1163,7 +1163,7 @@ function CursorTrail() {
             left: point.x - 4,
             top: point.y - 4,
             opacity: (index + 1) / Math.max(points.length, 1),
-            transform: \`scale(\${0.45 + index * 0.08})\`,
+            transform: `scale(${0.45 + index * 0.08})`,
           }}
         />
       ))}
@@ -1182,10 +1182,10 @@ function KineticLines() {
           key={i}
           className="absolute h-[1px] w-40 bg-primary/70"
           style={{
-            top: \`\${12 + i * 14}px\`,
+            top: `${12 + i * 14}px`,
             left: "-40px",
             transform: "rotate(-12deg)",
-            animation: \`effect-kinetic-line \${2600 + i * 260}ms linear \${i * -280}ms infinite\`,
+            animation: `effect-kinetic-line ${2600 + i * 260}ms linear ${i * -280}ms infinite`,
           }}
         />
       ))}
