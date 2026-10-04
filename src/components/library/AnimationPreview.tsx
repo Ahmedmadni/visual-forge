@@ -56,6 +56,14 @@ export function AnimationPreview({
        {kind === "liquid-meter" && <LiquidMeter />}
        {kind === "text-split" && <TextSplit />}
        {kind === "kinetic-underline" && <KineticUnderline />}
+       {kind === "glyph-wave" && <GlyphWave />}
+       {kind === "highlight-sweep" && <HighlightSweep />}
+       {kind === "line-mirror" && <LineMirror />}
+       {kind === "character-shutter" && <CharacterShutter />}
+       {kind === "text-glitch" && <TextGlitch />}
+       {kind === "word-wheel" && <WordWheel />}
+       {kind === "ink-bleed" && <InkBleed />}
+       {kind === "outline-fill" && <OutlineFill />}
        {kind === "aurora-ribbons" && <AuroraRibbons />}
        {kind === "contour-wave" && <ContourWave />}
        {kind === "panel-stack" && <PanelStack />}
@@ -682,6 +690,38 @@ function TextSplit() {
 
 function KineticUnderline() {
   return <div className="relative font-display text-xl font-semibold">Make it clear<svg className="absolute -bottom-2 left-0 h-2 w-full text-primary" viewBox="0 0 120 8" aria-hidden="true"><path d="M2 5c28-5 65 3 116-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" pathLength="1" style={{ animation: "kinetic-underline 2100ms cubic-bezier(.32,.72,0,1) infinite" }}/></svg></div>;
+}
+
+function GlyphWave() {
+  return <p dir="rtl" aria-label="حروف متحركة" className="flex font-display text-2xl font-semibold">{"حروف متحركة".split("").map((glyph, index) => <span aria-hidden="true" key={`${glyph}-${index}`} className="inline-block" style={{ animation: `glyph-wave 1800ms ease-in-out ${index * 70}ms infinite` }}>{glyph === " " ? "\u00a0" : glyph}</span>)}</p>;
+}
+
+function HighlightSweep() {
+  return <p className="relative isolate overflow-hidden px-1 font-display text-xl font-semibold"><span className="relative z-10">Ideas worth reading</span><span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-3 origin-left bg-accent/70" style={{ animation: "highlight-sweep 2200ms cubic-bezier(.32,.72,0,1) infinite" }} /></p>;
+}
+
+function LineMirror() {
+  return <div className="relative h-16 font-display text-xl font-semibold"><span className="block">REFLECTION</span><span aria-hidden="true" className="absolute left-0 top-7 block origin-top scale-y-[-1] text-foreground/20 [mask-image:linear-gradient(to_bottom,var(--color-foreground),transparent)]" style={{ animation: "line-mirror 2400ms ease-in-out infinite" }}>REFLECTION</span></div>;
+}
+
+function CharacterShutter() {
+  return <p aria-label="REVEAL" className="flex font-display text-2xl font-semibold">{"REVEAL".split("").map((letter, index) => <span aria-hidden="true" key={letter + index} className="inline-block" style={{ animation: `character-shutter 1600ms cubic-bezier(.32,.72,0,1) ${index * 90}ms infinite` }}>{letter}</span>)}</p>;
+}
+
+function TextGlitch() {
+  return <div className="relative font-mono text-xl font-semibold"><span>SYNC_READY</span><span aria-hidden="true" className="absolute inset-0 text-primary [clip-path:inset(8%_0_58%_0)]" style={{ animation: "text-glitch-a 1900ms steps(2) infinite" }}>SYNC_READY</span><span aria-hidden="true" className="absolute inset-0 text-accent [clip-path:inset(58%_0_12%_0)]" style={{ animation: "text-glitch-b 1900ms steps(2) infinite" }}>SYNC_READY</span></div>;
+}
+
+function WordWheel() {
+  return <div className="flex items-center gap-2 font-display text-lg font-semibold"><span>Build for</span><span className="h-7 overflow-hidden text-primary"><span className="flex flex-col" style={{ animation: "word-wheel 3000ms cubic-bezier(.32,.72,0,1) infinite" }}>{["people", "clarity", "motion", "people"].map((word, index) => <span key={`${word}-${index}`} className="h-7">{word}</span>)}</span></span></div>;
+}
+
+function InkBleed() {
+  return <p className="font-display text-3xl font-semibold" style={{ animation: "ink-bleed 2300ms ease-in-out infinite" }}>Editorial</p>;
+}
+
+function OutlineFill() {
+  return <div dir="rtl" className="relative font-display text-3xl font-bold"><span className="text-transparent [-webkit-text-stroke:1px_var(--color-foreground)]">إبداع</span><span aria-hidden="true" className="absolute inset-0 overflow-hidden text-primary" style={{ animation: "outline-fill 2600ms cubic-bezier(.32,.72,0,1) infinite" }}>إبداع</span></div>;
 }
 
 function AuroraRibbons() {
