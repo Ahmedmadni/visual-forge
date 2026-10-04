@@ -501,6 +501,15 @@
 @keyframes text-split-top { 0%, 20% { transform: translateY(-18px); opacity: 0; } 50%, 85% { transform: none; opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
 @keyframes text-split-bottom { 0%, 20% { transform: translateY(18px); opacity: 0; } 50%, 85% { transform: none; opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }
 @keyframes kinetic-underline { 0%, 15% { stroke-dasharray: 0 1; } 55%, 85% { stroke-dasharray: 1 0; } 100% { stroke-dasharray: 0 1; stroke-dashoffset: -1; } }
+@keyframes glyph-wave { 0%, 18%, 100% { transform: translateY(0) rotate(0); color: var(--color-foreground); } 48% { transform: translateY(-10px) rotate(3deg); color: var(--color-primary); } 68% { transform: translateY(2px) rotate(-1deg); } }
+@keyframes highlight-sweep { 0%, 12% { transform: scaleX(0); opacity: .35; } 52%, 82% { transform: scaleX(1); opacity: .8; } 100% { transform: translateX(105%) scaleX(.15); opacity: 0; } }
+@keyframes line-mirror { 0%, 15%, 100% { transform: scaleY(-1) translateY(-8px); opacity: 0; filter: blur(4px); } 42%, 78% { transform: scaleY(-1) translateY(0); opacity: .8; filter: blur(0); } }
+@keyframes character-shutter { 0%, 14% { clip-path: inset(0 48%); transform: scaleX(.12); opacity: 0; } 48%, 82% { clip-path: inset(0); transform: scaleX(1); opacity: 1; } 100% { clip-path: inset(0 48%); transform: scaleX(.12); opacity: 0; } }
+@keyframes text-glitch-a { 0%, 70%, 100% { transform: translate(0); opacity: 0; } 74% { transform: translate(-5px, -2px); opacity: .9; } 78% { transform: translate(4px, 1px); opacity: .7; } 82% { transform: translate(0); opacity: 0; } }
+@keyframes text-glitch-b { 0%, 55%, 100% { transform: translate(0); opacity: 0; } 60% { transform: translate(5px, 2px); opacity: .9; } 64% { transform: translate(-3px, -1px); opacity: .65; } 68% { transform: translate(0); opacity: 0; } }
+@keyframes word-wheel { 0%, 18% { transform: translateY(0); } 28%, 46% { transform: translateY(-28px); } 56%, 74% { transform: translateY(-56px); } 84%, 100% { transform: translateY(-84px); } }
+@keyframes ink-bleed { 0%, 15%, 100% { opacity: .15; filter: blur(7px); transform: scale(1.08); } 48%, 78% { opacity: 1; filter: blur(0); transform: scale(1); text-shadow: 1px 0 0 var(--color-primary); } }
+@keyframes outline-fill { 0%, 12% { clip-path: inset(100% 0 0); } 52%, 80% { clip-path: inset(0); } 100% { clip-path: inset(0 0 100%); } }
 @keyframes aurora-ribbon { from { transform: translateX(-24px) rotate(-8deg) scaleY(.7); } to { transform: translateX(20px) rotate(7deg) scaleY(1.25); } }
 @keyframes contour-wave { 0%, 100% { transform: scale(.7) rotate(-4deg); opacity: .2; } 50% { transform: scale(1.15) rotate(4deg); opacity: .9; } }
 @keyframes panel-stack { 0%, 10% { transform: translateX(0); } 55%, 100% { transform: translateX(110%); } }

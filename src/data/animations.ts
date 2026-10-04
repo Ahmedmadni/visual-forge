@@ -573,6 +573,46 @@ export const animationAssets: AnimationAsset[] = [
     description: "A tiled scene dissolves cell by cell before rebuilding the incoming page.",
     duration: "2600ms", easing: "steps(6)", tags: ["page-transition", "pixels", "dissolve"], preview: "pixel-dissolve", frameworks: ["react", "html", "tailwind"],
   },
+  {
+    id: "anm-glyph-wave", slug: "glyph-wave", name: "Glyph Wave", category: "text",
+    description: "Individual Arabic glyphs rise and settle in a flowing typographic wave.",
+    duration: "1800ms", easing: "ease-in-out", tags: ["text", "arabic", "wave", "rtl"], preview: "glyph-wave", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-highlight-sweep", slug: "highlight-sweep", name: "Highlight Sweep", category: "text",
+    description: "A precise editorial highlight travels behind each word without obscuring its letterforms.",
+    duration: "2200ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "highlight", "editorial"], preview: "highlight-sweep", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-line-mirror", slug: "line-mirror", name: "Line Mirror", category: "text",
+    description: "A reflected copy folds beneath the headline, fades, and returns to the baseline.",
+    duration: "2400ms", easing: "ease-in-out", tags: ["text", "reflection", "headline"], preview: "line-mirror", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-character-shutter", slug: "character-shutter", name: "Character Shutter", category: "text",
+    description: "Letters open from narrow vertical slices in a staggered cinematic reveal.",
+    duration: "1600ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "letters", "reveal"], preview: "character-shutter", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-text-glitch", slug: "text-glitch", name: "Text Glitch", category: "text",
+    description: "Offset text fragments briefly misalign before resolving into a crisp technical label.",
+    duration: "1900ms", easing: "steps(2)", tags: ["text", "glitch", "digital"], preview: "text-glitch", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-word-wheel", slug: "word-wheel", name: "Word Wheel", category: "text",
+    description: "A fixed sentence cycles through rotating keywords on a compact three-dimensional wheel.",
+    duration: "3000ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "words", "rotate"], preview: "word-wheel", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-ink-bleed", slug: "ink-bleed", name: "Ink Bleed", category: "text",
+    description: "Letterforms emerge from a soft ink edge that contracts into a sharp printed word.",
+    duration: "2300ms", easing: "ease-in-out", tags: ["text", "ink", "print"], preview: "ink-bleed", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-outline-fill", slug: "outline-fill", name: "Outline Fill", category: "text",
+    description: "Outlined Arabic lettering fills from the baseline upward while retaining its crisp contour.",
+    duration: "2600ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "arabic", "outline", "rtl"], preview: "outline-fill", frameworks: ["html", "tailwind"],
+  },
 ];
 
 /** Builds a ready-to-paste implementation prompt for an animation asset. */
