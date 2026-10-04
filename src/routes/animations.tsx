@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { AnimationPreview } from "@/components/library/AnimationPreview";
 import { EmptyState } from "@/components/library/AssetBrowser";
 import { FilterBar } from "@/components/library/FilterBar";
 import { SaveButton } from "@/components/library/SaveButton";
-import { animationAssets, animationCategories } from "@/data/animations";
+import { animationAssets, animationCategories, animationPrompt } from "@/data/animations";
 import type { AnimationAsset } from "@/data/types";
 import { Icon } from "@/lib/icon";
 import { useLocale } from "@/lib/locale";
@@ -132,6 +133,26 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
             <dd className="text-foreground">{asset.easing}</dd>
           </div>
         </dl>
+        <button
+          type="button"
+          onClick={async () => {
+            const prompt = animationPrompt(asset);
+            if (typeof navigator === "undefined" || !navigator.clipboard) {
+              toast.error(t("asset.copyFailed"));
+              return;
+            }
+            try {
+              await navigator.clipboard.writeText(prompt);
+              toast.success(t("asset.promptCopied"));
+            } catch {
+              toast.error(t("asset.copyFailed"));
+            }
+          }}
+          className="focus-ring mt-2 inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <Icon name="Copy" className="size-3.5" />
+          {t("asset.copyPrompt")}
+        </button>
       </div>
     </article>
   );

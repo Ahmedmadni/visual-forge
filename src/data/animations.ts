@@ -574,3 +574,23 @@ export const animationAssets: AnimationAsset[] = [
     duration: "2600ms", easing: "steps(6)", tags: ["page-transition", "pixels", "dissolve"], preview: "pixel-dissolve", frameworks: ["react", "html", "tailwind"],
   },
 ];
+
+/** Builds a ready-to-paste implementation prompt for an animation asset. */
+export function animationPrompt(asset: AnimationAsset): string {
+  return [
+    `Implement the "${asset.name}" ${asset.category} animation.`,
+    ``,
+    `Effect: ${asset.description}`,
+    `Duration: ${asset.duration}`,
+    `Easing: ${asset.easing}`,
+    `Targets: ${asset.frameworks.join(", ")}`,
+    `Tags: ${asset.tags.join(", ")}`,
+    ``,
+    `Requirements:`,
+    `- Use CSS keyframes (or the framework equivalent) with the exact duration and easing above.`,
+    `- Keep the animation GPU-friendly: animate only transform and opacity where possible.`,
+    `- Respect prefers-reduced-motion: provide a static fallback.`,
+    `- Support RTL layouts (use logical properties, no hard-coded left/right).`,
+    `- Expose a replay mechanism so the animation can be re-triggered.`,
+  ].join("\n");
+}
