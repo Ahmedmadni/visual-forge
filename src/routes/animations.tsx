@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { AnimationPreview } from "@/components/library/AnimationPreview";
 import { EmptyState } from "@/components/library/AssetBrowser";
 import { FilterBar } from "@/components/library/FilterBar";
 import { SaveButton } from "@/components/library/SaveButton";
-import { animationAssets, animationCategories } from "@/data/animations";
+import { animationAssets, animationCategories, animationPrompt } from "@/data/animations";
 import type { AnimationAsset } from "@/data/types";
 import { Icon } from "@/lib/icon";
 import { useLocale } from "@/lib/locale";
