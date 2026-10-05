@@ -932,3 +932,107 @@ function LoginPaperPlane() {
     </div>
   );
 }
+
+function CursorSpotlight() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 50, y: 50 });
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(e) => {
+        const rect = ref.current?.getBoundingClientRect();
+        if (!rect) return;
+        setPos({ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 });
+      }}
+      className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 transition-[background] duration-150"
+        style={{ background: `radial-gradient(90px circle at ${pos.x}% ${pos.y}%, color-mix(in oklab, var(--color-primary) 28%, transparent), transparent 70%)` }}
+      />
+      <div className="grid h-full place-items-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Move pointer</div>
+    </div>
+  );
+}
+
+function ShockwaveRing() {
+  return (
+    <div className="relative grid h-24 w-24 place-items-center">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="absolute inset-0 rounded-full border-2 border-primary"
+          style={{ animation: `shockwave-ring 1800ms cubic-bezier(.16,1,.3,1) infinite ${i * 600}ms` }}
+        />
+      ))}
+      <span className="grid h-10 w-10 place-items-center rounded-full bg-primary font-mono text-[9px] font-bold text-primary-foreground">OK</span>
+    </div>
+  );
+}
+
+function CubeFlip() {
+  return (
+    <div className="grid h-24 w-40 place-items-center" style={{ perspective: "500px" }}>
+      <div className="relative h-16 w-32" style={{ transformStyle: "preserve-3d", animation: "cube-flip 2600ms cubic-bezier(.32,.72,0,1) infinite" }}>
+        <div className="absolute inset-0 grid place-items-center rounded-md border border-primary/50 bg-primary font-display text-sm font-bold text-primary-foreground" style={{ transform: "translateZ(32px)" }}>Front</div>
+        <div className="absolute inset-0 grid place-items-center rounded-md border border-border bg-surface font-display text-sm font-bold text-foreground" style={{ transform: "rotateX(90deg) translateZ(32px)" }}>Top</div>
+      </div>
+    </div>
+  );
+}
+
+function ScrollProgressLine() {
+  return (
+    <div className="flex h-24 w-52 flex-col gap-2 rounded-lg border border-border bg-surface p-3">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-surface-muted">
+        <div className="h-full bg-primary" style={{ animation: "scroll-progress 3200ms linear infinite" }} />
+      </div>
+      {[80, 95, 60, 88, 70].map((w, i) => (
+        <div key={i} className="h-1.5 rounded-full bg-foreground/10" style={{ width: `${w}%` }} />
+      ))}
+    </div>
+  );
+}
+
+function MorphDots() {
+  return (
+    <div className="flex h-24 items-center gap-2">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="h-3 w-3 rounded-full bg-primary" style={{ animation: `morph-dots 1600ms cubic-bezier(.65,0,.35,1) infinite ${i * 200}ms` }} />
+      ))}
+    </div>
+  );
+}
+
+function MarqueeStrip() {
+  const phrase = "حركة سلسة · تصميم عربي · ";
+  return (
+    <div dir="rtl" className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="absolute top-1/2 flex -translate-y-1/2 whitespace-nowrap font-display text-lg font-semibold text-foreground" style={{ animation: "marquee-strip 9000ms linear infinite" }}>
+        <span className="px-2">{phrase.repeat(3)}</span>
+        <span className="px-2" aria-hidden="true">{phrase.repeat(3)}</span>
+      </div>
+    </div>
+  );
+}
+
+function GridPulse() {
+  return (
+    <div className="grid h-24 w-52 grid-cols-8 gap-1 rounded-lg border border-border bg-surface p-2">
+      {Array.from({ length: 32 }, (_, i) => (
+        <span key={i} className="rounded-sm bg-primary/20" style={{ animation: `grid-pulse 4200ms ease-in-out infinite ${(i % 8) * 120 + Math.floor(i / 8) * 180}ms` }} />
+      ))}
+    </div>
+  );
+}
+
+function IrisWipe() {
+  return (
+    <div className="relative h-24 w-52 overflow-hidden rounded-lg border border-border bg-surface-muted">
+      <div className="absolute inset-0 grid place-items-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Page one</div>
+      <div className="absolute inset-0 grid place-items-center bg-primary font-display text-sm font-bold text-primary-foreground" style={{ animation: "iris-wipe 2400ms cubic-bezier(.7,0,.3,1) infinite" }}>
+        Page two
+      </div>
+    </div>
+  );
+}

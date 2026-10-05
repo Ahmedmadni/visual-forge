@@ -674,3 +674,10 @@
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 0.5rem;
 }
+@keyframes shockwave-ring { 0% { transform: scale(.35); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes cube-flip { 0%, 18% { transform: rotateX(0); } 50%, 68% { transform: rotateX(-90deg); } 100% { transform: rotateX(-90deg); } }
+@keyframes scroll-progress { 0% { width: 0; } 70%, 100% { width: 100%; } }
+@keyframes morph-dots { 0%, 100% { transform: scale(1); border-radius: 9999px; } 45% { transform: scaleX(2.2) scaleY(.8); border-radius: 4px; } 70% { transform: scale(1); } }
+@keyframes marquee-strip { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@keyframes grid-pulse { 0%, 100% { opacity: .15; transform: scale(.85); } 50% { opacity: .9; transform: scale(1); } }
+@keyframes iris-wipe { 0%, 15% { clip-path: circle(0% at 50% 50%); } 55%, 80% { clip-path: circle(75% at 50% 50%); } 100% { clip-path: circle(0% at 50% 50%); } }
