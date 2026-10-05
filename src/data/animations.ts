@@ -613,6 +613,46 @@ export const animationAssets: AnimationAsset[] = [
     description: "Outlined Arabic lettering fills from the baseline upward while retaining its crisp contour.",
     duration: "2600ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["text", "arabic", "outline", "rtl"], preview: "outline-fill", frameworks: ["html", "tailwind"],
   },
+  {
+    id: "anm-cursor-spotlight", slug: "cursor-spotlight", name: "Cursor Spotlight", category: "hover",
+    description: "A soft radial highlight trails the pointer across a card surface, revealing a subtle glow layer.",
+    duration: "600ms", easing: "ease-out", tags: ["hover", "spotlight", "pointer"], preview: "cursor-spotlight", frameworks: ["react", "tailwind"],
+  },
+  {
+    id: "anm-shockwave-ring", slug: "shockwave-ring", name: "Shockwave Ring", category: "click",
+    description: "An expanding ring pulses outward from the press point to confirm a decisive action.",
+    duration: "900ms", easing: "cubic-bezier(.16,1,.3,1)", tags: ["click", "ring", "feedback"], preview: "shockwave-ring", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-cube-flip", slug: "cube-flip", name: "Cube Flip", category: "entrance",
+    description: "A panel rotates into view on a three-dimensional cube edge, settling with a crisp face swap.",
+    duration: "1100ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["entrance", "3d", "flip"], preview: "cube-flip", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-scroll-progress", slug: "scroll-progress", name: "Scroll Progress Line", category: "scroll",
+    description: "A hairline draws itself along the page edge as the reader advances through long-form content.",
+    duration: "400ms", easing: "linear", tags: ["scroll", "progress", "reading"], preview: "scroll-progress", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-morph-dots", slug: "morph-dots", name: "Morph Dots", category: "loading",
+    description: "Three loading dots stretch and merge into a single bar before splitting apart again.",
+    duration: "1600ms", easing: "cubic-bezier(.65,0,.35,1)", tags: ["loading", "morph", "dots"], preview: "morph-dots", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-marquee-strip", slug: "marquee-strip", name: "Marquee Strip", category: "text",
+    description: "A seamless horizontal ticker loops a phrase across the viewport with a paused-edge reading rhythm.",
+    duration: "9000ms", easing: "linear", tags: ["text", "marquee", "ticker"], preview: "marquee-strip", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-grid-pulse", slug: "grid-pulse", name: "Grid Pulse", category: "background",
+    description: "Background grid cells light up in a slow radial wave, giving dashboards a living technical backdrop.",
+    duration: "4200ms", easing: "ease-in-out", tags: ["background", "grid", "pulse"], preview: "grid-pulse", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-iris-wipe", slug: "iris-wipe", name: "Iris Wipe", category: "page-transition",
+    description: "A circular aperture opens from the center of the screen to reveal the next page, cinema-style.",
+    duration: "1200ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "iris", "reveal"], preview: "iris-wipe", frameworks: ["react", "html"],
+  },
 ];
 
 /** Builds a ready-to-paste implementation prompt for an animation asset. */
