@@ -64,6 +64,14 @@ export function AnimationPreview({
        {kind === "word-wheel" && <WordWheel />}
        {kind === "ink-bleed" && <InkBleed />}
        {kind === "outline-fill" && <OutlineFill />}
+       {kind === "cursor-spotlight" && <CursorSpotlight />}
+       {kind === "shockwave-ring" && <ShockwaveRing />}
+       {kind === "cube-flip" && <CubeFlip />}
+       {kind === "scroll-progress" && <ScrollProgressLine />}
+       {kind === "morph-dots" && <MorphDots />}
+       {kind === "marquee-strip" && <MarqueeStrip />}
+       {kind === "grid-pulse" && <GridPulse />}
+       {kind === "iris-wipe" && <IrisWipe />}
        {kind === "aurora-ribbons" && <AuroraRibbons />}
        {kind === "contour-wave" && <ContourWave />}
        {kind === "panel-stack" && <PanelStack />}
