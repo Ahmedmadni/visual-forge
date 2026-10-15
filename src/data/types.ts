@@ -169,14 +169,7 @@ export type CuratedPreviewKind =
   | "pixel-corner-button"
   | "orbit-icon-button"
   | "loading-progress-button"
-  | "stacked-depth-button"
-  | "cursor-spotlight"
-  | "shockwave-ring"
-  | "cube-flip"
-  | "scroll-progress"
-  | "morph-dots"
-  | "marquee-strip"
-  | "marquee-strip";
+  | "stacked-depth-button";
 
 export type PreviewKind = CuratedPreviewKind | VerifiedPreviewKey;
 
