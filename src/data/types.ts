@@ -176,8 +176,7 @@ export type CuratedPreviewKind =
   | "scroll-progress"
   | "morph-dots"
   | "marquee-strip"
-  | "grid-pulse"
-  | "iris-wipe";
+  | "marquee-strip";
 
 export type PreviewKind = CuratedPreviewKind | VerifiedPreviewKey;
 
