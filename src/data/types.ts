@@ -169,15 +169,7 @@ export type CuratedPreviewKind =
   | "pixel-corner-button"
   | "orbit-icon-button"
   | "loading-progress-button"
-  | "stacked-depth-button"
-  | "cursor-spotlight"
-  | "shockwave-ring"
-  | "cube-flip"
-  | "scroll-progress"
-  | "morph-dots"
-  | "marquee-strip"
-  | "grid-pulse"
-  | "iris-wipe";
+  | "stacked-depth-button";
 
 export type PreviewKind = CuratedPreviewKind | VerifiedPreviewKey;
 
@@ -358,7 +350,15 @@ export interface AnimationAsset {
     | "login-robot-peek"
     | "login-door-open"
     | "login-spotlight-stage"
-    | "login-paper-plane";
+    | "login-paper-plane"
+    | "cursor-spotlight"
+    | "shockwave-ring"
+    | "cube-flip"
+    | "scroll-progress"
+    | "morph-dots"
+    | "marquee-strip"
+    | "grid-pulse"
+    | "iris-wipe";
   frameworks: Framework[];
 }
 
