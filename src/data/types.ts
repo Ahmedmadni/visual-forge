@@ -358,7 +358,15 @@ export interface AnimationAsset {
     | "login-robot-peek"
     | "login-door-open"
     | "login-spotlight-stage"
-    | "login-paper-plane";
+    | "login-paper-plane"
+    | "cursor-spotlight"
+    | "shockwave-ring"
+    | "cube-flip"
+    | "scroll-progress"
+    | "morph-dots"
+    | "marquee-strip"
+    | "grid-pulse"
+    | "iris-wipe";
   frameworks: Framework[];
 }
 
