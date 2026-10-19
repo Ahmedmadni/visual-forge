@@ -71,6 +71,14 @@ export function AnimationPreview({
        {kind === "morph-dots" && <MorphDots />}
        {kind === "marquee-strip" && <MarqueeStrip />}
        {kind === "grid-pulse" && <GridPulse />}
+       {kind === "svg-path-draw" && <SvgPathDraw />}
+       {kind === "spring-field" && <SpringField />}
+       {kind === "scroll-camera-zoom" && <ScrollCameraZoom />}
+       {kind === "scene-fold-3d" && <SceneFold3D />}
+       {kind === "helix-loader" && <HelixLoader />}
+       {kind === "variable-stretch" && <VariableStretch />}
+       {kind === "path-follow-badge" && <PathFollowBadge />}
+       {kind === "chromatic-focus" && <ChromaticFocus />}
        {kind === "iris-wipe" && <IrisWipe />}
        {kind === "aurora-ribbons" && <AuroraRibbons />}
        {kind === "contour-wave" && <ContourWave />}
@@ -1033,6 +1041,172 @@ function IrisWipe() {
       <div className="absolute inset-0 grid place-items-center bg-primary font-display text-sm font-bold text-primary-foreground" style={{ animation: "iris-wipe 2400ms cubic-bezier(.7,0,.3,1) infinite" }}>
         Page two
       </div>
+    </div>
+  );
+}
+
+
+function SvgPathDraw() {
+  return (
+    <svg width="180" height="88" viewBox="0 0 180 88" aria-hidden="true">
+      <path
+        d="M18 64 C42 18, 76 22, 94 54 S142 76, 162 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+        pathLength="100"
+        className="text-primary"
+        style={{ animation: "motion-svg-draw 2200ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+      <circle
+        cx="162"
+        cy="28"
+        r="6"
+        className="fill-primary"
+        style={{ animation: "motion-svg-dot 2200ms ease-in-out infinite" }}
+      />
+    </svg>
+  );
+}
+
+function SpringField() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [point, setPoint] = useState({ x: 90, y: 45 });
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(event) => {
+        const rect = ref.current?.getBoundingClientRect();
+        if (!rect) return;
+        setPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+      }}
+      onPointerLeave={() => setPoint({ x: 90, y: 45 })}
+      className="relative h-24 w-48 rounded-xl border border-border bg-surface-muted"
+    >
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const baseX = 28 + (i % 3) * 58;
+        const baseY = 28 + Math.floor(i / 3) * 34;
+        const dx = (point.x - baseX) * 0.08;
+        const dy = (point.y - baseY) * 0.08;
+        return (
+          <span
+            key={i}
+            className="absolute size-4 rounded-full bg-primary/80 transition-transform duration-300"
+            style={{
+              left: baseX,
+              top: baseY,
+              transform: `translate(${dx}px, ${dy}px)`,
+              transitionTimingFunction: "cubic-bezier(.2,.9,.3,1.2)",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function ScrollCameraZoom() {
+  return (
+    <div className="relative h-24 w-48 overflow-hidden rounded-xl border border-border bg-surface-muted">
+      <div
+        className="absolute inset-0"
+        style={{ animation: "motion-camera-zoom 3200ms ease-in-out infinite alternate" }}
+      >
+        <span className="absolute left-4 top-4 size-10 rounded-lg bg-primary/20" />
+        <span className="absolute right-5 top-7 h-10 w-16 rounded-lg bg-primary/45" />
+        <span className="absolute bottom-3 left-12 h-7 w-24 rounded-lg bg-primary" />
+      </div>
+    </div>
+  );
+}
+
+function SceneFold3D() {
+  return (
+    <div className="relative h-24 w-48 overflow-hidden rounded-xl border border-border bg-foreground [perspective:500px]">
+      <div
+        className="absolute inset-2 origin-left rounded-lg bg-surface"
+        style={{ animation: "motion-scene-fold-a 2600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+      <div
+        className="absolute inset-2 origin-right rounded-lg bg-primary"
+        style={{ animation: "motion-scene-fold-b 2600ms cubic-bezier(.32,.72,0,1) infinite" }}
+      />
+    </div>
+  );
+}
+
+function HelixLoader() {
+  return (
+    <div className="relative h-20 w-24">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span
+          key={i}
+          className="absolute left-1/2 size-2 rounded-full bg-primary"
+          style={{
+            top: `${8 + i * 10}px`,
+            animation: `motion-helix 1800ms linear ${i * -140}ms infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function VariableStretch() {
+  return (
+    <div
+      className="font-display text-2xl font-semibold tracking-tight"
+      style={{ animation: "motion-variable-stretch 2400ms ease-in-out infinite" }}
+    >
+      FABRIK
+    </div>
+  );
+}
+
+function PathFollowBadge() {
+  return (
+    <div className="relative h-24 w-48">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 192 96" aria-hidden="true">
+        <path
+          d="M24 70 C48 20, 132 18, 166 62"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="4 5"
+          className="text-border"
+        />
+      </svg>
+      <span
+        className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-primary font-mono text-[8px] text-primary-foreground"
+        style={{
+          offsetPath: "path('M24 70 C48 20, 132 18, 166 62')",
+          animation: "motion-path-follow 3000ms ease-in-out infinite alternate",
+        }}
+      >
+        NEW
+      </span>
+    </div>
+  );
+}
+
+function ChromaticFocus() {
+  return (
+    <div className="relative grid h-16 w-48 place-items-center overflow-hidden">
+      <span className="font-display text-xl font-bold tracking-tight">FOCUS</span>
+      <span
+        className="absolute font-display text-xl font-bold tracking-tight text-primary"
+        style={{ animation: "motion-chroma-a 1900ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
+        FOCUS
+      </span>
+      <span
+        className="absolute font-display text-xl font-bold tracking-tight text-accent"
+        style={{ animation: "motion-chroma-b 1900ms cubic-bezier(.32,.72,0,1) infinite" }}
+      >
+        FOCUS
+      </span>
     </div>
   );
 }
