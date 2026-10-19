@@ -1097,7 +1097,7 @@ function SpringField() {
             style={{
               left: baseX,
               top: baseY,
-              transform: \`translate(\${dx}px, \${dy}px)\`,
+              transform: `translate(${dx}px, ${dy}px)`,
               transitionTimingFunction: "cubic-bezier(.2,.9,.3,1.2)",
             }}
           />
@@ -1145,8 +1145,8 @@ function HelixLoader() {
           key={i}
           className="absolute left-1/2 size-2 rounded-full bg-primary"
           style={{
-            top: \`\${8 + i * 10}px\`,
-            animation: \`motion-helix 1800ms linear \${i * -140}ms infinite\`,
+            top: `${8 + i * 10}px`,
+            animation: `motion-helix 1800ms linear ${i * -140}ms infinite`,
           }}
         />
       ))}
