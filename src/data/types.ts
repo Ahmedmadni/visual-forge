@@ -358,7 +358,15 @@ export interface AnimationAsset {
     | "morph-dots"
     | "marquee-strip"
     | "grid-pulse"
-    | "iris-wipe";
+    | "iris-wipe"
+    | "breathing-dots"
+    | "cascade-tiles"
+    | "neon-flicker"
+    | "pendulum-swing"
+    | "radar-sweep"
+    | "stretch-letters"
+    | "depth-blur"
+    | "snap-back";
   frameworks: Framework[];
 }
 

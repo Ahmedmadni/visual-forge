@@ -177,6 +177,34 @@ const templates = [
     parts: ["manuscript-copyedit-query-board", "book-pagination-proof", "edition-release-manifest"],
     tone: "Publishing",
   },
+  {
+    id: "tpl-library",
+    name: "Public Library",
+    blurb: "Library operations concept for circulation, hold routing and reading room seating.",
+    parts: ["circulation-checkout-desk", "holds-picklist-routing", "reading-room-seat-booking"],
+    tone: "Library",
+  },
+  {
+    id: "tpl-observatory",
+    name: "Observatory Night Ops",
+    blurb: "Astronomy workspace for night planning, telescope time allocation and transit monitoring.",
+    parts: ["observatory-night-planner", "telescope-time-allocation", "exoplanet-transit-monitor"],
+    tone: "Astronomy",
+  },
+  {
+    id: "tpl-botanic",
+    name: "Botanic Garden",
+    blurb: "Horticulture concept spanning living collection lineage, propagation and herbarium sheets.",
+    parts: ["living-collection-lineage", "propagation-bench-tracker", "herbarium-sheet-composer"],
+    tone: "Horticulture",
+  },
+  {
+    id: "tpl-audio",
+    name: "Audio Studio",
+    blurb: "Music production suite for multitrack timelines, stem mixing and mastering reference review.",
+    parts: ["multitrack-session-timeline", "stem-mix-console", "mastering-reference-review"],
+    tone: "Audio",
+  },
 ] as const;
 
 function isLibraryAsset(asset: LibraryAsset | undefined): asset is LibraryAsset {

@@ -84,6 +84,14 @@ export function AnimationPreview({
       {kind === "login-door-open" && <LoginDoorOpen />}
       {kind === "login-spotlight-stage" && <LoginSpotlightStage />}
       {kind === "login-paper-plane" && <LoginPaperPlane />}
+      {kind === "breathing-dots" && <BreathingDots />}
+      {kind === "cascade-tiles" && <CascadeTiles />}
+      {kind === "neon-flicker" && <NeonFlicker />}
+      {kind === "pendulum-swing" && <PendulumSwing />}
+      {kind === "radar-sweep" && <RadarSweep />}
+      {kind === "stretch-letters" && <StretchLetters />}
+      {kind === "depth-blur" && <DepthBlur />}
+      {kind === "snap-back" && <SnapBack />}
     </div>
   );
 }
