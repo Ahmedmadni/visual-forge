@@ -512,6 +512,97 @@ function PublishingPreview() {
   );
 }
 
+function LibraryPreview() {
+  return (
+    <div className="grid h-full grid-cols-[1.2fr_0.8fr] gap-3 p-4 font-mono text-[8px]">
+      <div>
+        <div className="flex justify-between"><b>CIRCULATION</b><span className="text-primary">DESK 2</span></div>
+        {["The Silent Garden", "Atlas of Roads", "Paper Cities"].map((title, i) => (
+          <div key={title} className="mt-2 flex items-center gap-2 rounded border border-border bg-surface p-2">
+            <span className={cn("h-8 w-6 rounded-sm", i === 1 ? "bg-accent/30" : "bg-primary/25")} />
+            <span className="flex-1">{title}<small className="mt-1 block text-muted-foreground">Due {["SEP 28", "OCT 02", "OCT 09"][i]}</small></span>
+          </div>
+        ))}
+      </div>
+      <div className="rounded bg-foreground p-3 text-background">
+        <b>HOLDS</b>
+        <div className="mt-3 space-y-2">
+          {[["A-14", "Ready"], ["B-02", "Shelf"], ["C-31", "Transit"]].map(([id, state]) => (
+            <div key={id} className="flex justify-between rounded bg-background/10 px-2 py-1.5"><span>{id}</span><span className="text-primary">{state}</span></div>
+          ))}
+        </div>
+        <span className="mt-4 block rounded bg-primary py-1.5 text-center text-primary-foreground">Route picklist</span>
+      </div>
+    </div>
+  );
+}
+
+function ObservatoryPreview() {
+  return (
+    <div className="relative h-full overflow-hidden bg-foreground p-4 font-mono text-[8px] text-background">
+      <div className="flex justify-between"><b>NIGHT PLAN · 22:40</b><span className="text-primary">CLEAR · 0.8″ SEEING</span></div>
+      <div className="pointer-events-none absolute inset-0">
+        {[[18, 22], [34, 60], [52, 30], [68, 48], [82, 26], [44, 74], [74, 70]].map(([x, y], i) => (
+          <span key={i} className="absolute size-1 rounded-full bg-background/70" style={{ left: `${x}%`, top: `${y}%` }} />
+        ))}
+      </div>
+      <div className="relative mt-4 space-y-2">
+        {[["T1 · Kepler-442b transit", "ACTIVE"], ["T2 · M31 spectrum", "QUEUED"], ["T3 · Lunar limb", "STANDBY"]].map(([job, state], i) => (
+          <div key={job} className={cn("flex justify-between rounded border px-2 py-1.5", i === 0 ? "border-primary bg-primary/15" : "border-background/20")}><span>{job}</span><span className={i === 0 ? "text-primary" : "text-background/50"}>{state}</span></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BotanicPreview() {
+  return (
+    <div className="grid h-full grid-cols-[0.85fr_1.15fr] gap-3 p-4 font-mono text-[8px]">
+      <div className="rounded border border-border bg-surface p-3">
+        <span className="label-mono">LINEAGE</span>
+        <b className="mt-1 block font-display text-sm">Ficus lyrata</b>
+        {["Mother plant A", "Cutting · 06-12", "Bench 3 · Pot 18"].map((node, i) => (
+          <div key={node} className="mt-2 flex items-center gap-2">
+            <span className={cn("grid size-4 place-items-center rounded-full", i < 2 ? "bg-primary text-primary-foreground" : "border border-border")}>{i < 2 ? "✓" : ""}</span>
+            {node}
+          </div>
+        ))}
+      </div>
+      <div>
+        <div className="flex justify-between"><b>PROPAGATION BENCH</b><span className="text-primary">84% ROOTED</span></div>
+        <div className="mt-3 grid grid-cols-6 gap-1.5">
+          {Array.from({ length: 18 }, (_, i) => <span key={i} className={cn("h-5 rounded-sm", [1, 4, 9, 13, 16].includes(i) ? "bg-surface-muted" : "bg-primary/60")} />)}
+        </div>
+        <span className="mt-3 block rounded bg-foreground py-1.5 text-center text-background">Log watering</span>
+      </div>
+    </div>
+  );
+}
+
+function AudioPreview() {
+  const tracks: { name: string; bars: number[] }[] = [
+    { name: "DRUMS", bars: [40, 70, 55, 90, 65, 80, 50, 75] },
+    { name: "BASS", bars: [60, 45, 80, 55, 70, 40, 85, 60] },
+    { name: "VOX", bars: [30, 85, 60, 40, 90, 55, 70, 45] },
+  ];
+  return (
+    <div className="h-full bg-foreground p-4 font-mono text-[8px] text-background">
+      <div className="flex justify-between border-b border-background/15 pb-2"><b>SESSION · 124 BPM</b><span className="text-primary">● REC 03:12</span></div>
+      <div className="mt-3 space-y-2">
+        {tracks.map((track) => (
+          <div key={track.name} className="grid grid-cols-[44px_1fr] items-center gap-2">
+            <span className="text-background/60">{track.name}</span>
+            <div className="flex h-6 items-center gap-0.5 rounded bg-background/10 px-1">
+              {track.bars.map((h, i) => <span key={i} className="w-1 rounded-full bg-primary" style={{ height: `${h}%` }} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex gap-1.5">{["PLAY", "LOOP", "MIX DOWN"].map((action, i) => <span key={action} className={cn("flex-1 rounded py-1 text-center", i === 2 ? "bg-primary text-primary-foreground" : "bg-background/10")}>{action}</span>)}</div>
+    </div>
+  );
+}
+
 const previews: Record<string, () => React.ReactElement> = {
   "tpl-saas": SaaSPreview,
   "tpl-console": ConsolePreview,
@@ -533,6 +624,10 @@ const previews: Record<string, () => React.ReactElement> = {
   "tpl-localization": LocalizationPreview,
   "tpl-garment": GarmentPreview,
   "tpl-publishing": PublishingPreview,
+  "tpl-library": LibraryPreview,
+  "tpl-observatory": ObservatoryPreview,
+  "tpl-botanic": BotanicPreview,
+  "tpl-audio": AudioPreview,
 };
 
 export function TemplatePreview({ templateId }: TemplatePreviewProps) {

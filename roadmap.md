@@ -6,3 +6,7 @@
 - [x] Verify the second Arabic typography expansion on desktop and mobile.
 - [x] Add a new set of distinct text-only animation effects with copyable prompts.
 - [x] Verify the new text effects on desktop and mobile.
+- [x] Add four templates (library, observatory, botanic garden, audio studio) with unique previews.
+- [x] Add four Arabic font pairings (Almarai, Katibeh, Lalezar, Rubik) with RTL specimens.
+- [x] Add eight animations (breathing dots, cascade tiles, neon flicker, pendulum, radar, stretch letters, depth blur, snap back).
+- [x] Verify the new templates, pairings, and animations on desktop and mobile.

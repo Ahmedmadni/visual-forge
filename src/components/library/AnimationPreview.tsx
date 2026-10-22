@@ -84,6 +84,14 @@ export function AnimationPreview({
       {kind === "login-door-open" && <LoginDoorOpen />}
       {kind === "login-spotlight-stage" && <LoginSpotlightStage />}
       {kind === "login-paper-plane" && <LoginPaperPlane />}
+      {kind === "breathing-dots" && <BreathingDots />}
+      {kind === "cascade-tiles" && <CascadeTiles />}
+      {kind === "neon-flicker" && <NeonFlicker />}
+      {kind === "pendulum-swing" && <PendulumSwing />}
+      {kind === "radar-sweep" && <RadarSweep />}
+      {kind === "stretch-letters" && <StretchLetters />}
+      {kind === "depth-blur" && <DepthBlur />}
+      {kind === "snap-back" && <SnapBack />}
     </div>
   );
 }
@@ -1034,5 +1042,118 @@ function IrisWipe() {
         Page two
       </div>
     </div>
+  );
+}
+
+function BreathingDots() {
+  return (
+    <div className="flex items-center gap-2">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="size-3 rounded-full bg-primary"
+          style={{ animation: `breathing-dots 1.8s ease-in-out ${i * 0.3}s infinite` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CascadeTiles() {
+  return (
+    <div className="grid grid-cols-3 gap-1.5" style={{ perspective: 300 }}>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span
+          key={i}
+          className={cn("h-7 w-9 rounded-sm", i % 2 ? "bg-primary/70" : "bg-foreground/70")}
+          style={{
+            animation: `cascade-tiles 2.4s cubic-bezier(.32,.72,0,1) ${i * 0.12}s infinite`,
+            transformOrigin: "top",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function NeonFlicker() {
+  return (
+    <span
+      className="rounded border border-primary/60 px-4 py-2 font-mono text-sm tracking-[.3em] text-primary"
+      style={{ animation: "neon-flicker 2.6s linear infinite", textShadow: "0 0 8px var(--color-primary)" }}
+    >
+      OPEN
+    </span>
+  );
+}
+
+function PendulumSwing() {
+  return (
+    <div className="flex h-16 flex-col items-center">
+      <span className="size-1.5 rounded-full bg-foreground" />
+      <div
+        className="flex flex-col items-center"
+        style={{ animation: "pendulum-swing 1.6s ease-in-out infinite", transformOrigin: "top center" }}
+      >
+        <span className="h-8 w-px bg-foreground/40" />
+        <span className="size-3.5 rounded-full bg-primary" />
+      </div>
+    </div>
+  );
+}
+
+function RadarSweep() {
+  return (
+    <div className="relative size-20 overflow-hidden rounded-full border border-primary/40">
+      <span className="absolute inset-0 rounded-full border border-primary/20" style={{ transform: "scale(.66)" }} />
+      <span className="absolute inset-0 rounded-full border border-primary/20" style={{ transform: "scale(.33)" }} />
+      <span
+        className="absolute left-1/2 top-1/2 h-1/2 w-px origin-top bg-primary"
+        style={{ animation: "radar-sweep 2.4s linear infinite" }}
+      />
+      <span
+        className="absolute left-[30%] top-[28%] size-1.5 rounded-full bg-primary"
+        style={{ animation: "radar-blip 2.4s ease-out .4s infinite" }}
+      />
+      <span
+        className="absolute left-[64%] top-[58%] size-1.5 rounded-full bg-primary"
+        style={{ animation: "radar-blip 2.4s ease-out 1.2s infinite" }}
+      />
+    </div>
+  );
+}
+
+function StretchLetters() {
+  return (
+    <span className="font-display text-lg font-bold" style={{ animation: "stretch-letters 2.2s ease-in-out infinite" }}>
+      FABRIK
+    </span>
+  );
+}
+
+function DepthBlur() {
+  return (
+    <div className="flex items-center gap-3">
+      {["Near", "Mid", "Far"].map((label, i) => (
+        <span
+          key={label}
+          className="rounded border border-border bg-surface px-3 py-2 font-mono text-[9px]"
+          style={{ animation: `depth-blur 3s ease-in-out ${i}s infinite` }}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function SnapBack() {
+  return (
+    <span
+      className="grid size-12 place-items-center rounded-lg bg-primary font-mono text-[9px] text-primary-foreground"
+      style={{ animation: "snap-back 1.4s cubic-bezier(.32,.72,0,1) infinite" }}
+    >
+      TAP
+    </span>
   );
 }

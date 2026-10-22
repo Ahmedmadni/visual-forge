@@ -653,6 +653,46 @@ export const animationAssets: AnimationAsset[] = [
     description: "A circular aperture opens from the center of the screen to reveal the next page, cinema-style.",
     duration: "1200ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "iris", "reveal"], preview: "iris-wipe", frameworks: ["react", "html"],
   },
+  {
+    id: "anm-breathing-dots", slug: "breathing-dots", name: "Breathing Dots", category: "loading",
+    description: "Three dots swell and settle in a calm offset rhythm for lightweight loading states.",
+    duration: "1800ms", easing: "ease-in-out", tags: ["loading", "dots", "calm"], preview: "breathing-dots", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-cascade-tiles", slug: "cascade-tiles", name: "Cascade Tiles", category: "entrance",
+    description: "Gallery tiles flip in along a diagonal cascade with a shared perspective origin.",
+    duration: "2400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["entrance", "tiles", "stagger"], preview: "cascade-tiles", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-neon-flicker", slug: "neon-flicker", name: "Neon Flicker", category: "text",
+    description: "A signage-style label flickers to life with irregular voltage drops before holding steady.",
+    duration: "2600ms", easing: "linear", tags: ["text", "neon", "signage"], preview: "neon-flicker", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-pendulum-swing", slug: "pendulum-swing", name: "Pendulum Swing", category: "hover",
+    description: "A hanging tag swings from its pivot with a damped physical rhythm on hover.",
+    duration: "1600ms", easing: "ease-in-out", tags: ["hover", "physics", "swing"], preview: "pendulum-swing", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-radar-sweep", slug: "radar-sweep", name: "Radar Sweep", category: "loading",
+    description: "A rotating sweep line scans a circular field while contact blips pulse in sequence.",
+    duration: "2400ms", easing: "linear", tags: ["loading", "radar", "scan"], preview: "radar-sweep", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-stretch-letters", slug: "stretch-letters", name: "Stretch Letters", category: "text",
+    description: "Tracking expands and contracts across a wordmark for a breathing editorial headline.",
+    duration: "2200ms", easing: "ease-in-out", tags: ["text", "tracking", "headline"], preview: "stretch-letters", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-depth-blur", slug: "depth-blur", name: "Depth Blur", category: "scroll",
+    description: "Layered cards trade focus as the reader scrolls, simulating a shifting focal plane.",
+    duration: "3000ms", easing: "ease-in-out", tags: ["scroll", "depth", "blur"], preview: "depth-blur", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-snap-back", slug: "snap-back", name: "Snap Back", category: "click",
+    description: "A pressed element compresses, then overshoots back to rest with a springy settle.",
+    duration: "1400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["click", "spring", "feedback"], preview: "snap-back", frameworks: ["react", "html", "tailwind"],
+  },
 ];
 
 /** Builds a ready-to-paste implementation prompt for an animation asset. */
