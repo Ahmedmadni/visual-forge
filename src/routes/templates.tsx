@@ -205,6 +205,34 @@ const templates = [
     parts: ["multitrack-session-timeline", "stem-mix-console", "mastering-reference-review"],
     tone: "Audio",
   },
+  {
+    id: "tpl-podcast",
+    name: "Podcast Production",
+    blurb: "Podcast workflow for chapter editing, take comping and voiceover casting.",
+    parts: ["podcast-chapter-editor", "recording-take-comp", "voiceover-casting-grid"],
+    tone: "Podcast",
+  },
+  {
+    id: "tpl-print",
+    name: "Print Shop",
+    blurb: "Prepress concept for color separation checks, proof approval and signature imposition.",
+    parts: ["prepress-color-separation-check", "press-proof-approval", "print-signature-imposition-map"],
+    tone: "Print",
+  },
+  {
+    id: "tpl-broadcast",
+    name: "Broadcast Ops",
+    blurb: "Radio and live broadcast suite for channel assignment, soundcheck patching and sync licensing.",
+    parts: ["radio-channel-assignment", "soundcheck-input-patch", "sync-license-clearance"],
+    tone: "Broadcast",
+  },
+  {
+    id: "tpl-fieldwork",
+    name: "Field Research",
+    blurb: "Ecology fieldwork kit for phenology calendars, pollinator transects and survey grids.",
+    parts: ["phenology-observation-calendar", "pollinator-transect-count", "survey-grid-recorder"],
+    tone: "Fieldwork",
+  },
 ] as const;
 
 function isLibraryAsset(asset: LibraryAsset | undefined): asset is LibraryAsset {

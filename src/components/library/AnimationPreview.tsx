@@ -92,6 +92,14 @@ export function AnimationPreview({
       {kind === "stretch-letters" && <StretchLetters />}
       {kind === "depth-blur" && <DepthBlur />}
       {kind === "snap-back" && <SnapBack />}
+      {kind === "tilt-glare" && <TiltGlare />}
+      {kind === "magnetic-snap" && <MagneticSnap />}
+      {kind === "unfold-letter" && <UnfoldLetter />}
+      {kind === "stack-fan" && <StackFan />}
+      {kind === "ring-fill" && <RingFill />}
+      {kind === "blur-focus-words" && <BlurFocusWords />}
+      {kind === "drifting-embers" && <DriftingEmbers />}
+      {kind === "slide-overlap" && <SlideOverlap />}
     </div>
   );
 }
@@ -1155,5 +1163,96 @@ function SnapBack() {
     >
       TAP
     </span>
+  );
+}
+
+function TiltGlare() {
+  return (
+    <div className="relative size-14 overflow-hidden rounded-lg border border-border bg-surface" style={{ animation: "tilt-glare 1.8s ease-in-out infinite" }}>
+      <span className="absolute inset-y-0 w-4 bg-foreground/15 blur-sm" style={{ animation: "glare-sweep 1.8s ease-in-out infinite" }} />
+    </div>
+  );
+}
+
+function MagneticSnap() {
+  return (
+    <span
+      className="grid size-12 place-items-center rounded-full bg-primary font-mono text-[9px] text-primary-foreground"
+      style={{ animation: "magnetic-snap 1.4s cubic-bezier(.34,1.56,.64,1) infinite" }}
+    >
+      PULL
+    </span>
+  );
+}
+
+function UnfoldLetter() {
+  return (
+    <div className="w-20 space-y-0.5" style={{ perspective: "200px" }}>
+      <div className="h-5 origin-bottom rounded-t border border-border bg-surface" style={{ animation: "unfold-letter 2.2s ease-in-out infinite" }} />
+      <div className="h-8 rounded-b border border-border bg-background p-1">
+        <div className="h-1 w-3/4 rounded-full bg-foreground/20" />
+        <div className="mt-1 h-1 w-1/2 rounded-full bg-foreground/15" />
+      </div>
+    </div>
+  );
+}
+
+function StackFan() {
+  return (
+    <div className="relative h-16 w-20">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="absolute inset-x-4 top-2 h-12 rounded border border-border bg-surface shadow-sm"
+          style={{ animation: `stack-fan 2.4s ease-in-out ${i * 0.15}s infinite`, transformOrigin: "bottom center", ["--fan" as string]: i - 1 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function RingFill() {
+  return (
+    <div className="relative grid size-14 place-items-center">
+      <svg viewBox="0 0 36 36" className="size-14 -rotate-90">
+        <circle cx="18" cy="18" r="15" fill="none" className="stroke-foreground/10" strokeWidth="3" />
+        <circle cx="18" cy="18" r="15" fill="none" className="stroke-primary" strokeWidth="3" strokeDasharray="94" style={{ animation: "ring-fill 2.4s linear infinite" }} />
+      </svg>
+      <span className="absolute font-mono text-[8px] text-muted-foreground">%</span>
+    </div>
+  );
+}
+
+function BlurFocusWords() {
+  const words = ["كلمة", "تلو", "كلمة"];
+  return (
+    <div dir="rtl" className="flex gap-1.5 font-display text-[13px] font-semibold">
+      {words.map((w, i) => (
+        <span key={w} style={{ animation: `blur-focus-words 2s ease-in-out ${i * 0.4}s infinite` }}>{w}</span>
+      ))}
+    </div>
+  );
+}
+
+function DriftingEmbers() {
+  return (
+    <div className="relative h-16 w-24 overflow-hidden rounded-lg bg-foreground">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span
+          key={i}
+          className="absolute bottom-0 size-1 rounded-full bg-primary"
+          style={{ left: `${12 + i * 18}%`, animation: `drifting-embers 3s linear ${i * 0.6}s infinite` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function SlideOverlap() {
+  return (
+    <div className="relative h-14 w-20 overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="absolute inset-0 grid place-items-center font-mono text-[8px] text-muted-foreground">PAGE A</div>
+      <div className="absolute inset-0 grid place-items-center bg-primary font-mono text-[8px] text-primary-foreground" style={{ animation: "slide-overlap 1.6s cubic-bezier(.7,0,.3,1) infinite" }}>PAGE B</div>
+    </div>
   );
 }

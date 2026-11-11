@@ -603,6 +603,93 @@ function AudioPreview() {
   );
 }
 
+function PodcastPreview() {
+  const chapters = [["00:00", "INTRO"], ["04:12", "GUEST"], ["21:40", "Q&A"], ["38:05", "OUTRO"]];
+  return (
+    <div className="h-full bg-surface p-4 font-mono text-[8px]">
+      <div className="flex justify-between border-b border-border pb-2"><b>EP 42 · EDIT</b><span className="text-primary">48:20</span></div>
+      <div className="mt-3 flex h-8 items-end gap-0.5 rounded border border-border bg-background px-1 pb-1">
+        {[30,55,40,80,60,45,90,35,70,50,85,40,65,30,75,55].map((h, i) => <span key={i} className="w-1 rounded-full bg-foreground/25" style={{ height: `${h}%` }} />)}
+      </div>
+      <div className="mt-3 space-y-1.5">
+        {chapters.map(([time, label], i) => (
+          <div key={label} className="flex items-center gap-2 rounded border border-border px-2 py-1">
+            <span className="text-muted-foreground">{time}</span>
+            <span className="flex-1">{label}</span>
+            <span className={i === 1 ? "text-primary" : "text-muted-foreground/50"}>{i === 1 ? "●" : "○"}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PrintPreview() {
+  const plates = [["C", "bg-cyan-500"], ["M", "bg-fuchsia-500"], ["Y", "bg-yellow-400"], ["K", "bg-foreground"]];
+  return (
+    <div className="h-full bg-background p-4 font-mono text-[8px]">
+      <div className="flex justify-between border-b border-border pb-2"><b>JOB 1187 · PREPRESS</b><span className="text-primary">PROOF ✓</span></div>
+      <div className="mt-3 grid grid-cols-4 gap-1.5">
+        {plates.map(([plate, color]) => (
+          <div key={plate} className="rounded border border-border p-1.5 text-center">
+            <div className={`mx-auto size-6 rounded-sm ${color} opacity-80`} />
+            <div className="mt-1 text-muted-foreground">{plate}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 grid grid-cols-4 gap-0.5 rounded border border-border p-1.5">
+        {Array.from({ length: 8 }, (_, i) => (
+          <div key={i} className="grid h-7 place-items-center rounded-sm bg-surface text-muted-foreground">{i + 1}</div>
+        ))}
+      </div>
+      <div className="mt-2 text-center text-muted-foreground">SIGNATURE · 8 PAGES</div>
+    </div>
+  );
+}
+
+function BroadcastPreview() {
+  const channels = [["CH 1", "ON AIR", true], ["CH 2", "STANDBY", false], ["CH 3", "PATCH", false]] as const;
+  return (
+    <div className="h-full bg-foreground p-4 font-mono text-[8px] text-background">
+      <div className="flex justify-between border-b border-background/15 pb-2"><b>MASTER CONTROL</b><span className="text-primary">LIVE 19:30</span></div>
+      <div className="mt-3 space-y-1.5">
+        {channels.map(([ch, state, live]) => (
+          <div key={ch} className="flex items-center gap-2 rounded bg-background/10 px-2 py-1.5">
+            <span>{ch}</span>
+            <span className="flex-1 text-background/50">{state}</span>
+            <span className={live ? "text-primary" : "text-background/30"}>{live ? "● ON AIR" : "○"}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex h-6 items-end gap-1 rounded bg-background/10 px-1.5 pb-1">
+        {[50,80,35,65,90,45,70,55,85,40].map((h, i) => <span key={i} className="w-1.5 rounded-full bg-primary/80" style={{ height: `${h}%` }} />)}
+      </div>
+    </div>
+  );
+}
+
+function FieldworkPreview() {
+  const rows = [["SITE A", "12 OBS"], ["SITE B", "8 OBS"], ["SITE C", "21 OBS"]];
+  return (
+    <div className="h-full bg-surface p-4 font-mono text-[8px]">
+      <div className="flex justify-between border-b border-border pb-2"><b>TRANSECT · WEEK 14</b><span className="text-primary">SPRING</span></div>
+      <div className="mt-3 grid grid-cols-7 gap-0.5">
+        {Array.from({ length: 21 }, (_, i) => (
+          <div key={i} className={`h-3 rounded-sm ${[2,5,9,13,17].includes(i) ? "bg-primary" : "bg-foreground/10"}`} />
+        ))}
+      </div>
+      <div className="mt-3 space-y-1.5">
+        {rows.map(([site, count]) => (
+          <div key={site} className="flex items-center gap-2 rounded border border-border px-2 py-1">
+            <span className="flex-1">{site}</span>
+            <span className="text-muted-foreground">{count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const previews: Record<string, () => React.ReactElement> = {
   "tpl-saas": SaaSPreview,
   "tpl-console": ConsolePreview,
@@ -628,6 +715,10 @@ const previews: Record<string, () => React.ReactElement> = {
   "tpl-observatory": ObservatoryPreview,
   "tpl-botanic": BotanicPreview,
   "tpl-audio": AudioPreview,
+  "tpl-podcast": PodcastPreview,
+  "tpl-print": PrintPreview,
+  "tpl-broadcast": BroadcastPreview,
+  "tpl-fieldwork": FieldworkPreview,
 };
 
 export function TemplatePreview({ templateId }: TemplatePreviewProps) {
