@@ -693,6 +693,46 @@ export const animationAssets: AnimationAsset[] = [
     description: "A pressed element compresses, then overshoots back to rest with a springy settle.",
     duration: "1400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["click", "spring", "feedback"], preview: "snap-back", frameworks: ["react", "html", "tailwind"],
   },
+  {
+    id: "anm-tilt-glare", slug: "tilt-glare", name: "Tilt Glare", category: "hover",
+    description: "A card tilts on hover while a light glare sweeps across its surface.",
+    duration: "900ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["hover", "glare", "card"], preview: "tilt-glare", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-magnetic-snap", slug: "magnetic-snap", name: "Magnetic Snap", category: "click",
+    description: "A button is pulled toward the pointer, then snaps back with a spring on release.",
+    duration: "700ms", easing: "cubic-bezier(.34,1.56,.64,1)", tags: ["click", "magnetic", "spring"], preview: "magnetic-snap", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-unfold-letter", slug: "unfold-letter", name: "Unfold Letter", category: "entrance",
+    description: "A panel unfolds open like a letter, revealing its content in two folds.",
+    duration: "1100ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["entrance", "fold", "reveal"], preview: "unfold-letter", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-stack-fan", slug: "stack-fan", name: "Stack Fan", category: "scroll",
+    description: "A stack of cards fans out into a spread as the section scrolls into view.",
+    duration: "1200ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["scroll", "cards", "spread"], preview: "stack-fan", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-ring-fill", slug: "ring-fill", name: "Ring Fill", category: "loading",
+    description: "A circular ring fills up around a percentage counter to show progress.",
+    duration: "2400ms", easing: "linear", tags: ["loading", "progress", "ring"], preview: "ring-fill", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-blur-focus-words", slug: "blur-focus-words", name: "Blur Focus Words", category: "text",
+    description: "Words shift from blurred to sharp one after another, like a camera pulling focus.",
+    duration: "2000ms", easing: "ease-in-out", tags: ["text", "blur", "focus"], preview: "blur-focus-words", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-drifting-embers", slug: "drifting-embers", name: "Drifting Embers", category: "background",
+    description: "Small glowing embers rise and drift across the background like sparks from a fire.",
+    duration: "6000ms", easing: "linear", tags: ["background", "particles", "ambient"], preview: "drifting-embers", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-slide-overlap", slug: "slide-overlap", name: "Slide Overlap", category: "page-transition",
+    description: "The incoming page slides over the outgoing one with a layered overlap.",
+    duration: "800ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "slide", "overlap"], preview: "slide-overlap", frameworks: ["react", "html", "tailwind"],
+  },
 ];
 
 /** Builds a ready-to-paste implementation prompt for an animation asset. */

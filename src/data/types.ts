@@ -366,7 +366,15 @@ export interface AnimationAsset {
     | "radar-sweep"
     | "stretch-letters"
     | "depth-blur"
-    | "snap-back";
+    | "snap-back"
+    | "tilt-glare"
+    | "magnetic-snap"
+    | "unfold-letter"
+    | "stack-fan"
+    | "ring-fill"
+    | "blur-focus-words"
+    | "drifting-embers"
+    | "slide-overlap";
   frameworks: Framework[];
 }
 
