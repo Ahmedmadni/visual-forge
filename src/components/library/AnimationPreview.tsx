@@ -1204,7 +1204,7 @@ function StackFan() {
         <div
           key={i}
           className="absolute inset-x-4 top-2 h-12 rounded border border-border bg-surface shadow-sm"
-          style={{ animation: `stack-fan 2.4s ease-in-out ${i * 0.15}s infinite`, transformOrigin: "bottom center" }}
+          style={{ animation: `stack-fan 2.4s ease-in-out ${i * 0.15}s infinite`, transformOrigin: "bottom center", ["--fan" as string]: i - 1 }}
         />
       ))}
     </div>
