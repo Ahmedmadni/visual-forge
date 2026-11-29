@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Add AI Gateway project recommendations for existing components, Arabic fonts, and animations inside Explore.
+- [ ] Register and verify the eight latest animation previews through PreviewRenderer.
+- [ ] Test catalog-only recommendation validation and verify the complete browser flow on desktop and mobile.
+
 - [x] Add eight distinct Arabic typography pairings with real RTL-capable fonts and specimens.
 - [x] Verify the expanded typography gallery on desktop and mobile.
 - [x] Add eight more specialized Arabic pairings without reusing the same display font.

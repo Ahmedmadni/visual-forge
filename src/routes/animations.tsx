@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
-import { AnimationPreview } from "@/components/library/AnimationPreview";
+import { PreviewRenderer } from "@/components/library/PreviewRenderer";
 import { EmptyState } from "@/components/library/AssetBrowser";
 import { FilterBar } from "@/components/library/FilterBar";
 import { SaveButton } from "@/components/library/SaveButton";
@@ -21,6 +21,8 @@ export const Route = createFileRoute("/animations")({
           "Entrance, hover, scroll, click and text animation records with live previews and stored duration/easing metadata.",
       },
       { property: "og:title", content: "Animation Library — FABRIK" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Play and replay motion previews stored in the FABRIK animation library.",
@@ -96,7 +98,7 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
   return (
     <article className="panel group flex flex-col overflow-hidden">
       <div className="relative grid h-44 place-items-center border-b border-border bg-surface-muted px-5">
-        <AnimationPreview kind={asset.preview} playKey={playKey} />
+        <PreviewRenderer kind={asset.preview} playKey={playKey} />
         {!interactive && (
           <button
             type="button"

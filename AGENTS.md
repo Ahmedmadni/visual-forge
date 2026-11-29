@@ -14,3 +14,5 @@
 - Template cards use one explicit preview component per template ID, because renamed duplicates are not acceptable in the curated library.
 - Curated button assets use one explicit interactive preview component per preview key, so no button is a renamed visual duplicate.
 - Arabic typography pairings include real Arabic-capable web fonts, RTL specimens, and zero letter spacing for connected scripts.
+- Project recommendations run through an AI Gateway server function against server-owned catalog candidates; validate IDs and kinds before returning results so AI cannot invent library assets.
+- PreviewRenderer delegates animation keys to the allowlisted animation previews without the generic component fallback, so gallery and recommendation previews remain consistent.
