@@ -17,6 +17,7 @@ import { Route as EffectsRouteImport } from './routes/effects'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as IconsRouteImport } from './routes/icons'
 import { Route as SectionsRouteImport } from './routes/sections'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as TypographyRouteImport } from './routes/typography'
 import { Route as ComponentsIndexRouteImport } from './routes/components.index'
@@ -62,6 +63,11 @@ const SectionsRoute = SectionsRouteImport.update({
   path: '/sections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemplatesRoute = TemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/icons': typeof IconsRoute
   '/sections': typeof SectionsRoute
+  '/studio': typeof StudioRoute
   '/templates': typeof TemplatesRoute
   '/typography': typeof TypographyRoute
   '/components/$slug': typeof ComponentsSlugRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/icons': typeof IconsRoute
   '/sections': typeof SectionsRoute
+  '/studio': typeof StudioRoute
   '/templates': typeof TemplatesRoute
   '/typography': typeof TypographyRoute
   '/components/$slug': typeof ComponentsSlugRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/icons': typeof IconsRoute
   '/sections': typeof SectionsRoute
+  '/studio': typeof StudioRoute
   '/templates': typeof TemplatesRoute
   '/typography': typeof TypographyRoute
   '/components/$slug': typeof ComponentsSlugRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/icons'
     | '/sections'
+    | '/studio'
     | '/templates'
     | '/typography'
     | '/components/$slug'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/icons'
     | '/sections'
+    | '/studio'
     | '/templates'
     | '/typography'
     | '/components/$slug'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/icons'
     | '/sections'
+    | '/studio'
     | '/templates'
     | '/typography'
     | '/components/$slug'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   IconsRoute: typeof IconsRoute
   SectionsRoute: typeof SectionsRoute
+  StudioRoute: typeof StudioRoute
   TemplatesRoute: typeof TemplatesRoute
   TypographyRoute: typeof TypographyRoute
   ComponentsSlugRoute: typeof ComponentsSlugRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/templates': {
       id: '/templates'
       path: '/templates'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   IconsRoute: IconsRoute,
   SectionsRoute: SectionsRoute,
+  StudioRoute: StudioRoute,
   TemplatesRoute: TemplatesRoute,
   TypographyRoute: TypographyRoute,
   ComponentsSlugRoute: ComponentsSlugRoute,

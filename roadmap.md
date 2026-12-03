@@ -1,8 +1,11 @@
 # Roadmap
 
-- [ ] Add AI Gateway project recommendations for existing components, Arabic fonts, and animations inside Explore.
-- [ ] Register and verify the eight latest animation previews through PreviewRenderer.
-- [ ] Test catalog-only recommendation validation and verify the complete browser flow on desktop and mobile.
+- [x] Add AI Gateway project recommendations for existing components, Arabic fonts, and animations inside Explore.
+- [x] Register and verify the eight latest animation previews through PreviewRenderer.
+- [x] Test catalog-only recommendation validation and verify the complete browser flow on desktop and mobile.
+- [ ] Add an Arabic composition studio combining a template, font, motion, and editable text.
+- [ ] Generate safe standalone HTML with blank, desktop, mobile, open, copy, and download states.
+- [ ] Verify template uniqueness, text escaping, generation, and the complete browser flow.
 
 - [x] Add eight distinct Arabic typography pairings with real RTL-capable fonts and specimens.
 - [x] Verify the expanded typography gallery on desktop and mobile.

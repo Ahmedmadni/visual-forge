@@ -9,6 +9,7 @@ import { useLocale, type TranslationKey } from "@/lib/locale";
 
 const nav = [
   { to: "/explore", label: "nav.explore" },
+  { to: "/studio", label: "nav.studio" },
   { to: "/components", label: "nav.components" },
   { to: "/sections", label: "nav.sections" },
   { to: "/animations", label: "nav.animations" },
