@@ -61,8 +61,17 @@ describe("Arabic studio document builder", () => {
       "tpl-store",
     ]);
     expect(new Set(documents).size).toBe(6);
+    const uniqueLayoutMarkers = [
+      'class="saas-hero"',
+      'class="console-sidebar"',
+      'class="learning-progress studio-visual"',
+      'class="library-books studio-cards"',
+      'class="audio-equalizer"',
+      'class="store-product studio-visual"',
+    ];
     for (const [index, template] of studioTemplates.entries()) {
       expect(documents[index]).toContain(`data-layout="${template.id}"`);
+      expect(documents[index]).toContain(uniqueLayoutMarkers[index]);
     }
   });
 

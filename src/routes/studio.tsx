@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Copy, Download, ExternalLink, LayoutTemplate, Monitor, Play, Smartphone } from "lucide-react";
 import { toast } from "sonner";
@@ -53,6 +53,7 @@ function Studio() {
   const [draft, setDraft] = useState<StudioDraft>(initialStudioDraft);
   const [generated, setGenerated] = useState<GeneratedStudioPage | null>(null);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const previewRef = useRef<HTMLElement>(null);
 
   const selectedTemplate = studioTemplates.find((template) => template.id === draft.templateId) ?? studioTemplates[0];
   const selectedFont = arabicStudioFonts.find((font) => font.id === draft.fontId) ?? arabicStudioFonts[0];
@@ -70,6 +71,10 @@ function Studio() {
       templateId: draft.templateId,
       version: (current?.version ?? 0) + 1,
     }));
+    window.requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      previewRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    });
   };
 
   const copyHtml = async () => {
@@ -115,7 +120,7 @@ function Studio() {
 
       <div className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         <form
-          className="overflow-hidden rounded-lg border border-border bg-surface lg:sticky lg:top-20"
+          className="overflow-hidden rounded-lg border border-border bg-surface lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
           onSubmit={(event) => {
             event.preventDefault();
             generate();
@@ -144,7 +149,7 @@ function Studio() {
               </Select>
               {selectedTemplate && (
                 <div className="overflow-hidden rounded-md border border-border bg-surface-muted">
-                  <div className="h-28 border-b border-border"><TemplatePreview templateId={selectedTemplate.id} /></div>
+                  <div className="border-b border-border"><TemplatePreview templateId={selectedTemplate.id} /></div>
                   <p className="p-2.5 text-[11px] leading-relaxed text-muted-foreground">{ar ? selectedTemplate.description : selectedTemplate.englishDescription}</p>
                 </div>
               )}
@@ -182,7 +187,10 @@ function Studio() {
                 <SelectContent>
                   {studioAnimations.map((animation) => (
                     <SelectItem key={animation.id} value={animation.slug}>
-                      {studioAnimationLabel(animation, locale)} · {animation.duration}
+                      <span className="flex w-full items-center justify-between gap-3">
+                        <span>{studioAnimationLabel(animation, locale)}</span>
+                        <span dir="ltr" className="font-mono text-[10px] text-muted-foreground">{animation.duration}</span>
+                      </span>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -219,7 +227,7 @@ function Studio() {
           </div>
         </form>
 
-        <section aria-labelledby="studio-preview-title" className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface">
+        <section ref={previewRef} aria-labelledby="studio-preview-title" className="min-w-0 scroll-mt-20 overflow-hidden rounded-lg border border-border bg-surface">
           <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2.5">
             <div className="me-1 flex gap-1.5" aria-hidden="true"><i className="size-2 rounded-full bg-border-strong" /><i className="size-2 rounded-full bg-border-strong" /><i className="size-2 rounded-full bg-border-strong" /></div>
             <h2 id="studio-preview-title" className="sr-only">{t("studio.preview")}</h2>
