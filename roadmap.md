@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Improve mobile studio editing and selection, with automatic preview updates that preserve scrolling.
+- [x] Verify mobile selection, live text updates, preview continuity, and desktop behavior.
+
 - [x] Add AI Gateway project recommendations for existing components, Arabic fonts, and animations inside Explore.
 - [x] Register and verify the eight latest animation previews through PreviewRenderer.
 - [x] Test catalog-only recommendation validation and verify the complete browser flow on desktop and mobile.

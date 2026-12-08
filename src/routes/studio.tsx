@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Copy, Download, ExternalLink, LayoutTemplate, Monitor, Play, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
 import { TemplatePreview } from "@/components/library/TemplatePreview";
+import { StudioLivePreview } from "@/components/library/StudioLivePreview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,7 +45,30 @@ export const Route = createFileRoute("/studio")({
 interface GeneratedStudioPage {
   document: string;
   templateId: StudioTemplateId;
-  version: number;
+}
+
+function StudioPicker({ value, onChange, label, choices, rtl }: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  choices: readonly { value: string; label: string }[];
+  rtl: boolean;
+}) {
+  return (
+    <>
+      <select aria-label={label} dir={rtl ? "rtl" : "ltr"} value={value} onChange={(event) => onChange(event.target.value)} className="h-12 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden">
+        {choices.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
+      </select>
+      <div className="hidden min-w-0 lg:block">
+        <Select value={value} onValueChange={onChange} dir={rtl ? "rtl" : "ltr"}>
+          <SelectTrigger aria-label={label} className="min-w-0 bg-background"><SelectValue /></SelectTrigger>
+          <SelectContent position="popper" className="max-h-[min(24rem,50dvh)] max-w-[calc(100vw-2rem)]">
+            {choices.map((choice) => <SelectItem key={choice.value} value={choice.value} className="min-h-11 whitespace-normal break-words">{choice.label}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
+    </>
+  );
 }
 
 function Studio() {
@@ -53,7 +77,7 @@ function Studio() {
   const [draft, setDraft] = useState<StudioDraft>(initialStudioDraft);
   const [generated, setGenerated] = useState<GeneratedStudioPage | null>(null);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
-  const previewRef = useRef<HTMLElement>(null);
+  const [mobilePanel, setMobilePanel] = useState<"content" | "design" | "preview">("content");
 
   const selectedTemplate = studioTemplates.find((template) => template.id === draft.templateId) ?? studioTemplates[0];
   const selectedFont = arabicStudioFonts.find((font) => font.id === draft.fontId) ?? arabicStudioFonts[0];
@@ -63,19 +87,16 @@ function Studio() {
     setDraft((current) => ({ ...current, [key]: value }));
   };
 
-  const generate = () => {
+  const generate = useCallback(() => {
     if (!canGenerate) return;
     const document = buildStudioDocument(draft);
-    setGenerated((current) => ({
-      document,
-      templateId: draft.templateId,
-      version: (current?.version ?? 0) + 1,
-    }));
-    window.requestAnimationFrame(() => {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      previewRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-    });
-  };
+    setGenerated((current) => current?.document === document ? current : { document, templateId: draft.templateId });
+  }, [canGenerate, draft]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(generate, 350);
+    return () => window.clearTimeout(timeout);
+  }, [generate]);
 
   const copyHtml = async () => {
     if (!generated || !navigator.clipboard) {
@@ -118,12 +139,19 @@ function Studio() {
         actions={<span className="label-mono w-fit rounded-full border border-border bg-surface px-3 py-1.5">HTML · RTL</span>}
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div role="group" aria-label={ar ? "أقسام الاستوديو" : "Studio views"} className="sticky top-14 z-20 grid grid-cols-3 gap-1 border-b border-border bg-background py-2 lg:hidden">
+        <Button type="button" variant={mobilePanel === "content" ? "secondary" : "ghost"} className="min-h-11 min-w-0 px-2" aria-pressed={mobilePanel === "content"} onClick={() => setMobilePanel("content")}>{ar ? "النص" : "Text"}</Button>
+        <Button type="button" variant={mobilePanel === "design" ? "secondary" : "ghost"} className="min-h-11 min-w-0 px-2" aria-pressed={mobilePanel === "design"} onClick={() => setMobilePanel("design")}>{ar ? "التصميم" : "Design"}</Button>
+        <Button type="button" variant={mobilePanel === "preview" ? "secondary" : "ghost"} className="min-h-11 min-w-0 px-2" aria-pressed={mobilePanel === "preview"} onClick={() => setMobilePanel("preview")}>{ar ? "المعاينة" : "Preview"}</Button>
+      </div>
+
+      <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         <form
-          className="overflow-hidden rounded-lg border border-border bg-surface lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
+          className={cn("min-w-0 overflow-hidden rounded-lg border border-border bg-surface lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto", mobilePanel === "preview" ? "hidden lg:block" : "block")}
           onSubmit={(event) => {
             event.preventDefault();
             generate();
+            setMobilePanel("preview");
           }}
         >
           <div className="border-b border-border px-4 py-3">
@@ -132,21 +160,16 @@ function Studio() {
           </div>
 
           <div className="space-y-5 p-4">
-            <section aria-labelledby="studio-template-label" className="space-y-2">
+            <div className={cn("space-y-5", mobilePanel !== "design" && "hidden lg:block")}>
+            <section aria-labelledby="studio-template-label" className="min-w-0 space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <label id="studio-template-label" className="text-xs font-semibold">{t("studio.template")}</label>
                 <span className="label-mono">01</span>
               </div>
-              <Select value={draft.templateId} onValueChange={(value) => update("templateId", value as StudioTemplateId)}>
-                <SelectTrigger aria-label={t("studio.template")} className="bg-background">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {studioTemplates.map((template) => (
-                    <SelectItem key={template.id} value={template.id}>{ar ? template.name : template.englishName}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <StudioPicker value={draft.templateId} onChange={(value) => {
+                const template = studioTemplates.find((item) => item.id === value);
+                if (template) update("templateId", template.id);
+              }} label={t("studio.template")} rtl={ar} choices={studioTemplates.map((template) => ({ value: template.id, label: ar ? template.name : template.englishName }))} />
               {selectedTemplate && (
                 <div className="overflow-hidden rounded-md border border-border bg-surface-muted">
                   <div className="border-b border-border"><TemplatePreview templateId={selectedTemplate.id} /></div>
@@ -160,16 +183,7 @@ function Studio() {
                 <label id="studio-font-label" className="text-xs font-semibold">{t("studio.font")}</label>
                 <span className="label-mono">02</span>
               </div>
-              <Select value={draft.fontId} onValueChange={(value) => update("fontId", value)}>
-                <SelectTrigger aria-label={t("studio.font")} className="bg-background"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {arabicStudioFonts.map((font) => (
-                    <SelectItem key={font.id} value={font.id}>
-                      <span dir="rtl">{font.name} · {font.displayFont}</span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <StudioPicker value={draft.fontId} onChange={(value) => update("fontId", value)} label={t("studio.font")} rtl={ar} choices={arabicStudioFonts.map((font) => ({ value: font.id, label: `${font.name} · ${font.displayFont}` }))} />
               {selectedFont && (
                 <p dir="rtl" className="rounded-md bg-surface-muted px-3 py-2 text-lg leading-relaxed" style={{ fontFamily: selectedFont.displayStack }}>
                   {selectedFont.sample}
@@ -182,40 +196,29 @@ function Studio() {
                 <label id="studio-motion-label" className="text-xs font-semibold">{t("studio.animation")}</label>
                 <span className="label-mono">03</span>
               </div>
-              <Select value={draft.animationSlug} onValueChange={(value) => update("animationSlug", value)}>
-                <SelectTrigger aria-label={t("studio.animation")} className="bg-background"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {studioAnimations.map((animation) => (
-                    <SelectItem key={animation.id} value={animation.slug}>
-                      <span className="flex w-full items-center justify-between gap-3">
-                        <span>{studioAnimationLabel(animation, locale)}</span>
-                        <span dir="ltr" className="font-mono text-[10px] text-muted-foreground">{animation.duration}</span>
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <StudioPicker value={draft.animationSlug} onChange={(value) => update("animationSlug", value)} label={t("studio.animation")} rtl={ar} choices={studioAnimations.map((animation) => ({ value: animation.slug, label: `${studioAnimationLabel(animation, locale)} · ${animation.duration}` }))} />
             </section>
+            </div>
 
-            <fieldset className="space-y-3 border-t border-border pt-4">
+            <fieldset className={cn("min-w-0 space-y-4 lg:border-t lg:border-border lg:pt-4", mobilePanel !== "content" && "hidden lg:block")}>
               <legend className="mb-3 flex w-full items-center justify-between text-xs font-semibold">
                 <span>{t("studio.content")}</span><span className="label-mono">04</span>
               </legend>
               <label className="block space-y-1.5 text-xs font-medium">
                 <span>{t("studio.projectName")}</span>
-                <Input dir="rtl" value={draft.projectName} onChange={(event) => update("projectName", event.target.value)} maxLength={50} required />
+                <Input dir="rtl" value={draft.projectName} onChange={(event) => update("projectName", event.target.value)} maxLength={50} required className="h-12 text-base lg:h-9 lg:text-sm" />
               </label>
               <label className="block space-y-1.5 text-xs font-medium">
                 <span>{t("studio.headline")}</span>
-                <Input dir="rtl" value={draft.title} onChange={(event) => update("title", event.target.value)} maxLength={100} required />
+                <Input dir="rtl" value={draft.title} onChange={(event) => update("title", event.target.value)} maxLength={100} required className="h-12 text-base lg:h-9 lg:text-sm" />
               </label>
               <label className="block space-y-1.5 text-xs font-medium">
                 <span>{t("studio.body")}</span>
-                <Textarea dir="rtl" value={draft.description} onChange={(event) => update("description", event.target.value)} maxLength={360} required className="min-h-24 resize-y leading-relaxed" />
+                <Textarea dir="rtl" value={draft.description} onChange={(event) => update("description", event.target.value)} maxLength={360} required className="min-h-32 resize-y text-base leading-relaxed lg:min-h-24 lg:text-sm" />
               </label>
               <label className="block space-y-1.5 text-xs font-medium">
                 <span>{t("studio.cta")}</span>
-                <Input dir="rtl" value={draft.cta} onChange={(event) => update("cta", event.target.value)} maxLength={45} required />
+                <Input dir="rtl" value={draft.cta} onChange={(event) => update("cta", event.target.value)} maxLength={45} required className="h-12 text-base lg:h-9 lg:text-sm" />
               </label>
             </fieldset>
           </div>
@@ -227,31 +230,27 @@ function Studio() {
           </div>
         </form>
 
-        <section ref={previewRef} aria-labelledby="studio-preview-title" className="min-w-0 scroll-mt-20 overflow-hidden rounded-lg border border-border bg-surface">
-          <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2.5">
-            <div className="me-1 flex gap-1.5" aria-hidden="true"><i className="size-2 rounded-full bg-border-strong" /><i className="size-2 rounded-full bg-border-strong" /><i className="size-2 rounded-full bg-border-strong" /></div>
+        <section aria-labelledby="studio-preview-title" className={cn("min-w-0 overflow-hidden rounded-lg border border-border bg-surface", mobilePanel !== "preview" && "hidden lg:block")}>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-border px-3 py-2.5 sm:flex">
             <h2 id="studio-preview-title" className="sr-only">{t("studio.preview")}</h2>
             <div dir="ltr" className="min-w-0 flex-1 truncate rounded-md bg-surface-muted px-3 py-1.5 text-left font-mono text-[10px] text-muted-foreground">
               {generated ? `fabrik.local/${generated.templateId}` : "about:blank"}
             </div>
-            <div className="flex items-center gap-1">
-              <Button type="button" size="icon" variant={device === "desktop" ? "secondary" : "ghost"} onClick={() => setDevice("desktop")} aria-label={t("studio.desktop")} title={t("studio.desktop")}><Monitor /></Button>
-              <Button type="button" size="icon" variant={device === "mobile" ? "secondary" : "ghost"} onClick={() => setDevice("mobile")} aria-label={t("studio.mobile")} title={t("studio.mobile")}><Smartphone /></Button>
+            <div className="flex shrink-0 items-center gap-1">
+              <Button type="button" size="icon" className="size-11" variant={device === "desktop" ? "secondary" : "ghost"} onClick={() => setDevice("desktop")} aria-pressed={device === "desktop"} aria-label={t("studio.desktop")} title={t("studio.desktop")}><Monitor /></Button>
+              <Button type="button" size="icon" className="size-11" variant={device === "mobile" ? "secondary" : "ghost"} onClick={() => setDevice("mobile")} aria-pressed={device === "mobile"} aria-label={t("studio.mobile")} title={t("studio.mobile")}><Smartphone /></Button>
             </div>
           </div>
 
-          <div className="flex min-h-[640px] items-start justify-center overflow-auto bg-surface-muted p-0 sm:p-4">
+          <div className="flex items-start justify-center overflow-x-hidden bg-surface-muted p-0 lg:p-4">
             {generated ? (
-              <iframe
-                key={generated.version}
-                data-testid="studio-generated-preview"
+              <StudioLivePreview
                 title={t("studio.preview")}
-                srcDoc={generated.document}
-                sandbox="allow-same-origin allow-forms"
-                className={cn("h-[720px] border-0 bg-surface shadow-panel transition-[width]", device === "mobile" ? "w-[390px] max-w-full shrink-0" : "w-full")}
+                document={generated.document}
+                className={cn("h-[65dvh] min-h-[360px] max-h-[720px] border-0 bg-surface shadow-panel lg:h-[720px]", device === "mobile" ? "w-[390px] max-w-full shrink-0" : "w-full")}
               />
             ) : (
-              <div className="relative grid min-h-[608px] w-full place-items-center overflow-hidden rounded-md border border-dashed border-border-strong bg-background px-6 text-center">
+              <div className="relative grid h-[65dvh] min-h-[360px] w-full place-items-center overflow-hidden rounded-md border border-dashed border-border-strong bg-background px-6 text-center lg:h-[720px]">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
                 <div className="relative max-w-sm">
                   <span className="mx-auto grid size-12 place-items-center rounded-xl border border-border bg-surface text-muted-foreground"><LayoutTemplate className="size-5" /></span>
@@ -262,11 +261,11 @@ function Studio() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-border p-3">
-            <span className="me-auto px-1 text-xs text-muted-foreground">{generated ? t("studio.ready") : t("studio.waiting")}</span>
-            <Button type="button" size="sm" variant="outline" disabled={!generated} onClick={openHtml}><ExternalLink />{t("studio.open")}</Button>
-            <Button type="button" size="sm" variant="outline" disabled={!generated} onClick={() => void copyHtml()}><Copy />{t("studio.copy")}</Button>
-            <Button type="button" size="sm" variant="outline" disabled={!generated} onClick={downloadHtml}><Download />{t("studio.download")}</Button>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-t border-border p-3 sm:flex sm:flex-wrap">
+            <span className="col-span-3 min-w-0 px-1 text-xs leading-relaxed text-muted-foreground sm:me-auto" role="status">{generated ? t("studio.ready") : t("studio.waiting")}</span>
+            <Button type="button" size="sm" className="min-h-11 min-w-0" variant="outline" disabled={!generated} onClick={openHtml}><ExternalLink /><span className="truncate">{t("studio.open")}</span></Button>
+            <Button type="button" size="icon" className="size-11" variant="outline" disabled={!generated} onClick={() => void copyHtml()} aria-label={t("studio.copy")} title={t("studio.copy")}><Copy /></Button>
+            <Button type="button" size="icon" className="size-11" variant="outline" disabled={!generated} onClick={downloadHtml} aria-label={t("studio.download")} title={t("studio.download")}><Download /></Button>
           </div>
         </section>
       </div>

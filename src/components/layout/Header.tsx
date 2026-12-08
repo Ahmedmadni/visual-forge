@@ -29,12 +29,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 lg:px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2 focus-ring rounded-md">
+      <div className="mx-auto grid h-14 max-w-[1600px] grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 sm:flex lg:px-6">
+        <Link to="/" aria-label="FABRIK" className="flex shrink-0 items-center gap-2 focus-ring rounded-md">
           <span className="grid size-7 place-items-center rounded-[7px] bg-foreground text-background">
             <Icon name="Blocks" className="size-4" />
           </span>
-          <span className="font-display text-[15px] font-semibold tracking-tight">FABRIK</span>
+          <span className="hidden font-display text-[15px] font-semibold min-[360px]:inline">FABRIK</span>
         </Link>
 
         <nav className="hidden items-center xl:flex">
@@ -50,11 +50,12 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end gap-2">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="focus-ring flex h-9 w-full max-w-[280px] items-center gap-2 rounded-md border border-border bg-surface px-3 text-[13px] text-muted-foreground transition-colors hover:border-border-strong"
+            aria-label={t("header.search")}
+            className="focus-ring flex size-9 shrink-0 items-center justify-center gap-2 rounded-md border border-border bg-surface text-[13px] text-muted-foreground transition-colors hover:border-border-strong sm:w-full sm:min-w-0 sm:max-w-[280px] sm:shrink sm:justify-start sm:px-3"
           >
             <Icon name="Search" className="size-3.5" />
             <span className="hidden truncate sm:inline">{t("header.search")}</span>
@@ -71,7 +72,7 @@ export function Header() {
             type="button"
             onClick={toggleLocale}
             aria-label={t("header.languageLabel")}
-            className="focus-ring inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="focus-ring inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <Icon name="Languages" className="size-3.5" />
             <span>{t("header.language")}</span>
@@ -79,7 +80,7 @@ export function Header() {
 
           <Link
             to="/collections"
-            className="focus-ring relative grid size-9 place-items-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
+            className="focus-ring relative grid size-9 shrink-0 place-items-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
             aria-label={t("nav.collections")}
           >
             <Icon name="Bookmark" className="size-4" />
@@ -147,7 +148,7 @@ function IconBtn({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "focus-ring grid size-9 place-items-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground",
+        "focus-ring grid size-9 shrink-0 place-items-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground",
         className,
       )}
     >

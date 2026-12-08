@@ -17,3 +17,4 @@
 - Project recommendations run through an AI Gateway server function against server-owned catalog candidates; validate IDs and kinds before returning results so AI cannot invent library assets.
 - PreviewRenderer delegates animation keys to the allowlisted animation previews without the generic component fallback, so gallery and recommendation previews remain consistent.
 - Studio documents are deterministic standalone RTL HTML assembled from allowlisted catalog IDs and escaped user text, because composition must work without AI and user content must never inject markup.
+- Studio live previews debounce draft changes and update the script-free iframe document in place without forced navigation, because mobile editing must preserve focus and scroll positions.
