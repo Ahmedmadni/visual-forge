@@ -690,7 +690,22 @@ function FieldworkPreview() {
   );
 }
 
+function JournalPreview() {
+  return <div className="h-full p-4" dir="rtl"><header className="flex justify-between border-b-2 border-foreground pb-2"><b>مدار · مجلة الأفكار</b><small>العدد ٠٧</small></header><div className="mt-3 grid grid-cols-[1.4fr_1fr] gap-3"><div><span className="label-mono text-primary">قراءة الأسبوع</span><h3 className="mt-1 text-xl font-bold">ما وراء التفاصيل</h3><p className="mt-2 text-[10px] text-muted-foreground">قصص ومقالات تمنح الأفكار منظورًا جديدًا.</p></div><div className="grid place-items-center bg-primary/15"><span className="size-16 rounded-full border-[10px] border-primary" /></div></div><div className="mt-3 grid grid-cols-3 gap-2 text-[8px]">{["ثقافة", "تصميم", "مجتمع"].map(label => <span key={label} className="border-t border-border pt-1">{label} ←</span>)}</div></div>;
+}
+
+function ConferencePreview() {
+  return <div className="grid h-full grid-cols-[1fr_1.1fr] gap-3 bg-foreground p-4 text-background" dir="rtl"><div><span className="label-mono text-primary">ملتقى الإبداع</span><h3 className="mt-2 text-xl font-bold">نلتقي لنصنع الغد</h3><span className="mt-3 block rounded bg-primary px-2 py-1 text-center text-[9px] text-primary-foreground">احجز مقعدك</span></div><div className="rounded-xl border border-background/20 p-3"><b className="text-xs">برنامج اليوم</b>{[["٠٩:٠٠", "الكلمة الافتتاحية"], ["١١:٠٠", "حوار المصممين"], ["١٤:٠٠", "ورشة الأفكار"]].map(([time, title]) => <div key={time} className="mt-2 border-t border-background/15 pt-2 text-[8px]"><span className="text-primary">{time}</span><p>{title}</p></div>)}</div></div>;
+}
+
+function PortfolioPreview() {
+  return <div className="grid h-full grid-cols-[.65fr_1.35fr] gap-3 p-4" dir="rtl"><aside className="border-e border-border pe-3"><span className="mb-3 block size-9 rounded-full bg-primary"/><b className="text-sm">استوديو أثر</b><p className="mt-2 text-[9px] text-muted-foreground">نصمم هويات تستحق التذكر.</p></aside><div className="grid grid-cols-2 gap-2"><div className="col-span-2 grid place-items-center rounded-lg bg-primary/15"><span className="text-3xl font-bold text-primary">أثر.</span></div><div className="grid place-items-center rounded-lg bg-foreground text-background"><span className="size-8 rotate-45 border-4 border-background"/></div><div className="grid place-items-center rounded-lg border border-border bg-surface"><span className="text-xl font-bold">Aa</span></div></div></div>;
+}
+
 const previews: Record<string, () => React.ReactElement> = {
+  "tpl-journal": JournalPreview,
+  "tpl-conference": ConferencePreview,
+  "tpl-portfolio": PortfolioPreview,
   "tpl-saas": SaaSPreview,
   "tpl-console": ConsolePreview,
   "tpl-docs": DocsPreview,

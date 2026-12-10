@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AnimationAsset } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { studioMotionFrames } from "@/data/studio-motion";
 
 export function AnimationPreview({
   kind,
@@ -100,11 +101,35 @@ export function AnimationPreview({
       {kind === "blur-focus-words" && <BlurFocusWords />}
       {kind === "drifting-embers" && <DriftingEmbers />}
       {kind === "slide-overlap" && <SlideOverlap />}
+      {kind === "ink-rise" && <InkRise />}
+      {kind === "aperture-open" && <ApertureOpen />}
+      {kind === "ribbon-drop" && <RibbonDrop />}
+      {kind === "soft-land" && <SoftLand />}
     </div>
   );
 }
 
 const bar = "h-2.5 rounded-full bg-foreground/15";
+
+function MotionStyles() {
+  return <style>{Object.entries(studioMotionFrames).map(([key, frames]) => `@keyframes catalog-${key}{${frames}}`).join("")}</style>;
+}
+
+function InkRise() {
+  return <div><MotionStyles /><p dir="rtl" className="font-display text-2xl font-bold" style={{ letterSpacing: 0, animation: "catalog-ink-rise 1000ms cubic-bezier(.22,1,.36,1) both" }}>أفكار تترك أثرًا</p></div>;
+}
+
+function ApertureOpen() {
+  return <div><MotionStyles /><div className="grid size-32 place-items-center rounded-xl bg-primary text-primary-foreground" style={{ animation: "catalog-aperture-open 1200ms ease-in-out both" }}><span className="size-16 rounded-full border-[12px] border-primary-foreground/50" /></div></div>;
+}
+
+function RibbonDrop() {
+  return <div className="flex gap-2"><MotionStyles />{["01", "02", "03"].map((label, index) => <span key={label} className="grid h-24 w-12 place-items-center rounded-b-xl border border-border bg-surface font-mono text-primary" style={{ animation: `catalog-ribbon-drop 900ms cubic-bezier(.22,1,.36,1) ${index * 100}ms both` }}>{label}</span>)}</div>;
+}
+
+function SoftLand() {
+  return <div><MotionStyles /><div className="rounded-2xl border border-border bg-surface px-7 py-4 text-center shadow-sm" style={{ animation: "catalog-soft-land 1100ms ease-out both" }}><span className="mx-auto mb-2 grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">✓</span><b dir="rtl">وصلت فكرتك</b></div></div>;
+}
 
 function FadeUp() {
   return (

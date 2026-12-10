@@ -1,4 +1,5 @@
 import type { AnimationAsset, AnimationCategory } from "./types";
+import { studioMotionFrames } from "./studio-motion";
 
 export const animationCategories: { value: AnimationCategory; label: string }[] = [
   { value: "hover", label: "Hover" },
@@ -735,12 +736,20 @@ export const animationAssets: AnimationAsset[] = [
   },
 ];
 
+animationAssets.push(
+  { id: "anm-ink-rise", slug: "ink-rise", name: "Ink Rise · صعود الحبر", category: "text", description: "A whole Arabic headline rises through a vertical mask without splitting connected letters.", duration: "1000ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["text", "arabic", "reveal"], preview: "ink-rise", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-aperture-open", slug: "aperture-open", name: "Aperture Open · فتح العدسة", category: "entrance", description: "A circular aperture opens from the center to reveal a complete visual panel.", duration: "1200ms", easing: "ease-in-out", tags: ["entrance", "mask", "circle"], preview: "aperture-open", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-ribbon-drop", slug: "ribbon-drop", name: "Ribbon Drop · هبوط الشرائط", category: "entrance", description: "Cards descend from their top pivot with a staggered ribbon-like rotation.", duration: "900ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["entrance", "cards", "stagger"], preview: "ribbon-drop", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-soft-land", slug: "soft-land", name: "Soft Land · استقرار مرن", category: "entrance", description: "A visual drops, gently compresses on arrival, and settles at its original proportions.", duration: "1100ms", easing: "ease-out", tags: ["entrance", "spring", "settle"], preview: "soft-land", frameworks: ["react", "html", "tailwind"] },
+);
+
 /** Builds a ready-to-paste implementation prompt for an animation asset. */
 export function animationPrompt(asset: AnimationAsset): string {
   return [
     `Implement the "${asset.name}" ${asset.category} animation.`,
     ``,
     `Effect: ${asset.description}`,
+    ...(asset.slug in studioMotionFrames ? [`Exact CSS keyframes: @keyframes ${asset.slug}{${studioMotionFrames[asset.slug as keyof typeof studioMotionFrames]}}`] : []),
     `Duration: ${asset.duration}`,
     `Easing: ${asset.easing}`,
     `Targets: ${asset.frameworks.join(", ")}`,

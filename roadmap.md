@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Add three distinct templates and four motions to the library and studio.
+- [ ] Verify all new layouts, motion selection, and mobile live preview.
+
 - [x] Improve mobile studio editing and selection, with automatic preview updates that preserve scrolling.
 - [x] Verify mobile selection, live text updates, preview continuity, and desktop behavior.
 

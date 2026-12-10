@@ -371,6 +371,10 @@ const registry: Record<CuratedPreviewKind, (props: { scale?: number }) => React.
 };
 
 export const latestAnimationRegistry = {
+  "ink-rise": ({ playKey }: { playKey: number }) => <AnimationPreview kind="ink-rise" playKey={playKey} />,
+  "aperture-open": ({ playKey }: { playKey: number }) => <AnimationPreview kind="aperture-open" playKey={playKey} />,
+  "ribbon-drop": ({ playKey }: { playKey: number }) => <AnimationPreview kind="ribbon-drop" playKey={playKey} />,
+  "soft-land": ({ playKey }: { playKey: number }) => <AnimationPreview kind="soft-land" playKey={playKey} />,
   "tilt-glare": ({ playKey }: { playKey: number }) => <AnimationPreview kind="tilt-glare" playKey={playKey} />,
   "magnetic-snap": ({ playKey }: { playKey: number }) => <AnimationPreview kind="magnetic-snap" playKey={playKey} />,
   "unfold-letter": ({ playKey }: { playKey: number }) => <AnimationPreview kind="unfold-letter" playKey={playKey} />,

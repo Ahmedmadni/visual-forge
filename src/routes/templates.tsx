@@ -29,6 +29,27 @@ export const Route = createFileRoute("/templates")({
 
 const templates = [
   {
+    id: "tpl-journal",
+    name: "مجلة تحريرية · Editorial Journal",
+    blurb: "مجلة عربية بعنوان تحريري كبير، قصة بارزة وفهرس مقالات مرتب.",
+    parts: ["bento-features"],
+    tone: "Editorial",
+  },
+  {
+    id: "tpl-conference",
+    name: "مؤتمر الإبداع · Creative Conference",
+    blurb: "صفحة ملتقى داكنة ببطاقة حضور، برنامج زمني ومتحدثين.",
+    parts: ["spotlight-hero"],
+    tone: "Events",
+  },
+  {
+    id: "tpl-portfolio",
+    name: "معرض أعمال · Design Portfolio",
+    blurb: "معرض بصري بهوية جانبية وشبكة أعمال متفاوتة الأحجام وتفاصيل كل مشروع.",
+    parts: ["bento-features"],
+    tone: "Portfolio",
+  },
+  {
     id: "tpl-saas",
     name: "SaaS Launch",
     blurb: "Spotlight hero, bento features and animated pricing assembled as a template concept.",

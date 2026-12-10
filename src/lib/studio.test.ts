@@ -50,9 +50,12 @@ describe("Arabic studio document builder", () => {
     expect(document).toContain("مشروع &lt;b&gt;آمن&lt;/b&gt;");
   });
 
-  it("provides six distinct real template layouts with unique output", () => {
+  it("provides nine distinct real template layouts with unique output", () => {
     const documents = studioTemplates.map((template) => buildStudioDocument(draft({ templateId: template.id })));
     expect(studioTemplates.map((template) => template.id)).toEqual([
+      "tpl-journal",
+      "tpl-conference",
+      "tpl-portfolio",
       "tpl-saas",
       "tpl-console",
       "tpl-learning",
@@ -60,8 +63,11 @@ describe("Arabic studio document builder", () => {
       "tpl-audio",
       "tpl-store",
     ]);
-    expect(new Set(documents).size).toBe(6);
+    expect(new Set(documents).size).toBe(9);
     const uniqueLayoutMarkers = [
+      'class="journal-index studio-cards"',
+      'class="conference-agenda studio-cards"',
+      'class="portfolio-projects studio-cards"',
       'class="saas-hero"',
       'class="console-sidebar"',
       'class="learning-progress studio-visual"',
@@ -72,6 +78,16 @@ describe("Arabic studio document builder", () => {
     for (const [index, template] of studioTemplates.entries()) {
       expect(documents[index]).toContain(`data-layout="${template.id}"`);
       expect(documents[index]).toContain(uniqueLayoutMarkers[index]);
+    }
+  });
+
+  it.each(["ink-rise", "aperture-open", "ribbon-drop", "soft-land"])("supports the new %s motion with every new layout", (animationSlug) => {
+    for (const templateId of ["tpl-journal", "tpl-conference", "tpl-portfolio"] as const) {
+      const document = buildStudioDocument(draft({ templateId, animationSlug }));
+      expect(document).toContain(`data-motion="${animationSlug}"`);
+      expect(document).toContain("@keyframes studio-motion{");
+      expect(document).toContain("prefers-reduced-motion:reduce");
+      expect(document).not.toContain("<script");
     }
   });
 

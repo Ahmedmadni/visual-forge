@@ -374,7 +374,11 @@ export interface AnimationAsset {
     | "ring-fill"
     | "blur-focus-words"
     | "drifting-embers"
-    | "slide-overlap";
+    | "slide-overlap"
+    | "ink-rise"
+    | "aperture-open"
+    | "ribbon-drop"
+    | "soft-land";
   frameworks: Framework[];
 }
 
