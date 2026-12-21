@@ -11,7 +11,9 @@ export interface RecommendationCandidate {
   description: string;
   tags: string[];
 }
-export interface Recommendation extends RecommendationCandidate { reason: string }
+export interface Recommendation extends RecommendationCandidate {
+  reason: string;
+}
 
 export const projectDescriptionSchema = z.object({
   description: z.string().trim().min(10).max(2000),
@@ -20,39 +22,59 @@ export const projectDescriptionSchema = z.object({
 
 export const recommendationOutputSchema = z.object({
   summary: z.string().max(800),
-  items: z.array(z.object({
-    id: z.string(), kind: z.enum(["component", "typography", "animation"]),
-    reason: z.string().min(1).max(500),
-  })).max(12),
+  items: z
+    .array(
+      z.object({
+        id: z.string(),
+        kind: z.enum(["component", "typography", "animation"]),
+        reason: z.string().min(1).max(500),
+      }),
+    )
+    .max(12),
 });
 
 export function recommendationCatalog(): RecommendationCandidate[] {
   return [
-    ...componentAssets.filter((asset) => asset.type === "component").map((asset) => ({
-      id: asset.id, kind: "component" as const, name: asset.name,
-      description: `${asset.categoryName}: ${asset.description}`, tags: asset.tags,
-    })),
+    ...componentAssets
+      .filter((asset) => asset.type === "component")
+      .map((asset) => ({
+        id: asset.id,
+        kind: "component" as const,
+        name: asset.name,
+        description: `${asset.categoryName}: ${asset.description}`,
+        tags: asset.tags,
+      })),
     ...fontPairings.map((font) => ({
-      id: font.id, kind: "typography" as const, name: font.name,
+      id: font.id,
+      kind: "typography" as const,
+      name: font.name,
       description: `${font.displayFont} + ${font.bodyFont}. ${font.mood}. ${font.direction === "rtl" ? "Arabic RTL" : "Latin"}`,
       tags: font.tags,
     })),
     ...animationAssets.map((animation) => ({
-      id: animation.id, kind: "animation" as const, name: animation.name,
-      description: `${animation.category}: ${animation.description}`, tags: animation.tags,
+      id: animation.id,
+      kind: "animation" as const,
+      name: animation.name,
+      description: `${animation.category}: ${animation.description}`,
+      tags: animation.tags,
     })),
   ];
 }
 
 // Bound the model input while retaining all fonts, motions, and a diverse component shortlist.
 export function recommendationCandidates(description: string): RecommendationCandidate[] {
-  const words = description.toLowerCase().split(/[^\p{L}\p{N}-]+/u).filter((word) => word.length > 2);
+  const words = description
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}-]+/u)
+    .filter((word) => word.length > 2);
   const catalog = recommendationCatalog();
   const score = (item: RecommendationCandidate) => {
     const text = `${item.name} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
     return words.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0);
   };
-  const components = catalog.filter((item) => item.kind === "component").sort((a, b) => score(b) - score(a));
+  const components = catalog
+    .filter((item) => item.kind === "component")
+    .sort((a, b) => score(b) - score(a));
   const chosen = components.slice(0, 60);
   const categories = new Set<string>();
   for (const item of components) {

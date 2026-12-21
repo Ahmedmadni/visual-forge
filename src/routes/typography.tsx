@@ -21,8 +21,8 @@ export const Route = createFileRoute("/typography")({
         property: "og:description",
         content: "Stored font pairings, a working type scale and generated tokens.",
       },
-       { property: "og:type", content: "website" },
-       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Typography,
@@ -81,28 +81,36 @@ function Typography() {
           <SaveButton assetId={active.id} />
         </div>
         <div dir={active.direction ?? (locale === "ar" ? "rtl" : "ltr")}>
-        <h2
-          className="mt-4 text-[34px] font-semibold leading-[1.35] sm:text-[44px]"
-          style={{ fontFamily: active.displayStack }}
-        >
-          {active.sample}
-        </h2>
-        <p
-          className="mt-4 max-w-2xl text-[15px] leading-[1.9] text-muted-foreground"
-          style={{ fontFamily: active.bodyStack }}
-        >
-          {active.bodySample ?? `${active.mood} Body copy sets at 15px with a 1.65 line height so dense documentation stays readable across long scrolls — the quick brown fox jumps over the lazy dog, 0123456789.`}
-        </p>
-        {isArabicPairing && (
-          <div className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
-            {["أبجد هوز حطي كلمن", "١٢٣٤٥٦٧٨٩٠", "واجهة عربية واضحة"].map((sample, index) => (
-              <div key={sample} className="rounded-md border border-border bg-surface-muted p-4">
-                <span className="label-mono block">{index === 0 ? "الحروف" : index === 1 ? "الأرقام" : "واجهة"}</span>
-                <span className="mt-3 block text-lg" style={{ fontFamily: index === 0 ? active.displayStack : active.bodyStack }}>{sample}</span>
-              </div>
-            ))}
-          </div>
-        )}
+          <h2
+            className="mt-4 text-[34px] font-semibold leading-[1.35] sm:text-[44px]"
+            style={{ fontFamily: active.displayStack }}
+          >
+            {active.sample}
+          </h2>
+          <p
+            className="mt-4 max-w-2xl text-[15px] leading-[1.9] text-muted-foreground"
+            style={{ fontFamily: active.bodyStack }}
+          >
+            {active.bodySample ??
+              `${active.mood} Body copy sets at 15px with a 1.65 line height so dense documentation stays readable across long scrolls — the quick brown fox jumps over the lazy dog, 0123456789.`}
+          </p>
+          {isArabicPairing && (
+            <div className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+              {["أبجد هوز حطي كلمن", "١٢٣٤٥٦٧٨٩٠", "واجهة عربية واضحة"].map((sample, index) => (
+                <div key={sample} className="rounded-md border border-border bg-surface-muted p-4">
+                  <span className="label-mono block">
+                    {index === 0 ? "الحروف" : index === 1 ? "الأرقام" : "واجهة"}
+                  </span>
+                  <span
+                    className="mt-3 block text-lg"
+                    style={{ fontFamily: index === 0 ? active.displayStack : active.bodyStack }}
+                  >
+                    {sample}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -122,10 +130,10 @@ function Typography() {
                   fontFamily: step.token === "mono" ? "var(--font-mono)" : active.displayStack,
                   fontSize: step.size,
                   lineHeight: step.lineHeight,
-                   letterSpacing: isArabicPairing ? "0" : step.tracking,
+                  letterSpacing: isArabicPairing ? "0" : step.tracking,
                 }}
               >
-                 {isArabicPairing ? "نظام بصري متوازن" : "Precision parts"}
+                {isArabicPairing ? "نظام بصري متوازن" : "Precision parts"}
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
                 {step.size} / {step.lineHeight} / {step.tracking}

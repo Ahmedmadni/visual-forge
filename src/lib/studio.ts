@@ -13,9 +13,30 @@ export interface StudioTemplate {
 }
 
 export const studioTemplates = [
-  { id: "tpl-journal", sourceName: "Editorial Journal", name: "مجلة تحريرية", englishName: "Editorial journal", description: "قصة بارزة وفهرس مقالات بأسلوب تحريري واسع.", englishDescription: "A featured story and spacious editorial article index." },
-  { id: "tpl-conference", sourceName: "Creative Conference", name: "مؤتمر الإبداع", englishName: "Creative conference", description: "بطاقة حضور وبرنامج زمني ومتحدثون في واجهة داكنة.", englishDescription: "A dark event page with a pass, agenda, and speakers." },
-  { id: "tpl-portfolio", sourceName: "Design Portfolio", name: "معرض أعمال", englishName: "Design portfolio", description: "هوية جانبية وشبكة مشروعات متفاوتة الأحجام.", englishDescription: "A sidebar identity and asymmetric project grid." },
+  {
+    id: "tpl-journal",
+    sourceName: "Editorial Journal",
+    name: "مجلة تحريرية",
+    englishName: "Editorial journal",
+    description: "قصة بارزة وفهرس مقالات بأسلوب تحريري واسع.",
+    englishDescription: "A featured story and spacious editorial article index.",
+  },
+  {
+    id: "tpl-conference",
+    sourceName: "Creative Conference",
+    name: "مؤتمر الإبداع",
+    englishName: "Creative conference",
+    description: "بطاقة حضور وبرنامج زمني ومتحدثون في واجهة داكنة.",
+    englishDescription: "A dark event page with a pass, agenda, and speakers.",
+  },
+  {
+    id: "tpl-portfolio",
+    sourceName: "Design Portfolio",
+    name: "معرض أعمال",
+    englishName: "Design portfolio",
+    description: "هوية جانبية وشبكة مشروعات متفاوتة الأحجام.",
+    englishDescription: "A sidebar identity and asymmetric project grid.",
+  },
   {
     id: "tpl-saas",
     sourceName: "SaaS Launch",
@@ -110,7 +131,8 @@ export const initialStudioDraft: StudioDraft = {
   animationSlug: "fade-up",
   projectName: "مساحة",
   title: "أفكارك تستحق مساحة تنمو فيها",
-  description: "منصة عربية تساعدك على تحويل الخطط اليومية إلى مشروعات واضحة، من الفكرة الأولى حتى لحظة الإطلاق.",
+  description:
+    "منصة عربية تساعدك على تحويل الخطط اليومية إلى مشروعات واضحة، من الفكرة الأولى حتى لحظة الإطلاق.",
   cta: "ابدأ رحلتك الآن",
 };
 
@@ -162,21 +184,32 @@ function safeContent(draft: StudioDraft): SafeContent {
   return {
     projectName: escapeHtml(draft.projectName.trim() || "مشروعي"),
     title: escapeHtml(draft.title.trim() || "عنوان مشروعك هنا"),
-    description: escapeHtml(draft.description.trim() || "اكتب وصفًا واضحًا للقيمة التي يقدمها مشروعك."),
+    description: escapeHtml(
+      draft.description.trim() || "اكتب وصفًا واضحًا للقيمة التي يقدمها مشروعك.",
+    ),
     cta: escapeHtml(draft.cta.trim() || "ابدأ الآن"),
   };
 }
 
 const themes: Record<StudioTemplateId, string> = {
-  "tpl-journal": "--page:oklch(.97 .02 85);--surface:oklch(.99 .008 85);--ink:oklch(.24 .025 45);--muted:oklch(.5 .02 50);--line:oklch(.83 .03 75);--accent:oklch(.48 .15 30);--on-accent:oklch(.99 0 0);--soft:oklch(.9 .05 70);",
-  "tpl-conference": "--page:oklch(.17 .035 280);--surface:oklch(.23 .04 280);--ink:oklch(.97 .015 90);--muted:oklch(.73 .02 280);--line:oklch(.36 .04 280);--accent:oklch(.85 .17 115);--on-accent:oklch(.2 .03 280);--soft:oklch(.3 .07 285);",
-  "tpl-portfolio": "--page:oklch(.98 .005 240);--surface:oklch(1 0 0);--ink:oklch(.22 .02 260);--muted:oklch(.52 .02 260);--line:oklch(.87 .01 240);--accent:oklch(.5 .2 265);--on-accent:oklch(.99 0 0);--soft:oklch(.92 .04 265);",
-  "tpl-saas": "--page:oklch(.975 .008 240);--surface:oklch(1 0 0);--ink:oklch(.22 .025 255);--muted:oklch(.53 .018 255);--line:oklch(.88 .015 245);--accent:oklch(.62 .17 40);--on-accent:oklch(.99 0 0);--soft:oklch(.94 .025 40);",
-  "tpl-console": "--page:oklch(.19 .018 255);--surface:oklch(.235 .02 255);--ink:oklch(.96 .006 240);--muted:oklch(.72 .015 245);--line:oklch(.34 .02 255);--accent:oklch(.76 .13 165);--on-accent:oklch(.18 .02 180);--soft:oklch(.28 .025 190);",
-  "tpl-learning": "--page:oklch(.97 .018 85);--surface:oklch(.995 .008 85);--ink:oklch(.25 .04 55);--muted:oklch(.52 .035 60);--line:oklch(.87 .035 80);--accent:oklch(.57 .16 35);--on-accent:oklch(.99 0 0);--soft:oklch(.92 .06 80);",
-  "tpl-library": "--page:oklch(.965 .025 85);--surface:oklch(.99 .014 85);--ink:oklch(.27 .035 45);--muted:oklch(.5 .035 50);--line:oklch(.82 .04 75);--accent:oklch(.43 .09 145);--on-accent:oklch(.98 .01 90);--soft:oklch(.9 .055 90);",
-  "tpl-audio": "--page:oklch(.16 .025 290);--surface:oklch(.21 .035 290);--ink:oklch(.96 .015 85);--muted:oklch(.7 .025 290);--line:oklch(.34 .035 290);--accent:oklch(.78 .17 85);--on-accent:oklch(.2 .03 290);--soft:oklch(.29 .07 300);",
-  "tpl-store": "--page:oklch(.97 .012 55);--surface:oklch(.995 .005 55);--ink:oklch(.23 .025 35);--muted:oklch(.5 .02 45);--line:oklch(.85 .02 55);--accent:oklch(.46 .12 25);--on-accent:oklch(.99 0 0);--soft:oklch(.91 .035 50);",
+  "tpl-journal":
+    "--page:oklch(.97 .02 85);--surface:oklch(.99 .008 85);--ink:oklch(.24 .025 45);--muted:oklch(.5 .02 50);--line:oklch(.83 .03 75);--accent:oklch(.48 .15 30);--on-accent:oklch(.99 0 0);--soft:oklch(.9 .05 70);",
+  "tpl-conference":
+    "--page:oklch(.17 .035 280);--surface:oklch(.23 .04 280);--ink:oklch(.97 .015 90);--muted:oklch(.73 .02 280);--line:oklch(.36 .04 280);--accent:oklch(.85 .17 115);--on-accent:oklch(.2 .03 280);--soft:oklch(.3 .07 285);",
+  "tpl-portfolio":
+    "--page:oklch(.98 .005 240);--surface:oklch(1 0 0);--ink:oklch(.22 .02 260);--muted:oklch(.52 .02 260);--line:oklch(.87 .01 240);--accent:oklch(.5 .2 265);--on-accent:oklch(.99 0 0);--soft:oklch(.92 .04 265);",
+  "tpl-saas":
+    "--page:oklch(.975 .008 240);--surface:oklch(1 0 0);--ink:oklch(.22 .025 255);--muted:oklch(.53 .018 255);--line:oklch(.88 .015 245);--accent:oklch(.62 .17 40);--on-accent:oklch(.99 0 0);--soft:oklch(.94 .025 40);",
+  "tpl-console":
+    "--page:oklch(.19 .018 255);--surface:oklch(.235 .02 255);--ink:oklch(.96 .006 240);--muted:oklch(.72 .015 245);--line:oklch(.34 .02 255);--accent:oklch(.76 .13 165);--on-accent:oklch(.18 .02 180);--soft:oklch(.28 .025 190);",
+  "tpl-learning":
+    "--page:oklch(.97 .018 85);--surface:oklch(.995 .008 85);--ink:oklch(.25 .04 55);--muted:oklch(.52 .035 60);--line:oklch(.87 .035 80);--accent:oklch(.57 .16 35);--on-accent:oklch(.99 0 0);--soft:oklch(.92 .06 80);",
+  "tpl-library":
+    "--page:oklch(.965 .025 85);--surface:oklch(.99 .014 85);--ink:oklch(.27 .035 45);--muted:oklch(.5 .035 50);--line:oklch(.82 .04 75);--accent:oklch(.43 .09 145);--on-accent:oklch(.98 .01 90);--soft:oklch(.9 .055 90);",
+  "tpl-audio":
+    "--page:oklch(.16 .025 290);--surface:oklch(.21 .035 290);--ink:oklch(.96 .015 85);--muted:oklch(.7 .025 290);--line:oklch(.34 .035 290);--accent:oklch(.78 .17 85);--on-accent:oklch(.2 .03 290);--soft:oklch(.29 .07 300);",
+  "tpl-store":
+    "--page:oklch(.97 .012 55);--surface:oklch(.995 .005 55);--ink:oklch(.23 .025 35);--muted:oklch(.5 .02 45);--line:oklch(.85 .02 55);--accent:oklch(.46 .12 25);--on-accent:oklch(.99 0 0);--soft:oklch(.91 .035 50);",
 };
 
 function navigation(content: SafeContent, className = "studio-nav"): string {
@@ -192,20 +225,51 @@ function consoleTemplate(content: SafeContent): string {
 }
 
 function learningTemplate(content: SafeContent): string {
-  return `<main id="top" class="studio-page learning-page">${navigation(content)}<section class="learning-hero"><div class="studio-title"><span class="studio-kicker">مسار تعلّم عربي</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">${content.cta}</a><span class="learning-meta">١٢ درسًا · ٤ ساعات</span></div></div><div class="learning-progress studio-visual"><div class="learning-ring"><strong>٦٨٪</strong><span>مكتمل</span></div><h2>تقدّمك هذا الأسبوع</h2><p>أكملت ٨ دروس من أصل ١٢</p><div class="learning-line"><i></i></div></div></section><section id="content" class="learning-content"><div class="studio-section-head"><div><span class="studio-kicker">محتوى المسار</span><h2>دروس مصممة خطوة بخطوة</h2></div><span>٣ وحدات</span></div><div class="learning-lessons studio-cards">${[["01", "أساسيات التجربة", "٢٥ دقيقة"], ["02", "بناء نظام واضح", "٤٠ دقيقة"], ["03", "مشروع التخرج", "٦٠ دقيقة"]].map(([number, title, time]) => `<article><i>${number}</i><div><h3>${title}</h3><p>شرح عملي وتطبيق مباشر على مشروعك.</p></div><span>${time}</span><b>←</b></article>`).join("")}</div></section><footer id="details" class="studio-footer">تعلّم بوتيرتك، واحتفظ بتقدّمك دائمًا.</footer></main>`;
+  return `<main id="top" class="studio-page learning-page">${navigation(content)}<section class="learning-hero"><div class="studio-title"><span class="studio-kicker">مسار تعلّم عربي</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">${content.cta}</a><span class="learning-meta">١٢ درسًا · ٤ ساعات</span></div></div><div class="learning-progress studio-visual"><div class="learning-ring"><strong>٦٨٪</strong><span>مكتمل</span></div><h2>تقدّمك هذا الأسبوع</h2><p>أكملت ٨ دروس من أصل ١٢</p><div class="learning-line"><i></i></div></div></section><section id="content" class="learning-content"><div class="studio-section-head"><div><span class="studio-kicker">محتوى المسار</span><h2>دروس مصممة خطوة بخطوة</h2></div><span>٣ وحدات</span></div><div class="learning-lessons studio-cards">${[
+    ["01", "أساسيات التجربة", "٢٥ دقيقة"],
+    ["02", "بناء نظام واضح", "٤٠ دقيقة"],
+    ["03", "مشروع التخرج", "٦٠ دقيقة"],
+  ]
+    .map(
+      ([number, title, time]) =>
+        `<article><i>${number}</i><div><h3>${title}</h3><p>شرح عملي وتطبيق مباشر على مشروعك.</p></div><span>${time}</span><b>←</b></article>`,
+    )
+    .join(
+      "",
+    )}</div></section><footer id="details" class="studio-footer">تعلّم بوتيرتك، واحتفظ بتقدّمك دائمًا.</footer></main>`;
 }
 
 function libraryTemplate(content: SafeContent): string {
-  const books = [["رحلة في المعرفة", "أدب وفكر"], ["مدن عربية", "تاريخ وعمران"], ["فن القراءة", "مهارات"], ["حكايات المكان", "سير وذكريات"]];
+  const books = [
+    ["رحلة في المعرفة", "أدب وفكر"],
+    ["مدن عربية", "تاريخ وعمران"],
+    ["فن القراءة", "مهارات"],
+    ["حكايات المكان", "سير وذكريات"],
+  ];
   return `<main id="top" class="studio-page library-page"><header class="library-masthead"><a class="studio-brand" href="#top">${content.projectName}</a><span>المكتبة العربية المفتوحة</span><a class="studio-text-link" href="#content">الفهرس ←</a></header><section class="library-hero"><div class="studio-title"><span class="studio-kicker">اقرأ · اكتشف · شارك</span><h1>${content.title}</h1><p>${content.description}</p><form class="library-search"><input aria-label="ابحث في المكتبة" placeholder="ابحث عن كتاب أو موضوع…"/><button class="studio-button" type="submit">${content.cta}</button></form></div><aside class="library-note studio-visual"><span>اختيار المحرر</span><blockquote>«في كل كتاب نافذة، وفي كل قراءة بداية جديدة.»</blockquote><small>ملاحظة هذا الأسبوع</small></aside></section><section id="content" class="library-collection"><div class="studio-section-head"><h2>وصل حديثًا إلى الرفوف</h2><a href="#details">عرض الفهرس الكامل ←</a></div><div class="library-books studio-cards">${books.map(([title, category], index) => `<article><div class="library-cover cover-${index + 1}"><span>${content.projectName}</span><b>${title}</b><i></i></div><small>${category}</small><h3>${title}</h3><p>نسخة متاحة للاستعارة</p></article>`).join("")}</div></section><footer id="details" class="studio-footer">المعرفة حق للجميع · أوقات الزيارة يوميًا من ٩ إلى ٩</footer></main>`;
 }
 
 function audioTemplate(content: SafeContent): string {
-  return `<main id="top" class="studio-page audio-page">${navigation(content)}<section class="audio-hero"><div class="studio-title"><span class="studio-kicker">بودكاست · الموسم الثاني</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">▶ ${content.cta}</a><span class="learning-meta">حلقة جديدة كل ثلاثاء</span></div></div><div class="audio-player studio-visual"><div class="audio-disc"><i></i></div><div class="audio-now"><small>يُعرض الآن</small><h2>حديث عن صناعة التفاصيل</h2><p>الحلقة ١٨ · ٤٢ دقيقة</p><div class="audio-equalizer">${[28, 58, 42, 80, 52, 92, 65, 36, 76, 48, 86, 56, 32, 70].map((height) => `<i style="height:${height}%"></i>`).join("")}</div><div class="audio-timeline"><i></i></div><div class="audio-time"><span>١٨:٢٤</span><span>٤٢:١٠</span></div></div></div></section><section id="content" class="audio-episodes"><div class="studio-section-head"><h2>أحدث الحلقات</h2><span>٢٤ حلقة</span></div><div class="audio-list studio-cards">${[["١٨", "صناعة التفاصيل", "٤٢ د"], ["١٧", "صوت المدينة", "٣٦ د"], ["١٦", "حوار مع صانع", "٥١ د"]].map(([number, title, time]) => `<article><b>${number}</b><div><h3>${title}</h3><p>حوار صريح وتجارب تستحق السماع.</p></div><span>${time}</span><i>▶</i></article>`).join("")}</div></section><footer id="details" class="studio-footer">استمع على منصتك المفضلة · ${content.projectName}</footer></main>`;
+  return `<main id="top" class="studio-page audio-page">${navigation(content)}<section class="audio-hero"><div class="studio-title"><span class="studio-kicker">بودكاست · الموسم الثاني</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">▶ ${content.cta}</a><span class="learning-meta">حلقة جديدة كل ثلاثاء</span></div></div><div class="audio-player studio-visual"><div class="audio-disc"><i></i></div><div class="audio-now"><small>يُعرض الآن</small><h2>حديث عن صناعة التفاصيل</h2><p>الحلقة ١٨ · ٤٢ دقيقة</p><div class="audio-equalizer">${[28, 58, 42, 80, 52, 92, 65, 36, 76, 48, 86, 56, 32, 70].map((height) => `<i style="height:${height}%"></i>`).join("")}</div><div class="audio-timeline"><i></i></div><div class="audio-time"><span>١٨:٢٤</span><span>٤٢:١٠</span></div></div></div></section><section id="content" class="audio-episodes"><div class="studio-section-head"><h2>أحدث الحلقات</h2><span>٢٤ حلقة</span></div><div class="audio-list studio-cards">${[
+    ["١٨", "صناعة التفاصيل", "٤٢ د"],
+    ["١٧", "صوت المدينة", "٣٦ د"],
+    ["١٦", "حوار مع صانع", "٥١ د"],
+  ]
+    .map(
+      ([number, title, time]) =>
+        `<article><b>${number}</b><div><h3>${title}</h3><p>حوار صريح وتجارب تستحق السماع.</p></div><span>${time}</span><i>▶</i></article>`,
+    )
+    .join(
+      "",
+    )}</div></section><footer id="details" class="studio-footer">استمع على منصتك المفضلة · ${content.projectName}</footer></main>`;
 }
 
 function storeTemplate(content: SafeContent): string {
-  const products = [["حقيبة يومية", "٣٨٠ ر.س"], ["مصباح طاولة", "٢٤٠ ر.س"], ["دفتر ملاحظات", "٦٥ ر.س"]];
+  const products = [
+    ["حقيبة يومية", "٣٨٠ ر.س"],
+    ["مصباح طاولة", "٢٤٠ ر.س"],
+    ["دفتر ملاحظات", "٦٥ ر.س"],
+  ];
   return `<main id="top" class="studio-page store-page">${navigation(content)}<section class="store-hero"><div class="store-product studio-visual"><span class="store-orbit"></span><div class="store-object"><i></i><b></b></div><small>تفصيلة مصممة لتدوم</small></div><div class="studio-title"><span class="studio-kicker">مجموعة مختارة بعناية</span><h1>${content.title}</h1><p>${content.description}</p><div class="store-price">ابتداءً من <strong>٦٥ ر.س</strong></div><a class="studio-button" href="#content">${content.cta}</a><div class="store-swatches"><i></i><i></i><i></i><span>ثلاث درجات متاحة</span></div></div></section><section id="content" class="store-collection"><div class="studio-section-head"><h2>اختيارات هذا الأسبوع</h2><a href="#details">تسوّق المجموعة ←</a></div><div class="store-grid studio-cards">${products.map(([name, price], index) => `<article><div class="store-thumb thumb-${index + 1}"><i></i><span>جديد</span></div><h3>${name}</h3><p>خامات طبيعية · صناعة محلية</p><strong>${price}</strong></article>`).join("")}</div></section><footer id="details" class="studio-footer">شحن مجاني للطلبات فوق ٣٠٠ ر.س · إرجاع خلال ١٤ يومًا</footer></main>`;
 }
 
@@ -214,7 +278,18 @@ function journalTemplate(content: SafeContent): string {
 }
 
 function conferenceTemplate(content: SafeContent): string {
-  return `<main id="top" class="studio-page conference-page">${navigation(content)}<section class="conference-intro"><div class="studio-title"><span class="studio-kicker">ملتقى الإبداع · الرياض</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">${content.cta}</a><span>لقاءات · حوارات · ورش</span></div></div><aside class="conference-pass studio-visual"><small>بطاقة حضور · نموذج</small><strong>نلتقي<br/>لنصنع الغد.</strong><div class="conference-ticket"><span>قاعة الأفكار</span><b>PASS / 001</b></div></aside></section><section id="content" class="conference-program"><div class="studio-section-head"><h2>برنامج اللقاء</h2><span>أوقات توضيحية</span></div><div class="conference-agenda studio-cards">${[["٠٩:٠٠", "الكلمة الافتتاحية", "مستقبل الصناعات الإبداعية"], ["١١:٠٠", "حوار المصممين", "من الفكرة إلى التجربة"], ["١٤:٠٠", "ورشة الأفكار", "مساحة تطبيق وتجريب"]].map(([time, title, subtitle]) => `<article><time>${time}</time><div><h3>${title}</h3><p>${subtitle}</p></div><span>←</span></article>`).join("")}</div><div class="conference-speakers studio-cards">${["التصميم", "التقنية", "ريادة الأعمال"].map((name, i) => `<article><i>٠${i + 1}</i><h3>حوار ${name}</h3><p>جلسة مع صناع التجربة</p></article>`).join("")}</div></section><footer id="details" class="studio-footer">${content.projectName} · نموذج ملتقى، لا تُحجز مقاعد فعلية</footer></main>`;
+  return `<main id="top" class="studio-page conference-page">${navigation(content)}<section class="conference-intro"><div class="studio-title"><span class="studio-kicker">ملتقى الإبداع · الرياض</span><h1>${content.title}</h1><p>${content.description}</p><div class="studio-actions"><a class="studio-button" href="#content">${content.cta}</a><span>لقاءات · حوارات · ورش</span></div></div><aside class="conference-pass studio-visual"><small>بطاقة حضور · نموذج</small><strong>نلتقي<br/>لنصنع الغد.</strong><div class="conference-ticket"><span>قاعة الأفكار</span><b>PASS / 001</b></div></aside></section><section id="content" class="conference-program"><div class="studio-section-head"><h2>برنامج اللقاء</h2><span>أوقات توضيحية</span></div><div class="conference-agenda studio-cards">${[
+    ["٠٩:٠٠", "الكلمة الافتتاحية", "مستقبل الصناعات الإبداعية"],
+    ["١١:٠٠", "حوار المصممين", "من الفكرة إلى التجربة"],
+    ["١٤:٠٠", "ورشة الأفكار", "مساحة تطبيق وتجريب"],
+  ]
+    .map(
+      ([time, title, subtitle]) =>
+        `<article><time>${time}</time><div><h3>${title}</h3><p>${subtitle}</p></div><span>←</span></article>`,
+    )
+    .join(
+      "",
+    )}</div><div class="conference-speakers studio-cards">${["التصميم", "التقنية", "ريادة الأعمال"].map((name, i) => `<article><i>٠${i + 1}</i><h3>حوار ${name}</h3><p>جلسة مع صناع التجربة</p></article>`).join("")}</div></section><footer id="details" class="studio-footer">${content.projectName} · نموذج ملتقى، لا تُحجز مقاعد فعلية</footer></main>`;
 }
 
 function portfolioTemplate(content: SafeContent): string {
@@ -257,15 +332,22 @@ const motionKeyframes: Record<string, string> = {
   "fade-up": "from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}",
   "blur-reveal": "from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}",
   "scale-in": "from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}",
-  "slide-in-side": "from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}",
-  "flip-in": "from{opacity:0;transform:perspective(800px) rotateX(-65deg)}to{opacity:1;transform:perspective(800px) rotateX(0)}",
+  "slide-in-side":
+    "from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}",
+  "flip-in":
+    "from{opacity:0;transform:perspective(800px) rotateX(-65deg)}to{opacity:1;transform:perspective(800px) rotateX(0)}",
   "floating-motion": "0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}",
-  "tilt-glare": "0%{transform:perspective(900px) rotateX(0) rotateY(0);filter:brightness(1)}45%{transform:perspective(900px) rotateX(4deg) rotateY(-6deg);filter:brightness(1.18)}100%{transform:perspective(900px) rotateX(0) rotateY(0);filter:brightness(1)}",
-  "unfold-letter": "from{opacity:0;transform:perspective(900px) rotateX(-80deg);transform-origin:top}to{opacity:1;transform:perspective(900px) rotateX(0);transform-origin:top}",
-  "stack-fan": "from{opacity:0;transform:translateY(28px) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(0)}",
+  "tilt-glare":
+    "0%{transform:perspective(900px) rotateX(0) rotateY(0);filter:brightness(1)}45%{transform:perspective(900px) rotateX(4deg) rotateY(-6deg);filter:brightness(1.18)}100%{transform:perspective(900px) rotateX(0) rotateY(0);filter:brightness(1)}",
+  "unfold-letter":
+    "from{opacity:0;transform:perspective(900px) rotateX(-80deg);transform-origin:top}to{opacity:1;transform:perspective(900px) rotateX(0);transform-origin:top}",
+  "stack-fan":
+    "from{opacity:0;transform:translateY(28px) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(0)}",
   "blur-focus-words": "0%{opacity:.25;filter:blur(9px)}60%,100%{opacity:1;filter:blur(0)}",
-  "drifting-embers": "0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.85}100%{opacity:0;transform:translate(45px,-85vh) scale(1.3)}",
-  "slide-overlap": "from{opacity:.4;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}",
+  "drifting-embers":
+    "0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.85}100%{opacity:0;transform:translate(45px,-85vh) scale(1.3)}",
+  "slide-overlap":
+    "from{opacity:.4;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}",
 };
 
 function motionCss(animation: AnimationAsset): string {
@@ -294,7 +376,10 @@ const templateCss = `
 
 function fontStylesheet(displayFont: string, bodyFont: string): string {
   const families = [...new Set([displayFont, bodyFont])]
-    .map((family) => `family=${encodeURIComponent(family).replaceAll("%20", "+")}:wght@400;500;600;700;800`)
+    .map(
+      (family) =>
+        `family=${encodeURIComponent(family).replaceAll("%20", "+")}:wght@400;500;600;700;800`,
+    )
     .join("&");
   return `https://fonts.googleapis.com/css2?${families}&display=swap`;
 }

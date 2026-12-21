@@ -102,7 +102,8 @@ const messages = {
 
     "studio.eyebrow": "Composition studio",
     "studio.title": "Build a complete Arabic web draft",
-    "studio.description": "Choose a template, Arabic type pairing, and library motion. Add your words, then generate a standalone page in the blank canvas.",
+    "studio.description":
+      "Choose a template, Arabic type pairing, and library motion. Add your words, then generate a standalone page in the blank canvas.",
     "studio.configuration": "Composition ingredients",
     "studio.configurationHint": "Four choices become one downloadable HTML page.",
     "studio.template": "Page template",
@@ -117,7 +118,8 @@ const messages = {
     "studio.regenerate": "Apply changes & regenerate",
     "studio.preview": "Generated Arabic web page",
     "studio.emptyTitle": "Your web canvas is blank",
-    "studio.emptyDescription": "Choose your ingredients and press Generate. Your complete page will appear here without leaving FABRIK.",
+    "studio.emptyDescription":
+      "Choose your ingredients and press Generate. Your complete page will appear here without leaving FABRIK.",
     "studio.desktop": "Desktop preview",
     "studio.mobile": "Mobile preview",
     "studio.ready": "Standalone HTML · RTL · reduced-motion ready",
@@ -308,7 +310,8 @@ const messages = {
 
     "studio.eyebrow": "استوديو التكوين",
     "studio.title": "ابنِ نموذج ويب عربيًا متكاملًا",
-    "studio.description": "اختر قالبًا وتوليفة خط عربي وحركة من المكتبة، ثم أضف نصوصك ولّد صفحة مستقلة داخل مساحة الويب الفارغة.",
+    "studio.description":
+      "اختر قالبًا وتوليفة خط عربي وحركة من المكتبة، ثم أضف نصوصك ولّد صفحة مستقلة داخل مساحة الويب الفارغة.",
     "studio.configuration": "مكوّنات النموذج",
     "studio.configurationHint": "أربعة اختيارات تتحول إلى صفحة HTML جاهزة للتنزيل.",
     "studio.template": "قالب الصفحة",
@@ -323,7 +326,8 @@ const messages = {
     "studio.regenerate": "تطبيق التغييرات وإعادة التوليد",
     "studio.preview": "صفحة الويب العربية المولّدة",
     "studio.emptyTitle": "مساحة الويب فارغة الآن",
-    "studio.emptyDescription": "اختر العناصر واكتب نصوصك ثم اضغط «توليد النموذج مباشرة» لتظهر الصفحة الكاملة هنا دون مغادرة FABRIK.",
+    "studio.emptyDescription":
+      "اختر العناصر واكتب نصوصك ثم اضغط «توليد النموذج مباشرة» لتظهر الصفحة الكاملة هنا دون مغادرة FABRIK.",
     "studio.desktop": "معاينة سطح المكتب",
     "studio.mobile": "معاينة الهاتف",
     "studio.ready": "HTML مستقل · RTL · يحترم تقليل الحركة",

@@ -20,8 +20,8 @@ export const Route = createFileRoute("/templates")({
         property: "og:description",
         content: "Template concepts assembled from existing FABRIK records.",
       },
-       { property: "og:type", content: "website" },
-       { name: "twitter:card", content: "summary" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Templates,
@@ -166,7 +166,8 @@ const templates = [
   {
     id: "tpl-museum",
     name: "Museum Exhibition",
-    blurb: "Exhibition logistics concept for crate acclimation, object movement and case inspection.",
+    blurb:
+      "Exhibition logistics concept for crate acclimation, object movement and case inspection.",
     parts: ["incoming-crate-acclimation", "object-movement-escort", "display-case-seal-test"],
     tone: "Museum",
   },
@@ -187,8 +188,13 @@ const templates = [
   {
     id: "tpl-garment",
     name: "Garment Production",
-    blurb: "Apparel operations concept spanning measurement review, line balancing and quality control.",
-    parts: ["tech-pack-measurement-review", "sewing-line-balance-board", "inline-quality-defect-map"],
+    blurb:
+      "Apparel operations concept spanning measurement review, line balancing and quality control.",
+    parts: [
+      "tech-pack-measurement-review",
+      "sewing-line-balance-board",
+      "inline-quality-defect-map",
+    ],
     tone: "Manufacturing",
   },
   {
@@ -208,21 +214,24 @@ const templates = [
   {
     id: "tpl-observatory",
     name: "Observatory Night Ops",
-    blurb: "Astronomy workspace for night planning, telescope time allocation and transit monitoring.",
+    blurb:
+      "Astronomy workspace for night planning, telescope time allocation and transit monitoring.",
     parts: ["observatory-night-planner", "telescope-time-allocation", "exoplanet-transit-monitor"],
     tone: "Astronomy",
   },
   {
     id: "tpl-botanic",
     name: "Botanic Garden",
-    blurb: "Horticulture concept spanning living collection lineage, propagation and herbarium sheets.",
+    blurb:
+      "Horticulture concept spanning living collection lineage, propagation and herbarium sheets.",
     parts: ["living-collection-lineage", "propagation-bench-tracker", "herbarium-sheet-composer"],
     tone: "Horticulture",
   },
   {
     id: "tpl-audio",
     name: "Audio Studio",
-    blurb: "Music production suite for multitrack timelines, stem mixing and mastering reference review.",
+    blurb:
+      "Music production suite for multitrack timelines, stem mixing and mastering reference review.",
     parts: ["multitrack-session-timeline", "stem-mix-console", "mastering-reference-review"],
     tone: "Audio",
   },
@@ -237,13 +246,18 @@ const templates = [
     id: "tpl-print",
     name: "Print Shop",
     blurb: "Prepress concept for color separation checks, proof approval and signature imposition.",
-    parts: ["prepress-color-separation-check", "press-proof-approval", "print-signature-imposition-map"],
+    parts: [
+      "prepress-color-separation-check",
+      "press-proof-approval",
+      "print-signature-imposition-map",
+    ],
     tone: "Print",
   },
   {
     id: "tpl-broadcast",
     name: "Broadcast Ops",
-    blurb: "Radio and live broadcast suite for channel assignment, soundcheck patching and sync licensing.",
+    blurb:
+      "Radio and live broadcast suite for channel assignment, soundcheck patching and sync licensing.",
     parts: ["radio-channel-assignment", "soundcheck-input-patch", "sync-license-clearance"],
     tone: "Broadcast",
   },
@@ -285,7 +299,7 @@ function Templates() {
               {parts[0] ? (
                 <Link
                   to="/components/$slug"
-                   params={{ slug: parts[0].slug }}
+                  params={{ slug: parts[0].slug }}
                   className="focus-ring block border-b border-border"
                   aria-label={template.name}
                 >
@@ -302,7 +316,7 @@ function Templates() {
                   {parts[0] ? (
                     <Link
                       to="/components/$slug"
-                       params={{ slug: parts[0].slug }}
+                      params={{ slug: parts[0].slug }}
                       className="font-display text-[16px] font-semibold tracking-tight hover:text-primary"
                     >
                       {template.name}
@@ -322,12 +336,12 @@ function Templates() {
                   <div className="ms-auto flex flex-wrap gap-1.5">
                     {parts.map((part) => (
                       <Link
-                         key={part.id}
+                        key={part.id}
                         to="/components/$slug"
-                         params={{ slug: part.slug }}
+                        params={{ slug: part.slug }}
                         className="focus-ring flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[12px] text-muted-foreground hover:border-border-strong hover:text-foreground"
                       >
-                         {part.name}
+                        {part.name}
                         <Icon name="ArrowUpRight" className="size-3" />
                       </Link>
                     ))}
