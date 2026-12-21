@@ -734,6 +734,110 @@ export const animationAssets: AnimationAsset[] = [
     description: "The incoming page slides over the outgoing one with a layered overlap.",
     duration: "800ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "slide", "overlap"], preview: "slide-overlap", frameworks: ["react", "html", "tailwind"],
   },
+  {
+    id: "anm-svg-path-draw",
+    slug: "svg-path-draw",
+    name: "SVG Path Draw",
+    category: "entrance",
+    description:
+      "A vector path draws itself into view before the supporting shape fades in behind it.",
+    duration: "2200ms",
+    easing: "cubic-bezier(.32,.72,0,1)",
+    tags: ["svg", "path", "draw", "entrance"],
+    preview: "svg-path-draw",
+    frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-spring-field",
+    slug: "spring-field",
+    name: "Spring Field",
+    category: "hover",
+    description:
+      "Nearby nodes react to pointer movement with staggered spring-like displacement and recovery.",
+    duration: "interactive",
+    easing: "cubic-bezier(.2,.9,.3,1.2)",
+    tags: ["hover", "physics", "spring", "pointer"],
+    preview: "spring-field",
+    frameworks: ["react"],
+  },
+  {
+    id: "anm-scroll-camera-zoom",
+    slug: "scroll-camera-zoom",
+    name: "Scroll Camera Zoom",
+    category: "scroll",
+    description:
+      "Scroll the preview to zoom and reframe a layered scene. Works with keyboard scrolling too.",
+    duration: "scroll-linked",
+    easing: "linear",
+    tags: ["scroll", "camera", "zoom", "depth"],
+    preview: "scroll-camera-zoom",
+    frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-scene-fold-3d",
+    slug: "scene-fold-3d",
+    name: "Scene Fold 3D",
+    category: "page-transition",
+    description:
+      "The outgoing surface folds along a vertical hinge while the next scene rotates into place.",
+    duration: "2600ms",
+    easing: "cubic-bezier(.32,.72,0,1)",
+    tags: ["page-transition", "3d", "fold", "scene"],
+    preview: "scene-fold-3d",
+    frameworks: ["react"],
+  },
+  {
+    id: "anm-helix-loader",
+    slug: "helix-loader",
+    name: "Helix Loader",
+    category: "loading",
+    description:
+      "Alternating particles weave around a center axis to create a compact double-helix loader.",
+    duration: "1800ms",
+    easing: "linear",
+    tags: ["loading", "helix", "particles"],
+    preview: "helix-loader",
+    frameworks: ["html", "react"],
+  },
+  {
+    id: "anm-variable-stretch",
+    slug: "variable-stretch",
+    name: "Variable Stretch",
+    category: "text",
+    description:
+      "The whole wordmark scales horizontally while tracking adjusts, unlike tracking-only Stretch Letters.",
+    duration: "2400ms",
+    easing: "ease-in-out",
+    tags: ["text", "variable", "stretch", "headline"],
+    preview: "variable-stretch",
+    frameworks: ["html", "react"],
+  },
+  {
+    id: "anm-path-follow-badge",
+    slug: "path-follow-badge",
+    name: "Path Follow Badge",
+    category: "hover",
+    description:
+      "Hover over or keyboard-focus the preview to send a status badge along a curved SVG path.",
+    duration: "3000ms",
+    easing: "ease-in-out",
+    tags: ["hover", "path", "badge", "svg"],
+    preview: "path-follow-badge",
+    frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-chromatic-focus",
+    slug: "chromatic-focus",
+    name: "Chromatic Focus",
+    category: "text",
+    description:
+      "Subtle chromatic text offsets collapse into a crisp single layer to emphasize focus and clarity.",
+    duration: "1900ms",
+    easing: "cubic-bezier(.32,.72,0,1)",
+    tags: ["text", "chromatic", "focus", "digital"],
+    preview: "chromatic-focus",
+    frameworks: ["html", "react"],
+  },
 ];
 
 animationAssets.push(
@@ -756,7 +860,11 @@ export function animationPrompt(asset: AnimationAsset): string {
     `Tags: ${asset.tags.join(", ")}`,
     ``,
     `Requirements:`,
-    `- Use CSS keyframes (or the framework equivalent) with the exact duration and easing above.`,
+    asset.preview === "scroll-camera-zoom"
+      ? `- Bind scale and translation to scroll progress; support keyboard scrolling and do not autoplay.`
+      : asset.preview === "path-follow-badge"
+        ? `- Animate the badge along the path only on pointer hover or keyboard focus.`
+        : `- Use CSS keyframes (or the framework equivalent) with the exact duration and easing above.`,
     `- Keep the animation GPU-friendly: animate only transform and opacity where possible.`,
     `- Respect prefers-reduced-motion: provide a static fallback.`,
     `- Support RTL layouts (use logical properties, no hard-coded left/right).`,
