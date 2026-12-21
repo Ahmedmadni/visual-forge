@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import type { CuratedPreviewKind } from "@/data/types";
+import type { AnimationAsset, CuratedPreviewKind } from "@/data/types";
+import { AnimationPreview } from "./AnimationPreview";
 import { cn } from "@/lib/utils";
 
 /**
@@ -369,7 +370,36 @@ const registry: Record<CuratedPreviewKind, (props: { scale?: number }) => React.
   "stacked-depth-button": StackedDepthButtonPreview,
 };
 
-export function PreviewRenderer({ kind, scale = 1 }: { kind: CuratedPreviewKind; scale?: number }) {
-  const Component = registry[kind] ?? SegmentedTabsPreview;
-  return <Component scale={scale} />;
+export const latestAnimationRegistry = {
+  "ink-rise": ({ playKey }: { playKey: number }) => <AnimationPreview kind="ink-rise" playKey={playKey} />,
+  "aperture-open": ({ playKey }: { playKey: number }) => <AnimationPreview kind="aperture-open" playKey={playKey} />,
+  "ribbon-drop": ({ playKey }: { playKey: number }) => <AnimationPreview kind="ribbon-drop" playKey={playKey} />,
+  "soft-land": ({ playKey }: { playKey: number }) => <AnimationPreview kind="soft-land" playKey={playKey} />,
+  "tilt-glare": ({ playKey }: { playKey: number }) => <AnimationPreview kind="tilt-glare" playKey={playKey} />,
+  "magnetic-snap": ({ playKey }: { playKey: number }) => <AnimationPreview kind="magnetic-snap" playKey={playKey} />,
+  "unfold-letter": ({ playKey }: { playKey: number }) => <AnimationPreview kind="unfold-letter" playKey={playKey} />,
+  "stack-fan": ({ playKey }: { playKey: number }) => <AnimationPreview kind="stack-fan" playKey={playKey} />,
+  "ring-fill": ({ playKey }: { playKey: number }) => <AnimationPreview kind="ring-fill" playKey={playKey} />,
+  "blur-focus-words": ({ playKey }: { playKey: number }) => <AnimationPreview kind="blur-focus-words" playKey={playKey} />,
+  "drifting-embers": ({ playKey }: { playKey: number }) => <AnimationPreview kind="drifting-embers" playKey={playKey} />,
+  "slide-overlap": ({ playKey }: { playKey: number }) => <AnimationPreview kind="slide-overlap" playKey={playKey} />,
+};
+
+function isCuratedKind(kind: string): kind is CuratedPreviewKind {
+  return Object.hasOwn(registry, kind);
+}
+
+export function PreviewRenderer({ kind, scale = 1, playKey = 0 }: {
+  kind: CuratedPreviewKind | AnimationAsset["preview"]; scale?: number; playKey?: number;
+}) {
+  if (isCuratedKind(kind)) {
+    const Component = registry[kind];
+    return <Component scale={scale} />;
+  }
+  const entry = Object.entries(latestAnimationRegistry).find(([key]) => key === kind);
+  if (entry) {
+    const Component = entry[1];
+    return <Component playKey={playKey} />;
+  }
+  return <AnimationPreview kind={kind} playKey={playKey} />;
 }

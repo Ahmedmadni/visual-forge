@@ -29,6 +29,27 @@ export const Route = createFileRoute("/templates")({
 
 const templates = [
   {
+    id: "tpl-journal",
+    name: "مجلة تحريرية · Editorial Journal",
+    blurb: "مجلة عربية بعنوان تحريري كبير، قصة بارزة وفهرس مقالات مرتب.",
+    parts: ["bento-features"],
+    tone: "Editorial",
+  },
+  {
+    id: "tpl-conference",
+    name: "مؤتمر الإبداع · Creative Conference",
+    blurb: "صفحة ملتقى داكنة ببطاقة حضور، برنامج زمني ومتحدثين.",
+    parts: ["spotlight-hero"],
+    tone: "Events",
+  },
+  {
+    id: "tpl-portfolio",
+    name: "معرض أعمال · Design Portfolio",
+    blurb: "معرض بصري بهوية جانبية وشبكة أعمال متفاوتة الأحجام وتفاصيل كل مشروع.",
+    parts: ["bento-features"],
+    tone: "Portfolio",
+  },
+  {
     id: "tpl-saas",
     name: "SaaS Launch",
     blurb: "Spotlight hero, bento features and animated pricing assembled as a template concept.",
@@ -176,6 +197,62 @@ const templates = [
     blurb: "Editorial and print workflow for copyediting, pagination proofing and edition release.",
     parts: ["manuscript-copyedit-query-board", "book-pagination-proof", "edition-release-manifest"],
     tone: "Publishing",
+  },
+  {
+    id: "tpl-library",
+    name: "Public Library",
+    blurb: "Library operations concept for circulation, hold routing and reading room seating.",
+    parts: ["circulation-checkout-desk", "holds-picklist-routing", "reading-room-seat-booking"],
+    tone: "Library",
+  },
+  {
+    id: "tpl-observatory",
+    name: "Observatory Night Ops",
+    blurb: "Astronomy workspace for night planning, telescope time allocation and transit monitoring.",
+    parts: ["observatory-night-planner", "telescope-time-allocation", "exoplanet-transit-monitor"],
+    tone: "Astronomy",
+  },
+  {
+    id: "tpl-botanic",
+    name: "Botanic Garden",
+    blurb: "Horticulture concept spanning living collection lineage, propagation and herbarium sheets.",
+    parts: ["living-collection-lineage", "propagation-bench-tracker", "herbarium-sheet-composer"],
+    tone: "Horticulture",
+  },
+  {
+    id: "tpl-audio",
+    name: "Audio Studio",
+    blurb: "Music production suite for multitrack timelines, stem mixing and mastering reference review.",
+    parts: ["multitrack-session-timeline", "stem-mix-console", "mastering-reference-review"],
+    tone: "Audio",
+  },
+  {
+    id: "tpl-podcast",
+    name: "Podcast Production",
+    blurb: "Podcast workflow for chapter editing, take comping and voiceover casting.",
+    parts: ["podcast-chapter-editor", "recording-take-comp", "voiceover-casting-grid"],
+    tone: "Podcast",
+  },
+  {
+    id: "tpl-print",
+    name: "Print Shop",
+    blurb: "Prepress concept for color separation checks, proof approval and signature imposition.",
+    parts: ["prepress-color-separation-check", "press-proof-approval", "print-signature-imposition-map"],
+    tone: "Print",
+  },
+  {
+    id: "tpl-broadcast",
+    name: "Broadcast Ops",
+    blurb: "Radio and live broadcast suite for channel assignment, soundcheck patching and sync licensing.",
+    parts: ["radio-channel-assignment", "soundcheck-input-patch", "sync-license-clearance"],
+    tone: "Broadcast",
+  },
+  {
+    id: "tpl-fieldwork",
+    name: "Field Research",
+    blurb: "Ecology fieldwork kit for phenology calendars, pollinator transects and survey grids.",
+    parts: ["phenology-observation-calendar", "pollinator-transect-count", "survey-grid-recorder"],
+    tone: "Fieldwork",
   },
 ] as const;
 

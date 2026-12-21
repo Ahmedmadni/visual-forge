@@ -1,4 +1,5 @@
 import type { AnimationAsset, AnimationCategory } from "./types";
+import { studioMotionFrames } from "./studio-motion";
 
 export const animationCategories: { value: AnimationCategory; label: string }[] = [
   { value: "hover", label: "Hover" },
@@ -654,6 +655,86 @@ export const animationAssets: AnimationAsset[] = [
     duration: "1200ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "iris", "reveal"], preview: "iris-wipe", frameworks: ["react", "html"],
   },
   {
+    id: "anm-breathing-dots", slug: "breathing-dots", name: "Breathing Dots", category: "loading",
+    description: "Three dots swell and settle in a calm offset rhythm for lightweight loading states.",
+    duration: "1800ms", easing: "ease-in-out", tags: ["loading", "dots", "calm"], preview: "breathing-dots", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-cascade-tiles", slug: "cascade-tiles", name: "Cascade Tiles", category: "entrance",
+    description: "Gallery tiles flip in along a diagonal cascade with a shared perspective origin.",
+    duration: "2400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["entrance", "tiles", "stagger"], preview: "cascade-tiles", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-neon-flicker", slug: "neon-flicker", name: "Neon Flicker", category: "text",
+    description: "A signage-style label flickers to life with irregular voltage drops before holding steady.",
+    duration: "2600ms", easing: "linear", tags: ["text", "neon", "signage"], preview: "neon-flicker", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-pendulum-swing", slug: "pendulum-swing", name: "Pendulum Swing", category: "hover",
+    description: "A hanging tag swings from its pivot with a damped physical rhythm on hover.",
+    duration: "1600ms", easing: "ease-in-out", tags: ["hover", "physics", "swing"], preview: "pendulum-swing", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-radar-sweep", slug: "radar-sweep", name: "Radar Sweep", category: "loading",
+    description: "A rotating sweep line scans a circular field while contact blips pulse in sequence.",
+    duration: "2400ms", easing: "linear", tags: ["loading", "radar", "scan"], preview: "radar-sweep", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-stretch-letters", slug: "stretch-letters", name: "Stretch Letters", category: "text",
+    description: "Tracking expands and contracts across a wordmark for a breathing editorial headline.",
+    duration: "2200ms", easing: "ease-in-out", tags: ["text", "tracking", "headline"], preview: "stretch-letters", frameworks: ["html", "tailwind"],
+  },
+  {
+    id: "anm-depth-blur", slug: "depth-blur", name: "Depth Blur", category: "scroll",
+    description: "Layered cards trade focus as the reader scrolls, simulating a shifting focal plane.",
+    duration: "3000ms", easing: "ease-in-out", tags: ["scroll", "depth", "blur"], preview: "depth-blur", frameworks: ["react", "html"],
+  },
+  {
+    id: "anm-snap-back", slug: "snap-back", name: "Snap Back", category: "click",
+    description: "A pressed element compresses, then overshoots back to rest with a springy settle.",
+    duration: "1400ms", easing: "cubic-bezier(.32,.72,0,1)", tags: ["click", "spring", "feedback"], preview: "snap-back", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-tilt-glare", slug: "tilt-glare", name: "Tilt Glare", category: "hover",
+    description: "A card tilts on hover while a light glare sweeps across its surface.",
+    duration: "900ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["hover", "glare", "card"], preview: "tilt-glare", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-magnetic-snap", slug: "magnetic-snap", name: "Magnetic Snap", category: "click",
+    description: "A button is pulled toward the pointer, then snaps back with a spring on release.",
+    duration: "700ms", easing: "cubic-bezier(.34,1.56,.64,1)", tags: ["click", "magnetic", "spring"], preview: "magnetic-snap", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-unfold-letter", slug: "unfold-letter", name: "Unfold Letter", category: "entrance",
+    description: "A panel unfolds open like a letter, revealing its content in two folds.",
+    duration: "1100ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["entrance", "fold", "reveal"], preview: "unfold-letter", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-stack-fan", slug: "stack-fan", name: "Stack Fan", category: "scroll",
+    description: "A stack of cards fans out into a spread as the section scrolls into view.",
+    duration: "1200ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["scroll", "cards", "spread"], preview: "stack-fan", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-ring-fill", slug: "ring-fill", name: "Ring Fill", category: "loading",
+    description: "A circular ring fills up around a percentage counter to show progress.",
+    duration: "2400ms", easing: "linear", tags: ["loading", "progress", "ring"], preview: "ring-fill", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-blur-focus-words", slug: "blur-focus-words", name: "Blur Focus Words", category: "text",
+    description: "Words shift from blurred to sharp one after another, like a camera pulling focus.",
+    duration: "2000ms", easing: "ease-in-out", tags: ["text", "blur", "focus"], preview: "blur-focus-words", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-drifting-embers", slug: "drifting-embers", name: "Drifting Embers", category: "background",
+    description: "Small glowing embers rise and drift across the background like sparks from a fire.",
+    duration: "6000ms", easing: "linear", tags: ["background", "particles", "ambient"], preview: "drifting-embers", frameworks: ["react", "html", "tailwind"],
+  },
+  {
+    id: "anm-slide-overlap", slug: "slide-overlap", name: "Slide Overlap", category: "page-transition",
+    description: "The incoming page slides over the outgoing one with a layered overlap.",
+    duration: "800ms", easing: "cubic-bezier(.7,0,.3,1)", tags: ["page-transition", "slide", "overlap"], preview: "slide-overlap", frameworks: ["react", "html", "tailwind"],
+  },
+  {
     id: "anm-svg-path-draw",
     slug: "svg-path-draw",
     name: "SVG Path Draw",
@@ -685,9 +766,9 @@ export const animationAssets: AnimationAsset[] = [
     name: "Scroll Camera Zoom",
     category: "scroll",
     description:
-      "A scene scales and reframes like a camera push while layered content settles at different depths.",
-    duration: "3200ms",
-    easing: "ease-in-out",
+      "Scroll the preview to zoom and reframe a layered scene. Works with keyboard scrolling too.",
+    duration: "scroll-linked",
+    easing: "linear",
     tags: ["scroll", "camera", "zoom", "depth"],
     preview: "scroll-camera-zoom",
     frameworks: ["react", "html"],
@@ -724,7 +805,7 @@ export const animationAssets: AnimationAsset[] = [
     name: "Variable Stretch",
     category: "text",
     description:
-      "Headline width stretches rhythmically to simulate variable-font axis motion without losing readability.",
+      "The whole wordmark scales horizontally while tracking adjusts, unlike tracking-only Stretch Letters.",
     duration: "2400ms",
     easing: "ease-in-out",
     tags: ["text", "variable", "stretch", "headline"],
@@ -737,7 +818,7 @@ export const animationAssets: AnimationAsset[] = [
     name: "Path Follow Badge",
     category: "hover",
     description:
-      "A small status badge travels along a curved SVG path and eases back to its starting point.",
+      "Hover over or keyboard-focus the preview to send a status badge along a curved SVG path.",
     duration: "3000ms",
     easing: "ease-in-out",
     tags: ["hover", "path", "badge", "svg"],
@@ -759,19 +840,31 @@ export const animationAssets: AnimationAsset[] = [
   },
 ];
 
+animationAssets.push(
+  { id: "anm-ink-rise", slug: "ink-rise", name: "Ink Rise · صعود الحبر", category: "text", description: "A whole Arabic headline rises through a vertical mask without splitting connected letters.", duration: "1000ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["text", "arabic", "reveal"], preview: "ink-rise", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-aperture-open", slug: "aperture-open", name: "Aperture Open · فتح العدسة", category: "entrance", description: "A circular aperture opens from the center to reveal a complete visual panel.", duration: "1200ms", easing: "ease-in-out", tags: ["entrance", "mask", "circle"], preview: "aperture-open", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-ribbon-drop", slug: "ribbon-drop", name: "Ribbon Drop · هبوط الشرائط", category: "entrance", description: "Cards descend from their top pivot with a staggered ribbon-like rotation.", duration: "900ms", easing: "cubic-bezier(.22,1,.36,1)", tags: ["entrance", "cards", "stagger"], preview: "ribbon-drop", frameworks: ["react", "html", "tailwind"] },
+  { id: "anm-soft-land", slug: "soft-land", name: "Soft Land · استقرار مرن", category: "entrance", description: "A visual drops, gently compresses on arrival, and settles at its original proportions.", duration: "1100ms", easing: "ease-out", tags: ["entrance", "spring", "settle"], preview: "soft-land", frameworks: ["react", "html", "tailwind"] },
+);
+
 /** Builds a ready-to-paste implementation prompt for an animation asset. */
 export function animationPrompt(asset: AnimationAsset): string {
   return [
     `Implement the "${asset.name}" ${asset.category} animation.`,
     ``,
     `Effect: ${asset.description}`,
+    ...(asset.slug in studioMotionFrames ? [`Exact CSS keyframes: @keyframes ${asset.slug}{${studioMotionFrames[asset.slug as keyof typeof studioMotionFrames]}}`] : []),
     `Duration: ${asset.duration}`,
     `Easing: ${asset.easing}`,
     `Targets: ${asset.frameworks.join(", ")}`,
     `Tags: ${asset.tags.join(", ")}`,
     ``,
     `Requirements:`,
-    `- Use CSS keyframes (or the framework equivalent) with the exact duration and easing above.`,
+    asset.preview === "scroll-camera-zoom"
+      ? `- Bind scale and translation to scroll progress; support keyboard scrolling and do not autoplay.`
+      : asset.preview === "path-follow-badge"
+        ? `- Animate the badge along the path only on pointer hover or keyboard focus.`
+        : `- Use CSS keyframes (or the framework equivalent) with the exact duration and easing above.`,
     `- Keep the animation GPU-friendly: animate only transform and opacity where possible.`,
     `- Respect prefers-reduced-motion: provide a static fallback.`,
     `- Support RTL layouts (use logical properties, no hard-coded left/right).`,

@@ -366,7 +366,27 @@ export interface AnimationAsset {
     | "variable-stretch"
     | "path-follow-badge"
     | "chromatic-focus"
-    | "iris-wipe";
+    | "iris-wipe"
+    | "breathing-dots"
+    | "cascade-tiles"
+    | "neon-flicker"
+    | "pendulum-swing"
+    | "radar-sweep"
+    | "stretch-letters"
+    | "depth-blur"
+    | "snap-back"
+    | "tilt-glare"
+    | "magnetic-snap"
+    | "unfold-letter"
+    | "stack-fan"
+    | "ring-fill"
+    | "blur-focus-words"
+    | "drifting-embers"
+    | "slide-overlap"
+    | "ink-rise"
+    | "aperture-open"
+    | "ribbon-drop"
+    | "soft-land";
   frameworks: Framework[];
 }
 

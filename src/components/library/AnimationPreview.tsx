@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AnimationAsset } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { studioMotionFrames } from "@/data/studio-motion";
 
 export function AnimationPreview({
   kind,
@@ -71,14 +72,14 @@ export function AnimationPreview({
        {kind === "morph-dots" && <MorphDots />}
        {kind === "marquee-strip" && <MarqueeStrip />}
        {kind === "grid-pulse" && <GridPulse />}
-       {kind === "svg-path-draw" && <SvgPathDraw />}
-       {kind === "spring-field" && <SpringField />}
-       {kind === "scroll-camera-zoom" && <ScrollCameraZoom />}
-       {kind === "scene-fold-3d" && <SceneFold3D />}
-       {kind === "helix-loader" && <HelixLoader />}
-       {kind === "variable-stretch" && <VariableStretch />}
-       {kind === "path-follow-badge" && <PathFollowBadge />}
-       {kind === "chromatic-focus" && <ChromaticFocus />}
+      {kind === "svg-path-draw" && <SvgPathDraw />}
+      {kind === "spring-field" && <SpringField />}
+      {kind === "scroll-camera-zoom" && <ScrollCameraZoom />}
+      {kind === "scene-fold-3d" && <SceneFold3D />}
+      {kind === "helix-loader" && <HelixLoader />}
+      {kind === "variable-stretch" && <VariableStretch />}
+      {kind === "path-follow-badge" && <PathFollowBadge />}
+      {kind === "chromatic-focus" && <ChromaticFocus />}
        {kind === "iris-wipe" && <IrisWipe />}
        {kind === "aurora-ribbons" && <AuroraRibbons />}
        {kind === "contour-wave" && <ContourWave />}
@@ -92,11 +93,51 @@ export function AnimationPreview({
       {kind === "login-door-open" && <LoginDoorOpen />}
       {kind === "login-spotlight-stage" && <LoginSpotlightStage />}
       {kind === "login-paper-plane" && <LoginPaperPlane />}
+      {kind === "breathing-dots" && <BreathingDots />}
+      {kind === "cascade-tiles" && <CascadeTiles />}
+      {kind === "neon-flicker" && <NeonFlicker />}
+      {kind === "pendulum-swing" && <PendulumSwing />}
+      {kind === "radar-sweep" && <RadarSweep />}
+      {kind === "stretch-letters" && <StretchLetters />}
+      {kind === "depth-blur" && <DepthBlur />}
+      {kind === "snap-back" && <SnapBack />}
+      {kind === "tilt-glare" && <TiltGlare />}
+      {kind === "magnetic-snap" && <MagneticSnap />}
+      {kind === "unfold-letter" && <UnfoldLetter />}
+      {kind === "stack-fan" && <StackFan />}
+      {kind === "ring-fill" && <RingFill />}
+      {kind === "blur-focus-words" && <BlurFocusWords />}
+      {kind === "drifting-embers" && <DriftingEmbers />}
+      {kind === "slide-overlap" && <SlideOverlap />}
+      {kind === "ink-rise" && <InkRise />}
+      {kind === "aperture-open" && <ApertureOpen />}
+      {kind === "ribbon-drop" && <RibbonDrop />}
+      {kind === "soft-land" && <SoftLand />}
     </div>
   );
 }
 
 const bar = "h-2.5 rounded-full bg-foreground/15";
+
+function MotionStyles() {
+  return <style>{Object.entries(studioMotionFrames).map(([key, frames]) => `@keyframes catalog-${key}{${frames}}`).join("")}</style>;
+}
+
+function InkRise() {
+  return <div><MotionStyles /><p dir="rtl" className="font-display text-2xl font-bold" style={{ letterSpacing: 0, animation: "catalog-ink-rise 1000ms cubic-bezier(.22,1,.36,1) both" }}>أفكار تترك أثرًا</p></div>;
+}
+
+function ApertureOpen() {
+  return <div><MotionStyles /><div className="grid size-32 place-items-center rounded-xl bg-primary text-primary-foreground" style={{ animation: "catalog-aperture-open 1200ms ease-in-out both" }}><span className="size-16 rounded-full border-[12px] border-primary-foreground/50" /></div></div>;
+}
+
+function RibbonDrop() {
+  return <div className="flex gap-2"><MotionStyles />{["01", "02", "03"].map((label, index) => <span key={label} className="grid h-24 w-12 place-items-center rounded-b-xl border border-border bg-surface font-mono text-primary" style={{ animation: `catalog-ribbon-drop 900ms cubic-bezier(.22,1,.36,1) ${index * 100}ms both` }}>{label}</span>)}</div>;
+}
+
+function SoftLand() {
+  return <div><MotionStyles /><div className="rounded-2xl border border-border bg-surface px-7 py-4 text-center shadow-sm" style={{ animation: "catalog-soft-land 1100ms ease-out both" }}><span className="mx-auto mb-2 grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">✓</span><b dir="rtl">وصلت فكرتك</b></div></div>;
+}
 
 function FadeUp() {
   return (
@@ -1045,6 +1086,209 @@ function IrisWipe() {
   );
 }
 
+function BreathingDots() {
+  return (
+    <div className="flex items-center gap-2">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="size-3 rounded-full bg-primary"
+          style={{ animation: `breathing-dots 1.8s ease-in-out ${i * 0.3}s infinite` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CascadeTiles() {
+  return (
+    <div className="grid grid-cols-3 gap-1.5" style={{ perspective: 300 }}>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span
+          key={i}
+          className={cn("h-7 w-9 rounded-sm", i % 2 ? "bg-primary/70" : "bg-foreground/70")}
+          style={{
+            animation: `cascade-tiles 2.4s cubic-bezier(.32,.72,0,1) ${i * 0.12}s infinite`,
+            transformOrigin: "top",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function NeonFlicker() {
+  return (
+    <span
+      className="rounded border border-primary/60 px-4 py-2 font-mono text-sm tracking-[.3em] text-primary"
+      style={{ animation: "neon-flicker 2.6s linear infinite", textShadow: "0 0 8px var(--color-primary)" }}
+    >
+      OPEN
+    </span>
+  );
+}
+
+function PendulumSwing() {
+  return (
+    <div className="flex h-16 flex-col items-center">
+      <span className="size-1.5 rounded-full bg-foreground" />
+      <div
+        className="flex flex-col items-center"
+        style={{ animation: "pendulum-swing 1.6s ease-in-out infinite", transformOrigin: "top center" }}
+      >
+        <span className="h-8 w-px bg-foreground/40" />
+        <span className="size-3.5 rounded-full bg-primary" />
+      </div>
+    </div>
+  );
+}
+
+function RadarSweep() {
+  return (
+    <div className="relative size-20 overflow-hidden rounded-full border border-primary/40">
+      <span className="absolute inset-0 rounded-full border border-primary/20" style={{ transform: "scale(.66)" }} />
+      <span className="absolute inset-0 rounded-full border border-primary/20" style={{ transform: "scale(.33)" }} />
+      <span
+        className="absolute left-1/2 top-1/2 h-1/2 w-px origin-top bg-primary"
+        style={{ animation: "radar-sweep 2.4s linear infinite" }}
+      />
+      <span
+        className="absolute left-[30%] top-[28%] size-1.5 rounded-full bg-primary"
+        style={{ animation: "radar-blip 2.4s ease-out .4s infinite" }}
+      />
+      <span
+        className="absolute left-[64%] top-[58%] size-1.5 rounded-full bg-primary"
+        style={{ animation: "radar-blip 2.4s ease-out 1.2s infinite" }}
+      />
+    </div>
+  );
+}
+
+function StretchLetters() {
+  return (
+    <span className="font-display text-lg font-bold" style={{ animation: "stretch-letters 2.2s ease-in-out infinite" }}>
+      FABRIK
+    </span>
+  );
+}
+
+function DepthBlur() {
+  return (
+    <div className="flex items-center gap-3">
+      {["Near", "Mid", "Far"].map((label, i) => (
+        <span
+          key={label}
+          className="rounded border border-border bg-surface px-3 py-2 font-mono text-[9px]"
+          style={{ animation: `depth-blur 3s ease-in-out ${i}s infinite` }}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function SnapBack() {
+  return (
+    <span
+      className="grid size-12 place-items-center rounded-lg bg-primary font-mono text-[9px] text-primary-foreground"
+      style={{ animation: "snap-back 1.4s cubic-bezier(.32,.72,0,1) infinite" }}
+    >
+      TAP
+    </span>
+  );
+}
+
+function TiltGlare() {
+  return (
+    <div className="relative size-14 overflow-hidden rounded-lg border border-border bg-surface" style={{ animation: "tilt-glare 1.8s ease-in-out infinite" }}>
+      <span className="absolute inset-y-0 w-4 bg-foreground/15 blur-sm" style={{ animation: "glare-sweep 1.8s ease-in-out infinite" }} />
+    </div>
+  );
+}
+
+function MagneticSnap() {
+  return (
+    <span
+      className="grid size-12 place-items-center rounded-full bg-primary font-mono text-[9px] text-primary-foreground"
+      style={{ animation: "magnetic-snap 1.4s cubic-bezier(.34,1.56,.64,1) infinite" }}
+    >
+      PULL
+    </span>
+  );
+}
+
+function UnfoldLetter() {
+  return (
+    <div className="w-20 space-y-0.5" style={{ perspective: "200px" }}>
+      <div className="h-5 origin-bottom rounded-t border border-border bg-surface" style={{ animation: "unfold-letter 2.2s ease-in-out infinite" }} />
+      <div className="h-8 rounded-b border border-border bg-background p-1">
+        <div className="h-1 w-3/4 rounded-full bg-foreground/20" />
+        <div className="mt-1 h-1 w-1/2 rounded-full bg-foreground/15" />
+      </div>
+    </div>
+  );
+}
+
+function StackFan() {
+  return (
+    <div className="relative h-16 w-20">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="absolute inset-x-4 top-2 h-12 rounded border border-border bg-surface shadow-sm"
+          style={{ animation: `stack-fan 2.4s ease-in-out ${i * 0.15}s infinite`, transformOrigin: "bottom center", ["--fan" as string]: i - 1 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function RingFill() {
+  return (
+    <div className="relative grid size-14 place-items-center">
+      <svg viewBox="0 0 36 36" className="size-14 -rotate-90">
+        <circle cx="18" cy="18" r="15" fill="none" className="stroke-foreground/10" strokeWidth="3" />
+        <circle cx="18" cy="18" r="15" fill="none" className="stroke-primary" strokeWidth="3" strokeDasharray="94" style={{ animation: "ring-fill 2.4s linear infinite" }} />
+      </svg>
+      <span className="absolute font-mono text-[8px] text-muted-foreground">%</span>
+    </div>
+  );
+}
+
+function BlurFocusWords() {
+  const words = ["كلمة", "تلو", "كلمة"];
+  return (
+    <div dir="rtl" className="flex gap-1.5 font-display text-[13px] font-semibold">
+      {words.map((w, i) => (
+        <span key={w} style={{ animation: `blur-focus-words 2s ease-in-out ${i * 0.4}s infinite` }}>{w}</span>
+      ))}
+    </div>
+  );
+}
+
+function DriftingEmbers() {
+  return (
+    <div className="relative h-16 w-24 overflow-hidden rounded-lg bg-foreground">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span
+          key={i}
+          className="absolute bottom-0 size-1 rounded-full bg-primary"
+          style={{ left: `${12 + i * 18}%`, animation: `drifting-embers 3s linear ${i * 0.6}s infinite` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function SlideOverlap() {
+  return (
+    <div className="relative h-14 w-20 overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="absolute inset-0 grid place-items-center font-mono text-[8px] text-muted-foreground">PAGE A</div>
+      <div className="absolute inset-0 grid place-items-center bg-primary font-mono text-[8px] text-primary-foreground" style={{ animation: "slide-overlap 1.6s cubic-bezier(.7,0,.3,1) infinite" }}>PAGE B</div>
+    </div>
+  );
+}
 
 function SvgPathDraw() {
   return (
@@ -1070,16 +1314,29 @@ function SvgPathDraw() {
   );
 }
 
+function useMotionPreference() {
+  const [reduce, setReduce] = useState(true);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduce(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  return reduce;
+}
+
 function SpringField() {
-  const ref = useRef<HTMLDivElement>(null);
   const [point, setPoint] = useState({ x: 90, y: 45 });
+  const reduce = useMotionPreference();
 
   return (
     <div
-      ref={ref}
+      aria-hidden="true"
+      data-motion-preview="spring-field"
       onPointerMove={(event) => {
-        const rect = ref.current?.getBoundingClientRect();
-        if (!rect) return;
+        if (reduce) return;
+        const rect = event.currentTarget.getBoundingClientRect();
         setPoint({ x: event.clientX - rect.left, y: event.clientY - rect.top });
       }}
       onPointerLeave={() => setPoint({ x: 90, y: 45 })}
@@ -1093,11 +1350,11 @@ function SpringField() {
         return (
           <span
             key={i}
-            className="absolute size-4 rounded-full bg-primary/80 transition-transform duration-300"
+            className="absolute size-4 rounded-full bg-primary/80 motion-safe:transition-transform motion-safe:duration-300"
             style={{
               left: baseX,
               top: baseY,
-              transform: `translate(${dx}px, ${dy}px)`,
+              transform: reduce ? "none" : `translate(${dx}px, ${dy}px)`,
               transitionTimingFunction: "cubic-bezier(.2,.9,.3,1.2)",
             }}
           />
@@ -1108,15 +1365,38 @@ function SpringField() {
 }
 
 function ScrollCameraZoom() {
+  const [progress, setProgress] = useState(0);
+  const reduce = useMotionPreference();
+
   return (
-    <div className="relative h-24 w-48 overflow-hidden rounded-xl border border-border bg-surface-muted">
-      <div
-        className="absolute inset-0"
-        style={{ animation: "motion-camera-zoom 3200ms ease-in-out infinite alternate" }}
-      >
-        <span className="absolute left-4 top-4 size-10 rounded-lg bg-primary/20" />
-        <span className="absolute right-5 top-7 h-10 w-16 rounded-lg bg-primary/45" />
-        <span className="absolute bottom-3 left-12 h-7 w-24 rounded-lg bg-primary" />
+    <div
+      aria-label="Scroll preview: camera zoom"
+      role="region"
+      tabIndex={0}
+      data-motion-preview="scroll-camera-zoom"
+      onScroll={(event) => {
+        const pane = event.currentTarget;
+        const range = pane.scrollHeight - pane.clientHeight;
+        if (range > 0) setProgress(Math.max(0, Math.min(1, pane.scrollTop / range)));
+      }}
+      className="relative h-24 w-48 overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <div aria-hidden="true" className="relative h-56">
+        <div className="sticky top-0 h-24 overflow-hidden">
+          <div
+            data-motion-layer="camera-scene"
+            className="absolute inset-0"
+            style={
+              reduce
+                ? undefined
+                : { transform: `scale(${1 + progress * 0.32}) translateY(${progress * -6}px)` }
+            }
+          >
+            <span className="absolute left-4 top-4 size-10 rounded-lg bg-primary/20" />
+            <span className="absolute right-5 top-7 h-10 w-16 rounded-lg bg-primary/45" />
+            <span className="absolute bottom-3 left-12 h-7 w-24 rounded-lg bg-primary" />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -1167,7 +1447,13 @@ function VariableStretch() {
 
 function PathFollowBadge() {
   return (
-    <div className="relative h-24 w-48">
+    <div
+      aria-label="Hover or focus preview: path follow badge"
+      role="region"
+      tabIndex={0}
+      data-motion-preview="path-follow-badge"
+      className="relative h-24 w-48 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 192 96" aria-hidden="true">
         <path
           d="M24 70 C48 20, 132 18, 166 62"
@@ -1179,11 +1465,10 @@ function PathFollowBadge() {
         />
       </svg>
       <span
+        aria-hidden="true"
+        data-motion-layer="follow-badge"
         className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-primary font-mono text-[8px] text-primary-foreground"
-        style={{
-          offsetPath: "path('M24 70 C48 20, 132 18, 166 62')",
-          animation: "motion-path-follow 3000ms ease-in-out infinite alternate",
-        }}
+        style={{ offsetPath: "path('M24 70 C48 20, 132 18, 166 62')" }}
       >
         NEW
       </span>
@@ -1196,13 +1481,15 @@ function ChromaticFocus() {
     <div className="relative grid h-16 w-48 place-items-center overflow-hidden">
       <span className="font-display text-xl font-bold tracking-tight">FOCUS</span>
       <span
-        className="absolute font-display text-xl font-bold tracking-tight text-primary"
+        aria-hidden="true"
+        className="motion-reduce:hidden absolute font-display text-xl font-bold tracking-tight text-primary"
         style={{ animation: "motion-chroma-a 1900ms cubic-bezier(.32,.72,0,1) infinite" }}
       >
         FOCUS
       </span>
       <span
-        className="absolute font-display text-xl font-bold tracking-tight text-accent"
+        aria-hidden="true"
+        className="motion-reduce:hidden absolute font-display text-xl font-bold tracking-tight text-accent"
         style={{ animation: "motion-chroma-b 1900ms cubic-bezier(.32,.72,0,1) infinite" }}
       >
         FOCUS
