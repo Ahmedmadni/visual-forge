@@ -593,6 +593,16 @@
   }
 }
 
+/* Touch users cannot discover a control that is only revealed by hover.
+ * Preserve the existing hover/focus behavior for fine-pointer devices. */
+@media (hover: none), (pointer: coarse) {
+  .animation-replay-control {
+    opacity: 1;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 @keyframes login-walk {
   0% { transform: translateX(-70px); }
   55% { transform: translateX(120px); }
