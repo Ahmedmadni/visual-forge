@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { PageBody, PageHeader } from "@/components/layout/AppShell";
@@ -35,6 +35,8 @@ export const Route = createFileRoute("/animations")({
 function Animations() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const { locale, t } = useLocale();
 
   const results = useMemo(() => {
@@ -82,7 +84,7 @@ function Animations() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {results.map((asset) => (
-            <AnimationCard key={asset.id} asset={asset} />
+            <AnimationCard key={asset.id} asset={asset} ready={ready} />
           ))}
         </div>
       )}
@@ -90,7 +92,7 @@ function Animations() {
   );
 }
 
-function AnimationCard({ asset }: { asset: AnimationAsset }) {
+function AnimationCard({ asset, ready }: { asset: AnimationAsset; ready: boolean }) {
   const [playKey, setPlayKey] = useState(0);
   const interactive = asset.preview === "magnetic-hover" || asset.preview === "ripple-click";
   const { t } = useLocale();
@@ -103,7 +105,9 @@ function AnimationCard({ asset }: { asset: AnimationAsset }) {
           <button
             type="button"
             onClick={() => setPlayKey((key) => key + 1)}
-            className="focus-ring absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/90 px-2.5 py-1.5 text-[12px] font-medium opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+            data-animation-replay
+            disabled={!ready}
+            className="animation-replay-control focus-ring absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/90 px-2.5 py-1.5 text-[12px] font-medium opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
           >
             <Icon name={playKey === 0 ? "Play" : "RotateCcw"} className="size-3.5" />
             {playKey === 0 ? t("animations.play") : t("animations.replay")}

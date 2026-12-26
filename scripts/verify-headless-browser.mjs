@@ -179,6 +179,56 @@ try {
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
+  const animationReplay = [];
+  for (const width of [360, 390]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: 844,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+    await navigate(
+      `${baseUrl}/animations`,
+      `document.readyState === "complete" && Boolean(document.querySelector("[data-animation-replay]:not(:disabled)"))`,
+      `animation replay control at ${width}px`,
+    );
+    const replay = await evaluate(`(() => {
+      const button = document.querySelector("[data-animation-replay]");
+      button.scrollIntoView({ block: "center", behavior: "instant" });
+      const rect = button.getBoundingClientRect();
+      return {
+        width: innerWidth,
+        coarse: matchMedia("(pointer: coarse)").matches,
+        hover: matchMedia("(hover: hover)").matches,
+        opacity: Number(getComputedStyle(button).opacity),
+        targetHeight: rect.height,
+        targetWidth: rect.width,
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        visible: rect.top >= 0 && rect.bottom <= innerHeight,
+        hittable: button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
+      };
+    })()`);
+    assert(replay.width === width && replay.coarse && !replay.hover,
+      `Animation replay touch simulation incorrect: ${JSON.stringify(replay)}`);
+    assert(replay.opacity >= 0.99 && replay.visible && replay.hittable && replay.targetHeight >= 44 && replay.targetWidth >= 44,
+      `Animation replay must be visible with a 44px touch target: ${JSON.stringify(replay)}`);
+    await send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: replay.x, y: replay.y }],
+    });
+    await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await waitFor(
+      `["Replay", "إعادة"].includes(document.querySelector("[data-animation-replay]")?.textContent.trim())`,
+      `real replay touch interaction at ${width}px`,
+    );
+    animationReplay.push({ ...replay, tapped: true });
+  }
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  await send("Emulation.clearDeviceMetricsOverride");
+  console.log("Animation replay touch:", JSON.stringify(animationReplay));
+
   const auditDirectory = process.env.FABRIK_VISUAL_AUDIT_DIR;
   if (auditDirectory) {
     const librarySlugs = [
