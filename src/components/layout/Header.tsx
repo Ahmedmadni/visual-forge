@@ -30,11 +30,17 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="mx-auto grid h-14 max-w-[1600px] grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 sm:flex lg:px-6">
-        <Link to="/" aria-label="FABRIK" className="flex shrink-0 items-center gap-2 focus-ring rounded-md">
+        <Link
+          to="/"
+          aria-label="FABRIK"
+          className="flex shrink-0 items-center gap-2 focus-ring rounded-md"
+        >
           <span className="grid size-7 place-items-center rounded-[7px] bg-foreground text-background">
             <Icon name="Blocks" className="size-4" />
           </span>
-          <span className="hidden font-display text-[15px] font-semibold min-[360px]:inline">FABRIK</span>
+          <span className="hidden font-display text-[15px] font-semibold min-[360px]:inline">
+            FABRIK
+          </span>
         </Link>
 
         <nav className="hidden items-center xl:flex">

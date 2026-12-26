@@ -17,15 +17,17 @@ describe("Arabic studio document builder", () => {
     const font = arabicStudioFonts.find((item) => item.id === "typ-arabic-product");
     const animation = studioAnimations.find((item) => item.slug === "blur-focus-words");
     if (!font || !animation) throw new Error("Expected studio catalog records");
-    const document = buildStudioDocument(draft({
-      templateId: "tpl-learning",
-      fontId: font.id,
-      animationSlug: animation.slug,
-      projectName: "مدرستي",
-      title: "تعلّم بلا حدود",
-      description: "وصف عربي مخصص للدورة.",
-      cta: "سجّل الآن",
-    }));
+    const document = buildStudioDocument(
+      draft({
+        templateId: "tpl-learning",
+        fontId: font.id,
+        animationSlug: animation.slug,
+        projectName: "مدرستي",
+        title: "تعلّم بلا حدود",
+        description: "وصف عربي مخصص للدورة.",
+        cta: "سجّل الآن",
+      }),
+    );
     expect(document).toContain('data-layout="tpl-learning"');
     expect(document).toContain('data-motion="blur-focus-words"');
     expect(document).toContain(`--display:${font.displayStack}`);
@@ -39,11 +41,13 @@ describe("Arabic studio document builder", () => {
   });
 
   it("escapes user-authored markup instead of injecting it into the page", () => {
-    const document = buildStudioDocument(draft({
-      projectName: "مشروع <b>آمن</b>",
-      title: "</title><script>alert('x')</script>",
-      description: "نص <img src=x onerror=alert(1)> واضح",
-    }));
+    const document = buildStudioDocument(
+      draft({
+        projectName: "مشروع <b>آمن</b>",
+        title: "</title><script>alert('x')</script>",
+        description: "نص <img src=x onerror=alert(1)> واضح",
+      }),
+    );
     expect(document).not.toContain("<script>alert('x')</script>");
     expect(document).not.toContain("<img src=x onerror=alert(1)>");
     expect(document).toContain("&lt;script&gt;");
@@ -51,7 +55,9 @@ describe("Arabic studio document builder", () => {
   });
 
   it("provides nine distinct real template layouts with unique output", () => {
-    const documents = studioTemplates.map((template) => buildStudioDocument(draft({ templateId: template.id })));
+    const documents = studioTemplates.map((template) =>
+      buildStudioDocument(draft({ templateId: template.id })),
+    );
     expect(studioTemplates.map((template) => template.id)).toEqual([
       "tpl-journal",
       "tpl-conference",
@@ -81,18 +87,25 @@ describe("Arabic studio document builder", () => {
     }
   });
 
-  it.each(["ink-rise", "aperture-open", "ribbon-drop", "soft-land"])("supports the new %s motion with every new layout", (animationSlug) => {
-    for (const templateId of ["tpl-journal", "tpl-conference", "tpl-portfolio"] as const) {
-      const document = buildStudioDocument(draft({ templateId, animationSlug }));
-      expect(document).toContain(`data-motion="${animationSlug}"`);
-      expect(document).toContain("@keyframes studio-motion{");
-      expect(document).toContain("prefers-reduced-motion:reduce");
-      expect(document).not.toContain("<script");
-    }
-  });
+  it.each(["ink-rise", "aperture-open", "ribbon-drop", "soft-land"])(
+    "supports the new %s motion with every new layout",
+    (animationSlug) => {
+      for (const templateId of ["tpl-journal", "tpl-conference", "tpl-portfolio"] as const) {
+        const document = buildStudioDocument(draft({ templateId, animationSlug }));
+        expect(document).toContain(`data-motion="${animationSlug}"`);
+        expect(document).toContain("@keyframes studio-motion{");
+        expect(document).toContain("prefers-reduced-motion:reduce");
+        expect(document).not.toContain("<script");
+      }
+    },
+  );
 
   it("rejects identifiers outside the curated catalog", () => {
-    expect(() => buildStudioDocument(draft({ fontId: "invented-font" }))).toThrow("Unknown Arabic studio font");
-    expect(() => buildStudioDocument(draft({ animationSlug: "invented-motion" }))).toThrow("Unknown studio animation");
+    expect(() => buildStudioDocument(draft({ fontId: "invented-font" }))).toThrow(
+      "Unknown Arabic studio font",
+    );
+    expect(() => buildStudioDocument(draft({ animationSlug: "invented-motion" }))).toThrow(
+      "Unknown studio animation",
+    );
   });
 });
