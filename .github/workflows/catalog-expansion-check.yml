@@ -82,6 +82,8 @@ jobs:
         env:
           FABRIK_BASE_URL: http://127.0.0.1:4173
         run: |
+          # Browser regressions use the checked-in catalog fallback, not a connected database.
+          rm -f .env
           bun run dev --host 127.0.0.1 --port 4173 > /tmp/fabrik-stateful.log 2>&1 &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT

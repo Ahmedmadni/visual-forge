@@ -133,6 +133,8 @@ const messages = {
     "collections.title": "Saved assets",
     "collections.description":
       "Collections are stored locally in this browser session as a lightweight scratchpad for the assets you are assembling.",
+    "collections.storageUnavailable":
+      "Collections could not be saved in this browser session. Changes may be lost on reload.",
     "collections.newName": "New collection name",
     "collections.create": "Create",
     "collections.allSaved": "All saved",
@@ -341,6 +343,8 @@ const messages = {
     "collections.title": "العناصر المحفوظة",
     "collections.description":
       "يتم حفظ المجموعات محليًا في جلسة المتصفح الحالية كمساحة خفيفة لتجميع العناصر التي تعمل عليها.",
+    "collections.storageUnavailable":
+      "تعذر حفظ المجموعات في جلسة المتصفح. قد تفقد التغييرات عند إعادة تحميل الصفحة.",
     "collections.newName": "اسم مجموعة جديدة",
     "collections.create": "إنشاء",
     "collections.allSaved": "كل المحفوظات",
