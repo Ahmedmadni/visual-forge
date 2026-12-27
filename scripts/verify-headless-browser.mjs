@@ -210,10 +210,18 @@ try {
         hittable: button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)),
       };
     })()`);
-    assert(replay.width === width && replay.coarse && !replay.hover,
-      `Animation replay touch simulation incorrect: ${JSON.stringify(replay)}`);
-    assert(replay.opacity >= 0.99 && replay.visible && replay.hittable && replay.targetHeight >= 44 && replay.targetWidth >= 44,
-      `Animation replay must be visible with a 44px touch target: ${JSON.stringify(replay)}`);
+    assert(
+      replay.width === width && replay.coarse && !replay.hover,
+      `Animation replay touch simulation incorrect: ${JSON.stringify(replay)}`,
+    );
+    assert(
+      replay.opacity >= 0.99 &&
+        replay.visible &&
+        replay.hittable &&
+        replay.targetHeight >= 44 &&
+        replay.targetWidth >= 44,
+      `Animation replay must be visible with a 44px touch target: ${JSON.stringify(replay)}`,
+    );
     await send("Input.dispatchTouchEvent", {
       type: "touchStart",
       touchPoints: [{ x: replay.x, y: replay.y }],
@@ -409,8 +417,159 @@ try {
   );
   assert(icons.cardHeight >= 176, "Icon cards must retain their expanded presentation height");
 
+  // A saved scratchpad must survive a reload within the same browser session.
+  // Use only the already-running local catalog; block HTTPS requests here.
+  await send("Network.enable");
+  await send("Network.setBlockedURLs", { urls: ["https://*"] });
+  const collectionResults = [];
+  for (const width of [390, 1440]) {
+    const isMobile = width < 500;
+    await send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: isMobile,
+    });
+    await send("Emulation.setTouchEmulationEnabled", { enabled: isMobile });
+    const componentUrl = `${baseUrl}/components/dental-appointment-triage`;
+    const componentReady = `Boolean(document.querySelector('[data-code-loaded="verified:dental-practice-operations:dental-appointment-triage"]'))`;
+    await navigate(componentUrl, componentReady, "collection test component");
+    // The test profile is disposable. Reset only our test scratchpad between
+    // viewport cases, never any external or real browser records.
+    await evaluate(`sessionStorage.removeItem("fabrik-collections-v1")`);
+    await navigate(componentUrl, componentReady, "fresh collection test component");
+
+    const name = `Synthetic collection ${width}`;
+    const nameLiteral = JSON.stringify(name);
+    await evaluate(`document.querySelector('main header button[aria-label="Save"]').click()`);
+    await waitFor(
+      `Boolean(document.querySelector('input[placeholder="New collection"]'))`,
+      "Save to collection popover",
+    );
+    await evaluate(`document.querySelector('input[placeholder="New collection"]').focus()`);
+    await send("Input.insertText", { text: name });
+    await evaluate(`document.querySelector('button[aria-label="Create collection"]').click()`);
+    await waitFor(
+      `Boolean(document.querySelector('main header button[aria-label="Saved"]'))`,
+      "bookmark saved to custom collection",
+    );
+    const clickPopoverCollection = (literal) =>
+      evaluate(
+        `[...document.querySelectorAll('[role="dialog"] button')].find(button=>button.textContent.trim().startsWith(${literal}))?.click()`,
+      );
+    await clickPopoverCollection(JSON.stringify("Favorites"));
+    await send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await evaluate(`document.querySelector('header a[aria-label="Collections"]').click()`);
+    await waitFor(
+      `location.pathname==="/collections" && document.querySelector('main h1')?.textContent==="Saved assets"`,
+      "actual Collections route",
+    );
+    const inspectCollections = () =>
+      evaluate(`(() => {
+        const buttons=[...document.querySelectorAll('main button')];
+        const count=(name)=>buttons.find(button=>button.textContent.trim().startsWith(name))?.querySelector('span')?.textContent;
+        return { custom:count(${nameLiteral})??null, favorite:count("Favorites")??null,
+          asset:Boolean([...document.querySelectorAll('main article a')].find(link=>link.textContent.trim()==="Dental Appointment Triage")) };
+      })()`);
+    const before = await inspectCollections();
+    assert(
+      before.custom === "1" && before.favorite === "1" && before.asset,
+      `Collection test failed before reload: ${JSON.stringify(before)}`,
+    );
+
+    await send("Page.reload");
+    await waitFor(
+      `document.readyState==="complete" && document.querySelector('main h1')?.textContent==="Saved assets"`,
+      "reloaded Collections route",
+    );
+    let after;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      after = await inspectCollections();
+      if (after.custom === "1" && after.favorite === "1" && after.asset) break;
+      await delay(125);
+    }
+    console.log("Collection reload:", JSON.stringify({ width, before, after }));
+    assert(
+      after.custom === "1" && after.favorite === "1" && after.asset,
+      `Saved collection vanished on reload at ${width}px: ${JSON.stringify(after)}`,
+    );
+
+    // Toggle off only the custom membership, and prove it stays removed on
+    // a second reload while Favorites and the saved asset remain.
+    await evaluate(
+      `[...document.querySelectorAll('main button')].find(button=>button.textContent.trim().startsWith(${nameLiteral})).click()`,
+    );
+    await evaluate(
+      `[...document.querySelectorAll('main article a')].find(link=>link.textContent.trim()==="Dental Appointment Triage").click()`,
+    );
+    await waitFor(componentReady, "saved component opened from collection");
+    await evaluate(`document.querySelector('main header button[aria-label="Saved"]').click()`);
+    await waitFor(
+      `Boolean(document.querySelector('input[placeholder="New collection"]'))`,
+      "saved asset membership popover",
+    );
+    await clickPopoverCollection(nameLiteral);
+    await send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await evaluate(`document.querySelector('header a[aria-label="Collections"]').click()`);
+    await waitFor(
+      `location.pathname==="/collections" && [...document.querySelectorAll('main button')].find(button=>button.textContent.trim().startsWith(${nameLiteral}))?.querySelector('span')?.textContent==="0"`,
+      "custom membership removed",
+    );
+    await send("Page.reload");
+    await waitFor(
+      `document.readyState==="complete" && document.querySelector('main h1')?.textContent==="Saved assets"`,
+      "reloaded Collections after removal",
+    );
+    let removed;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      removed = await inspectCollections();
+      if (removed.custom === "0" && removed.favorite === "1" && removed.asset) break;
+      await delay(125);
+    }
+    console.log("Collection removal persisted:", JSON.stringify({ width, removed }));
+    assert(
+      removed.custom === "0" && removed.favorite === "1" && removed.asset,
+      `Removal did not persist independently: ${JSON.stringify(removed)}`,
+    );
+    collectionResults.push({ width, before, after, removed });
+  }
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  await send("Emulation.clearDeviceMetricsOverride");
+  await send("Network.setBlockedURLs", { urls: [] });
+
   console.log(
-    JSON.stringify({ phase10, mobile, phase11, phase11Mobile, phase11b, phase11bMobile, icons }),
+    JSON.stringify({
+      phase10,
+      mobile,
+      phase11,
+      phase11Mobile,
+      phase11b,
+      phase11bMobile,
+      icons,
+      collectionResults,
+    }),
   );
 } finally {
   if (chrome.exitCode === null) {
